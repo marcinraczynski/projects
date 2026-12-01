@@ -521,9 +521,7 @@ html.bio-open{overflow:hidden}
 .prgn__main{display:flex;flex-direction:column;gap:24px}
 .prgn__main .t-body{color:#C3CDE2;max-width:640px}
 .prgn__card{border:1px solid rgba(255,255,255,.2);border-radius:var(--r-card);padding:32px;display:flex;flex-direction:column;gap:32px}
-.prgn__logo{display:flex;align-items:center;gap:16px}
-.prgn__logo b{font-size:44px;line-height:1;font-weight:600;letter-spacing:.02em}
-.prgn__logo small{font-size:13px;line-height:1.35;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-light);padding-left:16px;border-left:1px solid rgba(255,255,255,.25)}
+.prgn__logo{width:280px;height:auto}
 .prgn__stat{display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,.2);padding-top:32px}
 .prgn__stat b{font-size:72px;line-height:1;font-weight:600;letter-spacing:-.02em}
 .prgn__stat span{font-size:var(--fs-small);line-height:1.5;color:#C3CDE2}
@@ -556,6 +554,6 @@ html.bio-open{overflow:hidden}
   .prgn__card{padding:24px;gap:24px}
   .prgn__stat{padding-top:24px}
   .prgn__stat b{font-size:56px}
-  .prgn__logo b{font-size:36px}
+  .prgn__logo{width:220px}
   .bento>.kpi,.bento__row2 .kpi{min-height:0}
 }
