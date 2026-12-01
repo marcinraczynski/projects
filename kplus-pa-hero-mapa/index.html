@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>K+ PA – hero: Mapa wpływu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: poważny, analityczny, spokojny
+   IDEA: otoczenie biznesu jako warstwy prawdziwych miejsc
+   PICTURE: pełnoekranowe zdjęcia środowiska pracy PA
+   COLOUR/TYPE: granat #16294D, grafit, biel; Inter
+   LAYOUT: hero na cały ekran, dalej strona K+ PA */
+:root{color-scheme:light;--ink:#111;--grey:#5E5E5E;--bg:#F3F3EF;--line:#E2E1DC;--navy:#16294D;--blue:#86A3DB}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(16px,3vw,40px);color:#fff;transition:color .4s,background .4s}
+.nav.solid{color:var(--ink);background:rgba(255,255,255,.92);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:flex-end;gap:6px}.sig{height:34px;fill:currentColor}.brand span{font-size:15px;line-height:1;padding-bottom:1px}
+.links{display:flex;gap:30px;font-size:15px;font-weight:500}.links a{opacity:.92}
+.concept{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;gap:6px;background:rgba(17,17,17,.82);backdrop-filter:blur(8px);padding:6px;border-radius:100px;font-size:13px;color:#fff}
+.concept b{padding:8px 14px;font-weight:500;opacity:.75;white-space:nowrap}@media(max-width:600px){.concept b{display:none}}.concept em{white-space:nowrap;font-style:normal;padding:8px 14px;border-radius:100px;background:#fff;color:#111;font-weight:500}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:10px;font-weight:500;font-size:16px;background:var(--navy);color:#fff}
+.btn.ghost{background:transparent;border:1px solid currentColor;color:inherit}
+.after{padding:12px 24px}.after .box{padding:clamp(48px,8vw,112px) clamp(24px,6.6vw,96px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+.after h2{font-size:clamp(30px,3vw,40px);line-height:1.12;font-weight:600;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.after p{color:var(--grey);font-size:18px;margin:44px 0 0}
+.lab{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--grey);margin-bottom:22px}.lab:before{content:"+";color:var(--navy);font-weight:700;font-size:16px}
+@media(max-width:800px){.links{display:none}.after .box{grid-template-columns:1fr}.after p{margin-top:0}}
+
+.pin{height:560vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#dfe3e6}
+.world{position:absolute;inset:0;transform-origin:58% 44%;will-change:transform}
+.world img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75) brightness(1.04)}
+.map{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map text{font:500 28px Inter,sans-serif;fill:#fff}.chip{fill:rgba(11,18,34,.72)}.far .chip{fill:#16294D;stroke:#86A3DB;stroke-width:1.5}
+.ln{fill:none;stroke:#fff;stroke-width:3.5}.ln.dash{stroke:#B9CBEE;stroke-dasharray:2 12;stroke-linecap:round;stroke-width:5}
+.dt{fill:#fff;stroke:#16294D;stroke-width:4}.rg{fill:none;stroke:#fff;stroke-width:2;opacity:.5}
+.far rect:not(.chip){fill:#16294D;stroke:#B9CBEE;stroke-width:3}.far text{fill:#dfe8fb}
+.hub circle{fill:#16294D;stroke:#fff;stroke-width:4}.hub .halo{fill:rgba(22,41,77,.25);stroke:none}.hub text{font-size:32px;font-weight:600;paint-order:stroke;stroke:rgba(11,18,34,.6);stroke-width:8px}
+.nd,.hub{opacity:0}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,34,.72) 0%,rgba(11,18,34,.25) 45%,rgba(11,18,34,0) 70%);pointer-events:none}
+.copy{position:absolute;left:clamp(16px,6.6vw,96px);top:50%;transform:translateY(-50%);width:min(680px,88vw);color:#fff;z-index:3}
+.h1{font-size:clamp(44px,6vw,88px);line-height:1.02;font-weight:600;letter-spacing:-.02em;margin:0 0 28px;text-wrap:balance}
+.lead{font-size:clamp(17px,1.3vw,19px);line-height:1.6;color:rgba(255,255,255,.88);margin:0 0 32px}
+.more{opacity:0;transform:translateY(20px)}
+.legend{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(80px,11vh,110px);display:flex;gap:22px;color:#fff;font-size:14px;font-weight:500;z-index:3;opacity:0;background:rgba(11,18,34,.55);backdrop-filter:blur(8px);padding:12px 18px;border-radius:10px}
+.legend span{display:flex;align-items:center;gap:8px}.legend b{display:inline-block;width:10px;height:10px}.legend .d{border-radius:50%;background:#fff}.legend .r{background:#16294D;border:2px solid #86A3DB;transform:rotate(45deg);width:9px;height:9px}
+.cap{position:absolute;left:clamp(16px,6.6vw,96px);bottom:clamp(80px,11vh,110px);margin:0;color:#fff;font-size:15px;font-weight:500;z-index:3;opacity:0}
+.state{position:absolute;inset:auto clamp(16px,6.6vw,96px) 50%;transform:translateY(50%);margin:0;color:#fff;font-size:clamp(26px,3.4vw,48px);line-height:1.2;font-weight:500;letter-spacing:-.01em;text-wrap:balance;max-width:1100px;opacity:0;z-index:4}
+@media(max-width:700px){.copy{top:auto;bottom:110px;transform:none}.map text{font-size:40px}.legend{display:none}}
+
+</style></head><body>
+<header class="nav" id="nav"><a class="brand" href="#"><svg class="sig" viewBox="0 0 82 37" aria-hidden="true"><path d="M28.13 0c-.8 0-1.56.36-2.06.99L14.66 15.3c-.28.35-.66.5-1.03.5-.68 0-1.34-.51-1.34-1.32V1.44C12.29.67 11.66.04 10.88.04H1.42C.63.04 0 .67 0 1.44v17.42c0 1 .81 1.81 1.82 1.81h10.53c1.17 0 2.27.53 2.99 1.44l10.73 13.46c.5.63 1.26 1 2.06 1h10.59c1.19 0 1.84-1.36 1.11-2.28L27.54 18.91a1 1 0 0 1 0-1.25L39.8 2.28C40.53 1.36 39.87 0 38.69 0H28.13Z"/><path d="M80.43 15.55H64.79V0h-5.5v15.55H43.65v5.47h15.64v15.55h5.5V21.02h15.64v-5.47Z"/></svg><span>Public Affairs</span></a>
+<nav class="links"><a href="#">Usługi</a><a href="#">Jak pracujemy</a><a href="#">Doświadczenie</a><a href="#">Zespół</a><a href="#">Kontakt</a></nav></header>
+<section class="pin" id="pin"><div class="stage">
+<div class="world" id="world"><img src="img/capchem.jpg" alt="Zakład przemysłowy z lotu ptaka"><svg class="map" viewBox="0 0 2200 1647" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="nd loc"><path class="ln" d="M1290,720 Q822,388 250,430"/><circle class="dt" cx="250" cy="430" r="9"/><circle class="rg" cx="250" cy="430" r="22"/><rect class="chip" x="278" y="406" rx="10" width="155" height="48"/><text x="296" y="440">Rolnicy</text></g><g class="nd loc"><path class="ln" d="M1290,720 Q1165,455 900,330"/><circle class="dt" cx="900" cy="330" r="9"/><circle class="rg" cx="900" cy="330" r="22"/><rect class="chip" x="928" y="306" rx="10" width="291" height="48"/><text x="946" y="340">Sąsiedni biznes</text></g><g class="nd loc"><path class="ln" d="M1290,720 Q1690,661 1960,360"/><circle class="dt" cx="1960" cy="360" r="9"/><circle class="rg" cx="1960" cy="360" r="22"/><rect class="chip" x="1988" y="336" rx="10" width="172" height="48"/><text x="2006" y="370">Samorząd</text></g><g class="nd loc"><path class="ln" d="M1290,720 Q942,855 760,1180"/><circle class="dt" cx="760" cy="1180" r="9"/><circle class="rg" cx="760" cy="1180" r="22"/><rect class="chip" x="788" y="1156" rx="10" width="206" height="48"/><text x="806" y="1190">Mieszkańcy</text></g><g class="nd loc"><path class="ln" d="M1290,720 Q1284,1096 1520,1390"/><circle class="dt" cx="1520" cy="1390" r="9"/><circle class="rg" cx="1520" cy="1390" r="22"/><rect class="chip" x="1548" y="1366" rx="10" width="274" height="48"/><text x="1566" y="1400">Infrastruktura</text></g><g class="nd far"><path class="ln dash" d="M1290,720 Q1675,649 2050,760"/><rect x="2042" y="752" width="16" height="16" transform="rotate(45 2050 760)"/><rect class="chip" x="1782" y="736" rx="10" width="240" height="48"/><text x="2004" y="770" text-anchor="end">Ministerstwo</text></g><g class="nd far"><path class="ln dash" d="M1290,720 Q1673,840 1960,1120"/><rect x="1952" y="1112" width="16" height="16" transform="rotate(45 1960 1120)"/><rect class="chip" x="1590" y="1096" rx="10" width="342" height="48"/><text x="1914" y="1130" text-anchor="end">Komisja Europejska</text></g><g class="nd far"><path class="ln dash" d="M1290,720 Q836,945 330,940"/><rect x="322" y="932" width="16" height="16" transform="rotate(45 330 940)"/><rect class="chip" x="358" y="916" rx="10" width="121" height="48"/><text x="376" y="950" text-anchor="start">Media</text></g>
+<g class="hub"><circle class="halo" cx="1290" cy="720" r="60"/><circle cx="1290" cy="720" r="16"/><text x="1290" y="676" text-anchor="middle">Inwestycja</text></g></svg></div>
+<div class="shade"></div>
+<div class="copy"><h1 class="h1">Biznes nie działa w&nbsp;próżni.</h1>
+<div class="more"><p class="lead">Decyzje polityczne, zmiany regulacyjne, geopolityka i&nbsp;nastroje społeczne kształtują warunki prowadzenia biznesu. Pomagamy organizacjom rozumieć te procesy, przewidywać zmiany, budować strategiczne relacje i&nbsp;skutecznie reprezentować swoje interesy.</p><div class="btns"><a class="btn" href="#">Porozmawiajmy</a><a class="btn ghost" href="#">Nasze usługi</a></div></div></div>
+<div class="legend"><span><b class="d"></b>Na miejscu</span><span><b class="r"></b>Tam, gdzie zapadają decyzje</span></div>
+<p class="cap">Jedna inwestycja. Dziesiątki zależności.</p>
+<p class="state">Wierzymy, że&nbsp;rolą Public Affairs jest nie&nbsp;tylko reagowanie na&nbsp;zmiany w&nbsp;otoczeniu biznesowym, ale przede wszystkim jego aktywne kształtowanie.</p>
+</div></section>
+<section class="after"><div class="box"><div><div class="lab">Podejście</div><h2>Od diagnozy otoczenia po realizację konkretnych działań</h2></div>
+<p>Budujemy strategie Public Affairs, które wspierają realizację celów biznesowych, wzmacniają pozycję organizacji w&nbsp;otoczeniu instytucjonalnym i&nbsp;społecznym oraz pozwalają skutecznie uczestniczyć w&nbsp;debacie publicznej.</p></div></section>
+<div style="height:40vh"></div>
+<div class="concept" aria-hidden="true"><b>Prototyp hero K+ PA</b><em>B · Mapa wpływu</em></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+gsap.registerPlugin(ScrollTrigger);
+const nav=document.getElementById('nav');
+
+const lines=[...document.querySelectorAll('.ln')];
+lines.forEach(p=>{const l=p.getTotalLength();p.style.strokeDasharray=p.classList.contains('dash')?'2 10':l;if(!p.classList.contains('dash'))p.style.strokeDashoffset=l;else{p.dataset.l=l;}});
+const loc=[...document.querySelectorAll('.loc')],far=[...document.querySelectorAll('.far')];
+if(reduce){gsap.set('.nd,.hub,.legend',{opacity:1});gsap.set('.ln',{strokeDashoffset:0});gsap.set('.more',{opacity:1,y:0});}
+else{
+gsap.set('#world',{scale:1.18});
+const tl=gsap.timeline({scrollTrigger:{trigger:'#pin',start:'top top',end:'bottom bottom',scrub:.8}});
+tl.to('#world',{scale:1,duration:1.6,ease:'power2.out'})
+  .to('.hub',{opacity:1,duration:.4},'-=.6')
+  .to('.cap',{opacity:1,duration:.4},'<');
+loc.forEach((n,i)=>{const p=n.querySelector('.ln');tl.to(n,{opacity:1,duration:.15},i?'>-.25':'>')
+  .fromTo(p,{strokeDashoffset:p.getTotalLength()},{strokeDashoffset:0,duration:.5,ease:'power1.inOut'},'<');});
+tl.to('.legend',{opacity:1,duration:.3});
+far.forEach((n,i)=>{const p=n.querySelector('.ln');const L=p.getTotalLength();gsap.set(p,{attr:{'stroke-dasharray':'2 10'}});
+  tl.fromTo(n,{opacity:0},{opacity:1,duration:.4},i?'>-.2':'>')
+    .fromTo(p,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.5},'<');});
+tl.to('.cap',{opacity:0,duration:.3})
+  .to('.more',{opacity:1,y:0,duration:.6},'<')
+  .to('.shade',{background:'linear-gradient(90deg,rgba(11,18,34,.8) 0%,rgba(11,18,34,.45) 55%,rgba(11,18,34,.2) 100%)',duration:.6},'<')
+  .to({},{duration:.8})
+  .to('.copy,.legend',{opacity:0,y:-24,duration:.6})
+  .to('.map',{opacity:.35,duration:.6},'<')
+  .to('.state',{opacity:1,duration:.7},'>-.1')
+  .to({},{duration:.5});
+}
+ScrollTrigger.create({trigger:'.after',start:'top 80px',onEnter:()=>nav.classList.add('solid'),onLeaveBack:()=>nav.classList.remove('solid')});
+
+}</script>
+</body></html>
