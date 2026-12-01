@@ -50,7 +50,7 @@ Pliki źródłowe są w `../kplus-pa-hero-warstwy/img/`. Wszystkie pochodzą z A
 |---|---|---|
 | `wezel.jpg` | wejście (pod zdaniem) | 218784008 |
 | `regulacje.jpg` | 1 | 394781421 |
-| `spolecznosci.jpg` | 2 | 93954745 (plik w prototypie ma już dodatkowe rozmycie i obniżone nasycenie, użyj go zamiast oryginału) |
+| `spolecznosci.jpg` | 2 | 238886031 (plik w prototypie ma już dodatkowe rozmycie i obniżone nasycenie, użyj go zamiast oryginału) |
 | `inwestycje.jpg` | 3 | 450366183 |
 | `debata.jpg` | 4 | 474357143 |
 | `energia.jpg` | finał | 454196112 |
