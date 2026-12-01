@@ -11,9 +11,9 @@ Prototyp to jeden plik z inline CSS/JS i GSAP z CDN. Przenieś go do struktury l
 
 1. **Hero** (`index.html`, sekcja `<!-- 2. Hero -->`): cała zawartość do wymiany na strukturę z prototypu:
    - przypięta scena na cały ekran,
-   - 4 warstwy zdjęć i finałowy kadr,
+   - zdjęcie wejściowe (węzeł drogowy z góry), 4 warstwy zdjęć i finałowy kadr,
    - duże słowa,
-   - zdanie wejściowe na środku ekranu ze wskaźnikiem „Przewiń” pod spodem,
+   - zdanie wejściowe wyrównane do lewej ze wskaźnikiem „Przewiń w dół” pod spodem,
    - H1, lead i przyciski w finale,
    - pasek 4 tematów na dole,
    - wskazówka „Przewiń”.
@@ -38,7 +38,7 @@ Prototyp to jeden plik z inline CSS/JS i GSAP z CDN. Przenieś go do struktury l
 | Lead | Decyzje polityczne, zmiany regulacyjne, geopolityka i nastroje społeczne kształtują warunki prowadzenia biznesu. Pomagamy organizacjom rozumieć te procesy, przewidywać zmiany, budować strategiczne relacje i skutecznie reprezentować swoje interesy. | przetłumacz w tym samym tonie co reszta EN |
 | Zdanie pod hero | Wierzymy, że rolą Public Affairs jest nie tylko reagowanie na zmiany w otoczeniu biznesowym, ale przede wszystkim jego aktywne kształtowanie. | jak wyżej |
 | Pasek tematów | 01 Regulacje, 02 Społeczności, 03 Inwestycje, 04 Debata | 01 Regulation, 02 Communities, 03 Investment, 04 Public debate |
-| Wskazówka | Przewiń | Scroll |
+| Wskazówka | Przewiń w dół | Scroll down |
 | Przyciski | Porozmawiajmy (#kontakt), Nasze usługi (#uslugi) | jak obecnie w EN |
 
 Kropka po słowie warstwy ma kolor `--blue` (#86A3DB). Po zmianach w tekstach uruchom `python3 tools/sieroty.py index.html`.
@@ -49,6 +49,7 @@ Pliki źródłowe są w `../kplus-pa-hero-warstwy/img/`. Wszystkie pochodzą z A
 
 | Plik | Warstwa | Adobe Stock ID |
 |---|---|---|
+| `wezel.jpg` | wejście (pod zdaniem) | 586493678 |
 | `regulacje.jpg` | 1 | 394781421 |
 | `spolecznosci.jpg` | 2 | 422063153 |
 | `inwestycje.jpg` | 3 | 450366183 |
@@ -64,9 +65,12 @@ Pliki źródłowe są w `../kplus-pa-hero-warstwy/img/`. Wszystkie pochodzą z A
 
 Odtwórz zachowanie prototypu:
 
-1. **Wejście bez przewijania:** pierwsze zdjęcie pojawia się (opacity 0→1, ok. 1,1 s) z lekkim zbliżeniem (scale 1.14→1.06). Po 0,4 s na środku ekranu wchodzi zdanie wejściowe (`clamp(28px, 3.6vw, 52px)`, waga 500, wyśrodkowane) z delikatnym ciemnym radialnym cieniem za tekstem. Pod nim jest wskaźnik „Przewiń”: kółko 52 px z cienką obwódką, w środku strzałka w dół, która w pętli wjeżdża od góry i wyjeżdża dołem (1,8 s; przy reduced motion stoi). Słowo „Regulacje.” jeszcze się nie pokazuje, a żaden segment paska nie jest aktywny.
+1. **Wejście bez przewijania:** zdjęcie wejściowe `wezel.jpg` pojawia się (opacity 0→1, ok. 1,1 s) z lekkim zbliżeniem (scale 1.12→1.05) pod gradientem od lewej (`rgba(11,18,34,.62)` → `.15`).
+   - Po 0,4 s wchodzi zdanie wejściowe: **wyrównane do lewej**, na tej samej linii co H1 i słowa warstw (`left: clamp(16px, 6.6vw, 96px)`), wyśrodkowane w pionie. Rozmiar `clamp(40px, 5.6vw, 88px)`, waga 600, interlinia 1.02, tracking −0.03em, `max-width: 15ch`.
+   - 40 px pod nim jest subtelny wskaźnik: tekst „Przewiń w dół” (14 px, waga 500, biały 75%) z małą strzałką 10×14 px po lewej, która delikatnie pulsuje góra-dół (2,2 s; przy reduced motion stoi). Bez kółka i bez ramki.
+   - Słowo „Regulacje.” jeszcze się nie pokazuje, a żaden segment paska nie jest aktywny.
 2. **Dalej tylko scroll:** sekcja ma ok. 600vh, scena jest `sticky` na 100vh, timeline ze `scrub: .7`, **bez snapowania**.
-   - Na starcie scrolla zdanie wejściowe razem ze wskaźnikiem odpływa w górę i znika. Zaraz potem wjeżdża „Regulacje.” i aktywuje się pierwszy segment paska. Ten sam schemat mają kolejne warstwy.
+   - Na starcie scrolla zdanie wejściowe razem ze wskaźnikiem odpływa w górę i znika. Zdjęcie sali obrad (warstwa 1) robi crossfade nad węzłem, wjeżdża „Regulacje.” i aktywuje się pierwszy segment paska. Ten sam schemat mają kolejne warstwy.
    - Każda kolejna warstwa: poprzednie słowo blednie do opacity .16, ale zostaje na ekranie. Nowe zdjęcie robi crossfade z Ken Burns (scale 1.14→1), a nowe słowo wjeżdża od dołu.
    - Segment paska wypełnia się w czasie trwania warstwy, a aktywne etykiety robią się białe.
    - Finał: słowa odpływają w górę (stagger), wchodzi kadr finałowy. H1 i lead z przyciskami wchodzą kolejno, a cień przechodzi w gradient od lewej.
@@ -81,7 +85,7 @@ Odtwórz zachowanie prototypu:
   - używaj `100svh` zamiast 100vh,
   - sekcja ok. 450vh,
   - słowa `clamp(44px, 13vw, 64px)` przy left 6%,
-  - pasek tematów 2×2, wskaźnik „Przewiń” zostaje pod zdaniem,
+  - pasek tematów 2×2, wskaźnik „Przewiń w dół” zostaje pod zdaniem,
   - H1 i lead nie mogą nachodzić na pasek.
 - **`prefers-reduced-motion: reduce`:** bez przypinania i bez animacji. Widać kadr finałowy z H1, leadem i przyciskami, słowa jako statyczna, wyblakła warstwa w tle, wszystkie segmenty wypełnione, a zdanie pod hero w kolorze granatowym.
 - **Bez JS:** ten sam stan co przy reduced motion, ustawiony w CSS jako domyślny. JS dopiero przełącza go w tryb animacji, np. klasą na `<html>`.

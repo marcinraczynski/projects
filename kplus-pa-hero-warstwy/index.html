@@ -37,8 +37,9 @@ a{color:inherit;text-decoration:none}
 .words{position:absolute;inset:0;pointer-events:none}
 .wd{position:absolute;left:var(--x);top:var(--y);color:#fff;font-size:clamp(52px,9vw,144px);font-weight:600;letter-spacing:-.035em;line-height:.95;opacity:0;white-space:nowrap}
 .wd i{font-style:normal;color:var(--blue)}
-.intro{position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 48%,rgba(11,18,34,.55),rgba(11,18,34,0));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;text-align:center;color:#fff;opacity:0;padding:0 24px;z-index:3}
-.intro p{margin:0;font-size:clamp(28px,3.6vw,52px);font-weight:500;line-height:1.15;letter-spacing:-.02em;max-width:900px;text-wrap:balance}
+.intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:40px;padding:0 clamp(16px,6.6vw,96px);color:#fff;opacity:0;z-index:3;background:linear-gradient(90deg,rgba(11,18,34,.62),rgba(11,18,34,.15) 75%)}
+.intro p{margin:0;font-size:clamp(40px,5.6vw,88px);font-weight:600;line-height:1.02;letter-spacing:-.03em;max-width:15ch;text-wrap:balance}
+.shot0{position:absolute;inset:0;opacity:0}.shot0 img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transform-origin:50% 50%}
 .copy{position:absolute;left:clamp(16px,6.6vw,96px);bottom:clamp(120px,18vh,180px);width:min(760px,88vw);color:#fff;z-index:3}
 .h1{font-size:clamp(48px,7vw,112px);line-height:1;font-weight:600;letter-spacing:-.03em;margin:0 0 28px;opacity:0;text-wrap:balance}
 .lead{font-size:clamp(17px,1.3vw,19px);line-height:1.6;color:rgba(255,255,255,.88);margin:0 0 32px;max-width:640px}
@@ -47,11 +48,10 @@ a{color:inherit;text-decoration:none}
 .sg{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px;color:rgba(255,255,255,.55);font:500 14px Inter,sans-serif;min-height:44px;transition:color .3s}
 .sg b{display:block;height:2px;background:rgba(255,255,255,.22);overflow:hidden}.sg b i{display:block;height:100%;width:0;background:#fff}
 .sg.on{color:#fff}.sg:focus-visible{outline:2px solid #fff;outline-offset:6px}
-.hint{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:13px;font-weight:500;color:rgba(255,255,255,.85)}
-.ring{width:52px;height:52px;border:1px solid rgba(255,255,255,.55);border-radius:50%;display:grid;place-items:center;overflow:hidden}
-.ring svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:dn 1.8s cubic-bezier(.6,0,.3,1) infinite}
-@keyframes dn{0%{transform:translateY(-140%)}35%,65%{transform:translateY(0)}100%{transform:translateY(140%)}}
-@media(prefers-reduced-motion:reduce){.ring svg{animation:none}}
+.hint{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:rgba(255,255,255,.75)}
+.hint svg{width:10px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;animation:dn 2.2s ease-in-out infinite}
+@keyframes dn{0%,100%{transform:translateY(-2px);opacity:.6}50%{transform:translateY(3px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.hint svg{animation:none}}
 .statewrap{padding:clamp(64px,12vh,140px) clamp(16px,6.6vw,120px)}
 .state2{margin:0;max-width:1100px;font-size:clamp(26px,3.4vw,48px);line-height:1.2;font-weight:500;letter-spacing:-.01em;text-wrap:balance;color:#C9CDD3}
 .state2 .on{color:var(--navy);transition:color .2s}
@@ -62,9 +62,9 @@ a{color:inherit;text-decoration:none}
 <header class="nav" id="nav"><a class="brand" href="#"><svg class="sig" viewBox="0 0 82 37" aria-hidden="true"><path d="M28.13 0c-.8 0-1.56.36-2.06.99L14.66 15.3c-.28.35-.66.5-1.03.5-.68 0-1.34-.51-1.34-1.32V1.44C12.29.67 11.66.04 10.88.04H1.42C.63.04 0 .67 0 1.44v17.42c0 1 .81 1.81 1.82 1.81h10.53c1.17 0 2.27.53 2.99 1.44l10.73 13.46c.5.63 1.26 1 2.06 1h10.59c1.19 0 1.84-1.36 1.11-2.28L27.54 18.91a1 1 0 0 1 0-1.25L39.8 2.28C40.53 1.36 39.87 0 38.69 0H28.13Z"/><path d="M80.43 15.55H64.79V0h-5.5v15.55H43.65v5.47h15.64v15.55h5.5V21.02h15.64v-5.47Z"/></svg><span>Public Affairs</span></a>
 <nav class="links"><a href="#">Usługi</a><a href="#">Jak pracujemy</a><a href="#">Doświadczenie</a><a href="#">Zespół</a><a href="#">Kontakt</a></nav></header>
 <section class="pin" id="pin"><div class="stage">
-<div class="frame" id="frame"><div class="shot"><img src="img/regulacje.jpg" alt=""></div><div class="shot"><img src="img/spolecznosci.jpg" alt=""></div><div class="shot"><img src="img/inwestycje.jpg" alt=""></div><div class="shot"><img src="img/debata.jpg" alt=""></div><div class="shot last"><img src="img/energia.jpg" alt=""></div><div class="shade" id="shade"></div><div class="words"><span class="wd" style="--x:7%;--y:20%">Regulacje<i>.</i></span><span class="wd" style="--x:38%;--y:52%">Społeczności<i>.</i></span><span class="wd" style="--x:12%;--y:40%">Inwestycje<i>.</i></span><span class="wd" style="--x:54%;--y:24%">Debata<i>.</i></span></div>
+<div class="frame" id="frame"><div class="shot0" id="shot0"><img src="img/wezel.jpg" alt=""></div><div class="shot"><img src="img/regulacje.jpg" alt=""></div><div class="shot"><img src="img/spolecznosci.jpg" alt=""></div><div class="shot"><img src="img/inwestycje.jpg" alt=""></div><div class="shot"><img src="img/debata.jpg" alt=""></div><div class="shot last"><img src="img/energia.jpg" alt=""></div><div class="shade" id="shade"></div><div class="words"><span class="wd" style="--x:7%;--y:20%">Regulacje<i>.</i></span><span class="wd" style="--x:38%;--y:52%">Społeczności<i>.</i></span><span class="wd" style="--x:12%;--y:40%">Inwestycje<i>.</i></span><span class="wd" style="--x:54%;--y:24%">Debata<i>.</i></span></div>
 <div class="intro" id="intro"><p>Biznes działa w&nbsp;otoczeniu, które składa się z&nbsp;wielu warstw.</p>
-<div class="hint" id="hint" aria-hidden="true"><span class="ring"><svg viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5"/></svg></span>Przewiń</div></div>
+<div class="hint" id="hint" aria-hidden="true"><svg viewBox="0 0 12 16"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5"/></svg>Przewiń w dół</div></div>
 <div class="copy"><h1 class="h1">Biznes nie działa w&nbsp;próżni.</h1><div class="more"><p class="lead">Decyzje polityczne, zmiany regulacyjne, geopolityka i&nbsp;nastroje społeczne kształtują warunki prowadzenia biznesu. Pomagamy organizacjom rozumieć te procesy, przewidywać zmiany, budować strategiczne relacje i&nbsp;skutecznie reprezentować swoje interesy.</p><div class="btns"><a class="btn" href="#">Porozmawiajmy</a><a class="btn ghost" href="#">Nasze usługi</a></div></div></div>
 <nav class="segs" aria-label="Warstwy otoczenia"><button class="sg" type="button" data-i="0"><b><i></i></b><span>01 Regulacje</span></button><button class="sg" type="button" data-i="1"><b><i></i></b><span>02 Społeczności</span></button><button class="sg" type="button" data-i="2"><b><i></i></b><span>03 Inwestycje</span></button><button class="sg" type="button" data-i="3"><b><i></i></b><span>04 Debata</span></button></nav>
 </div>
@@ -87,13 +87,14 @@ gsap.set('.h1',{y:30});gsap.set('#frame',{clipPath:'inset(0px 0px 0px 0px round 
 if(reduce){gsap.set('#intro',{display:'none'});gsap.set(last,{opacity:1});gsap.set('.h1,.more',{opacity:1,y:0});gsap.set(wd,{opacity:.16});sg.forEach(s=>{s.classList.add('on');s.querySelector('i').style.width='100%'});}
 else{
 // opening: first layer plays by itself, the rest follows scroll
-gsap.timeline().to(shots[0],{opacity:1,duration:1.1,ease:'power1.out'}).to(shots[0].firstChild,{scale:1.06,duration:2.4,ease:'power2.out'},0)
+const s0=document.getElementById('shot0');
+gsap.timeline().to(s0,{opacity:1,duration:1.1,ease:'power1.out'}).to(s0.firstChild,{scale:1.05,duration:2.6,ease:'power2.out'},0)
  .fromTo('#intro',{opacity:0,y:18},{opacity:1,y:0,duration:.9,ease:'power3.out'},.4);
 const tl=gsap.timeline({scrollTrigger:{trigger:'#pin',start:'top top',end:'bottom bottom',scrub:.7,
 }});
-tl.to('#intro',{opacity:0,y:-30,duration:.35},0);
+tl.to('#intro',{opacity:0,y:-30,duration:.35},0).to(s0.firstChild,{scale:1,duration:.5,ease:'none'},0);
 tl.addLabel('s0',.3);
-tl.to(shots[0].firstChild,{scale:1,duration:1.2,ease:'none'},0)
+tl.to(shots[0],{opacity:1,duration:.5,ease:'power1.inOut'},'s0').fromTo(shots[0].firstChild,{scale:1.14},{scale:1,duration:1.3,ease:'none'},'s0')
   .fromTo(wd[0],{opacity:0,y:50},{opacity:1,y:0,duration:.5,ease:'power3.out'},'s0')
   .call(()=>sg.forEach((s,k)=>s.classList.toggle('on',k<=0)),null,'s0')
   .fromTo(sg[0].querySelector('i'),{width:'0%'},{width:'100%',duration:1,ease:'none'},'s0');
