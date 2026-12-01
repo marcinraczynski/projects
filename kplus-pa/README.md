@@ -10,12 +10,11 @@ Po każdej zmianie tekstów: `python3 tools/sieroty.py index.html` (idempotentne
 
 ## Stan
 - [x] 1. Szkielet PL, tokeny, wszystkie sekcje, desktop
-- [x] 2. Mobile  - [x] 3. GSAP, panel bio  - [x] 4. Hero z bryłami  - [x] 5. PHP  - [x] 6. EN  - [ ] 7. Akceptacja i FTP
+- [x] 2. Mobile  - [x] 3. GSAP, panel bio  - [x] 4. Hero „Warstwy”  - [x] 5. PHP  - [x] 6. EN  - [ ] 7. Akceptacja i FTP
 
 ## Assety tymczasowe
 - `tomasz-alberski.webp`: zdjęcie z sesji (1.1), bo w Figmie jest tylko 590 px. Podmienić na oryginał.
 - `capchem.webp`, `slonie-na-balkonie.webp`, logotypy Effie i Złote Spinacze: eksport 1x z Figmy. Potrzebne oryginały / wektory.
-- `bryla-siec.png`: statyczny kadr, zastąpi go animacja w kroku 4.
 
 ## Animacje (krok 3)
 - GSAP 3.12.5 + ScrollTrigger jako pliki lokalne w `assets/vendor/gsap/` (bez CDN), logika w `assets/js/scroll.js`.
@@ -25,10 +24,16 @@ Po każdej zmianie tekstów: `python3 tools/sieroty.py index.html` (idempotentne
 - Panel bio zespołu: `assets/js/main.js` (focus trap, Esc, klik w tło, powrót fokusu na kartę).
 
 ## Hero (krok 4)
-- Bryła w WebGL: three.js r128 lokalnie w `assets/vendor/three/` (licencja MIT w `LICENSE.txt`), logika w `assets/js/hero.js` (na bazie `kplus-hero/`, kolory przestawione na granat).
-- Pętla: plus → sieć → plus → kula → plus → fala. Paski tematów pokazują postęp, klik (albo strzałki na klawiaturze) przełącza bryłę.
-- Animacja pauzuje, gdy hero jest poza ekranem lub karta jest w tle.
-- Bez WebGL zostaje statyczny `bryla-siec.png`; przy `prefers-reduced-motion` bryła stoi i nie przełącza się sama (klik nadal działa).
+Hero „Warstwy” według `HERO-WARSTWY.md`, wzorzec 1:1 to `../kplus-pa-hero-warstwy/`. Logika w `assets/js/hero.js` (GSAP + ScrollTrigger z `assets/vendor/gsap/`), style w bloku „Hero Warstwy” na końcu `assets/css/main.css`.
+- Wejście bez przewijania: zdjęcie węzła drogowego, zdanie „Biznes działa w otoczeniu, które składa się z wielu warstw.” i wskaźnik „Przewiń w dół”.
+- Dalej tylko scroll: sekcja 600vh (mobile 450vh), scena sticky 100svh, scrub, bez snapowania. Cztery warstwy zdjęć ze słowami (Regulacje, Społeczności, Inwestycje, Debata), pasek warstw na dole pokazuje postęp, klik przewija do warstwy.
+- Finał: kadr z wiatrakami, H1, lead i dwa przyciski, potem cała ramka zwęża się do zaokrąglonego kontenera (24 px, promień 16 px).
+- Pod hero zdanie „Wierzymy, że rolą Public Affairs…”, którego słowa przy przewijaniu przechodzą z szarego w granat.
+- Nawigacja nad hero jest przezroczysta z białym logo, po dojściu do zdania dostaje białe tło.
+- Animowane są tylko `opacity`, `transform` i `clip-path`. Tryb animacji włącza klasa `hero-anim` na `<html>` (skrypt w `<head>`).
+- Bez JS i przy `prefers-reduced-motion`: bez przypinania, widać kadr finałowy z H1 i przyciskami, wyblakłe słowa, pełny pasek, zdanie w granacie.
+- Zdjęcia: `assets/img/hero/*-1920.webp` i `*-1200.webp` (srcset), `og.jpg` 1200×630 do podglądu linku. Źródło Adobe Stock, licencje do wykupienia przed produkcją: węzeł 218784008, regulacje 394781421, społeczności 238886031, inwestycje 450366183, debata 474357143, wiatraki 454196112. Kadr finałowy to osobny plik, łatwy do podmiany.
+- Poprzednia wersja z bryłą w three.js usunięta razem z `assets/vendor/three/` i `bryla-siec.png` (zostaje w historii gita i na gałęzi `kplus-pa-v1-przed-uwagami`).
 
 ## Formularz (krok 5)
 - `send.php` wysyła zapytanie przez SMTP (PHPMailer 6.12 w `lib/PHPMailer/`, licencja LGPL w `LICENSE.txt`) i odpowiada w JSON. Bez JS wraca na stronę z `?form=ok|error#kontakt`.

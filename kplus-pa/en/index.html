@@ -18,9 +18,11 @@
 <meta property="og:title" content="Public Affairs | K+Group">
 <meta property="og:description" content="No business operates in a vacuum. Public Affairs strategies where business, public administration and society meet.">
 <meta property="og:url" content="https://kplus.agency/public-affairs/en/">
-<meta property="og:image" content="https://kplus.agency/public-affairs/assets/img/bryla-siec.png">
+<meta property="og:image" content="https://kplus.agency/public-affairs/assets/img/hero/og.jpg">
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className+=' js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' hero-anim');</script>
+<link rel="preload" as="image" href="../assets/img/hero/wezel-1920.webp" imagesrcset="../assets/img/hero/wezel-1200.webp 1200w, ../assets/img/hero/wezel-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="../assets/css/main.css">
 <script type="application/ld+json">
 {
@@ -85,41 +87,42 @@
 <main id="content">
 
 <!-- 2. Hero -->
-<section class="section hero" id="top" aria-labelledby="hero-title">
-  <div class="box">
-    <div class="hero__top">
-      <div class="hero__text">
-        <h1 class="t-display" id="hero-title">No business operates in&nbsp;a&nbsp;vacuum.</h1>
-        <div class="hero__copy">
-          <p class="t-body">Political decisions, regulatory change, geopolitics and public sentiment shape the conditions in which businesses operate. We help organisations understand these processes, anticipate change, build strategic relationships and represent their interests effectively.</p>
-          <p class="t-body hero__belief">We believe the role of Public Affairs is not only to respond to changes in the business environment, but above all to actively shape it.</p>
-        </div>
-        <div class="hero__btns">
-          <a class="btn btn--primary" href="#contact">Let’s talk</a>
-          <a class="btn btn--secondary" href="#services">Our services</a>
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__stage">
+    <div class="hero__frame">
+      <div class="hero__shot hero__shot--intro"><img src="../assets/img/hero/wezel-1920.webp" srcset="../assets/img/hero/wezel-1200.webp 1200w, ../assets/img/hero/wezel-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="" fetchpriority="high"></div>
+      <div class="hero__shot hero__shot--layer"><img src="../assets/img/hero/regulacje-1920.webp" srcset="../assets/img/hero/regulacje-1200.webp 1200w, ../assets/img/hero/regulacje-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="" decoding="async"></div>
+      <div class="hero__shot hero__shot--layer"><img src="../assets/img/hero/spolecznosci-1920.webp" srcset="../assets/img/hero/spolecznosci-1200.webp 1200w, ../assets/img/hero/spolecznosci-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="" decoding="async"></div>
+      <div class="hero__shot hero__shot--layer"><img src="../assets/img/hero/inwestycje-1920.webp" srcset="../assets/img/hero/inwestycje-1200.webp 1200w, ../assets/img/hero/inwestycje-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="" decoding="async"></div>
+      <div class="hero__shot hero__shot--layer"><img src="../assets/img/hero/debata-1920.webp" srcset="../assets/img/hero/debata-1200.webp 1200w, ../assets/img/hero/debata-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="" decoding="async"></div>
+      <!-- Kadr finałowy: osobny plik, łatwy do podmiany -->
+      <div class="hero__shot hero__shot--final"><img src="../assets/img/hero/energia-1920.webp" srcset="../assets/img/hero/energia-1200.webp 1200w, ../assets/img/hero/energia-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="" decoding="async"></div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="hero__words" aria-hidden="true"><span class="hero__word" style="--x:7%;--y:20%">Regulation<i>.</i></span><span class="hero__word" style="--x:36%;--y:52%">Communities<i>.</i></span><span class="hero__word" style="--x:12%;--y:40%">Investment<i>.</i></span><span class="hero__word" style="--x:40%;--y:24%">Public debate<i>.</i></span></div>
+      <div class="hero__intro">
+        <p>Business operates in an environment made of many layers.</p>
+        <div class="hero__hint" aria-hidden="true"><svg viewBox="0 0 12 16"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5"/></svg>Scroll down</div>
+      </div>
+      <div class="hero__copy">
+        <h1 class="hero__title" id="hero-title">No business operates in&nbsp;a&nbsp;vacuum.</h1>
+        <div class="hero__more">
+          <p class="hero__lead">Political decisions, regulatory change, geopolitics and public sentiment shape the conditions in which businesses operate. We help organisations understand these processes, anticipate change, build strategic relationships and represent their interests effectively.</p>
+          <div class="hero__btns">
+            <a class="btn btn--primary" href="#contact">Let’s talk</a>
+            <a class="btn btn--ghost" href="#services">Our services</a>
+          </div>
         </div>
       </div>
-      <div class="hero__visual" aria-hidden="true">
-        <img src="../assets/img/bryla-siec.png" width="520" height="520" alt="" fetchpriority="high">
-      </div>
+      <nav class="hero__layers" aria-label="Layers of the environment"><button class="hero__layer" type="button"><b><i></i></b><span>01 Regulation</span></button><button class="hero__layer" type="button"><b><i></i></b><span>02 Communities</span></button><button class="hero__layer" type="button"><b><i></i></b><span>03 Investment</span></button><button class="hero__layer" type="button"><b><i></i></b><span>04 Public debate</span></button></nav>
     </div>
-    <div class="topics" role="tablist" aria-label="Areas">
-      <button class="topic is-active" role="tab" aria-selected="true" data-shape="siec">
-        <span class="topic__bar"><i></i></span>
-        <span class="topic__title"><span class="t-num">01</span><span class="t-h4">Stakeholders and coalitions</span></span>
-        <span class="t-small">We map stakeholders and build coalitions around shared interests.</span>
-      </button>
-      <button class="topic" role="tab" aria-selected="false" data-shape="kula">
-        <span class="topic__bar"><i></i></span>
-        <span class="topic__title"><span class="t-num">02</span><span class="t-h4">Environment and risk</span></span>
-        <span class="t-small">We analyse political decisions and regulation before they affect your business.</span>
-      </button>
-      <button class="topic" role="tab" aria-selected="false" data-shape="fala">
-        <span class="topic__bar"><i></i></span>
-        <span class="topic__title"><span class="t-num">03</span><span class="t-h4">Public debate</span></span>
-        <span class="t-small">We bring important issues into the public debate.</span>
-      </button>
-    </div>
+  </div>
+</section>
+
+<!-- 2a. Zdanie pod hero -->
+<section class="section statement">
+  <div class="box box--plain">
+    <p class="statement__text">We believe the role of Public Affairs is not only to respond to changes in the business environment, but above all to actively shape it.</p>
   </div>
 </section>
 
@@ -318,7 +321,6 @@
     <div class="projects">
       <div class="projects__head">
         <div class="projects__title"><h2 class="t-h2">Selected projects</h2><p class="t-small projects__note">We present selected projects only. Confidentiality is standard in all our work.</p></div>
-        <span class="label" aria-hidden="true">01–03</span>
       </div>
 
       <article class="project project--bg">
@@ -516,11 +518,10 @@
 /* 40 dots in the "40+" tile (gradient to --accent-2) */
 (function(){var d=document.querySelector('[data-dots]');if(!d)return;var n=+d.dataset.dots;for(var i=0;i<n;i++){var t=i/(n-1),r=Math.round(22+(91-22)*t),g=Math.round(41+(127-41)*t),b=Math.round(77+(204-77)*t);var e=document.createElement('i');e.style.background='rgb('+r+','+g+','+b+')';d.appendChild(e);}})();
 </script>
-<script src="../assets/vendor/three/three.min.js" defer></script>
-<script src="../assets/js/hero.js" defer></script>
 <script src="../assets/vendor/gsap/gsap.min.js" defer></script>
 <script src="../assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
 <script src="../assets/js/main.js" defer></script>
 <script src="../assets/js/scroll.js" defer></script>
+<script src="../assets/js/hero.js" defer></script>
 </body>
 </html>
