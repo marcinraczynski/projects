@@ -68,6 +68,7 @@ Odtwórz zachowanie prototypu:
    - Po 0,4 s wchodzi zdanie wejściowe: **wyrównane do lewej**, na tej samej linii co H1 i słowa warstw (`left: clamp(16px, 6.6vw, 96px)`), wyśrodkowane w pionie. Rozmiar `clamp(40px, 5.6vw, 88px)`, waga 600, interlinia 1.02, tracking −0.03em, `max-width: 15ch`.
    - 40 px pod nim jest subtelny wskaźnik: tekst „Przewiń w dół” (14 px, waga 500, biały 75%) z małą strzałką 10×14 px po lewej, która delikatnie pulsuje góra-dół (2,2 s; przy reduced motion stoi). Bez kółka i bez ramki.
    - Słowo „Regulacje.” jeszcze się nie pokazuje, a żaden segment paska nie jest aktywny.
+   - **Uwaga techniczna:** animację wejścia rób na dzieciach (`.intro p`, wskaźnik), a znikanie przy scrollu na kontenerze `.intro` przez `fromTo({opacity:1},{opacity:0, immediateRender:false})`. Jeśli oba tweeny działają na tym samym elemencie, `ScrollTrigger.refresh()` (resize, doładowanie obrazków) cofa zdanie do opacity 0 i znika ono z ekranu startowego.
 2. **Dalej tylko scroll:** sekcja ma ok. 600vh, scena jest `sticky` na 100vh, timeline ze `scrub: .7`, **bez snapowania**.
    - Na starcie scrolla zdanie wejściowe razem ze wskaźnikiem odpływa w górę i znika. Zdjęcie sali obrad (warstwa 1) robi crossfade nad węzłem, wjeżdża „Regulacje.” i aktywuje się pierwszy segment paska. Ten sam schemat mają kolejne warstwy.
    - Każda kolejna warstwa: poprzednie słowo blednie do opacity .16, ale zostaje na ekranie. Nowe zdjęcie robi crossfade z Ken Burns (scale 1.14→1), a nowe słowo wjeżdża od dołu.
