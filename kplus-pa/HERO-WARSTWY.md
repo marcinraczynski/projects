@@ -16,7 +16,6 @@ Prototyp to jeden plik z inline CSS/JS i GSAP z CDN. Przenieś go do struktury l
    - zdanie wejściowe wyrównane do lewej ze wskaźnikiem „Przewiń w dół” pod spodem,
    - H1, lead i przyciski w finale,
    - pasek 4 tematów na dole,
-   - wskazówka „Przewiń”.
 2. **Zdanie „Wierzymy, że rolą Public Affairs…”** wychodzi z hero do osobnej sekcji tuż pod nim (`.statement`), przed „Podejściem”. Słowa zapalają się na granatowo razem z przewijaniem.
 3. **Usuń starą bryłę:**
    - z `index.html` i `en/index.html` wypada `<script src="assets/vendor/three/three.min.js">` oraz obecny `hero.js`,
