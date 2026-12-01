@@ -13,11 +13,14 @@
   if (!anim) root.classList.remove('hero-anim');
 
   /* ---------- Nawigacja: przezroczysta nad hero, białe tło po zjechaniu ---------- */
+  /* Białe tło wraca, gdy ramka zaczyna się zwężać (tryb animacji) albo po lekkim scrollu (tryb statyczny),
+     żeby H1 nie wchodziło pod menu. */
   var statement = document.querySelector('.statement');
+  var solidAt = 40;
   function navState() {
     if (!nav) return;
     var edge = statement ? statement.getBoundingClientRect().top : hero.getBoundingClientRect().bottom;
-    nav.classList.toggle('nav--over', edge > nav.offsetHeight);
+    nav.classList.toggle('nav--over', edge > nav.offsetHeight && window.scrollY < solidAt);
   }
   window.addEventListener('scroll', navState, { passive: true });
   window.addEventListener('resize', navState);
@@ -95,6 +98,14 @@
     .addLabel('done', '+=.6')
     .to('.hero__frame', { clipPath: 'inset(24px 24px 24px 24px round 16px)', duration: .6, ease: 'none' }, 'done')
     .to('.hero__layers', { opacity: 0, duration: .3 }, 'done');
+
+  function setSolidAt() {
+    var st = tl.scrollTrigger;
+    solidAt = st.start + (st.end - st.start) * (tl.labels.done / tl.duration()) + 24;
+    navState();
+  }
+  ST.addEventListener('refresh', setSolidAt);
+  setSolidAt();
 
   /* Pasek tematów: klik przewija płynnie do początku warstwy. */
   sg.forEach(function (s, i) {
