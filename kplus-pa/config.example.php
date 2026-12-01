@@ -1,6 +1,6 @@
 <?php
 /*
- * K+ Group | Public Affairs – konfiguracja formularza.
+ * K+Group | Public Affairs – konfiguracja formularza.
  * Skopiuj ten plik jako config.php (w tym samym folderze co send.php) i uzupełnij dane.
  * config.php nie trafia do repozytorium (.gitignore), a .htaccess blokuje do niego dostęp z przeglądarki.
  */
@@ -14,7 +14,7 @@ return [
 
     // Nadawca wiadomości (zwykle ta sama skrzynka co smtp_user)
     'from_email'  => 'formularz@example.com',
-    'from_name'   => 'K+ Group | Public Affairs',
+    'from_name'   => 'K+Group | Public Affairs',
 
     // Adres, na który trafiają zapytania z formularza
     'to_email'    => 'aknowska@kplus.agency',

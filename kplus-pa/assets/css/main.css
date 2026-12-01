@@ -1,4 +1,4 @@
-/* K+ Group | Public Affairs – landing
+/* K+Group | Public Affairs – landing
    Tokeny i układ wg Figmy (node 749:17823). Desktop 1440. */
 
 /* ---------- Fonty (Inter, self-hosted) ---------- */
@@ -511,3 +511,51 @@ html.bio-open{overflow:hidden}
 .contact__data a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);transition:border-color .2s}
 .contact__data a:hover{border-color:currentColor}
 @media (prefers-reduced-motion:reduce){.cycle__core,.cycle__plus,.cycle__check,.stage__tick{transition:none}}
+
+/* ---------- Uwagi K+ (12.2026): hero, PRGN, pięć wskaźników, nota o poufności ---------- */
+.hero__copy{display:flex;flex-direction:column;gap:16px}
+.hero__text .hero__belief{color:var(--ink);font-weight:500}
+
+.box--accent{background:var(--accent);color:var(--white)}
+.prgn .box{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:96px;align-items:center;padding-top:96px;padding-bottom:96px}
+.prgn__main{display:flex;flex-direction:column;gap:24px}
+.prgn__main .t-body{color:#C3CDE2;max-width:640px}
+.prgn__card{border:1px solid rgba(255,255,255,.2);border-radius:var(--r-card);padding:32px;display:flex;flex-direction:column;gap:32px}
+.prgn__logo{display:flex;align-items:center;gap:16px}
+.prgn__logo b{font-size:44px;line-height:1;font-weight:600;letter-spacing:.02em}
+.prgn__logo small{font-size:13px;line-height:1.35;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-light);padding-left:16px;border-left:1px solid rgba(255,255,255,.25)}
+.prgn__stat{display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,.2);padding-top:32px}
+.prgn__stat b{font-size:72px;line-height:1;font-weight:600;letter-spacing:-.02em}
+.prgn__stat span{font-size:var(--fs-small);line-height:1.5;color:#C3CDE2}
+
+.kpi__lead{max-width:420px}
+.kpi--ink .kpi__lead{color:var(--on-dark-body)}
+.kpi--light .years__bars i{background:var(--accent)}
+.kpi--light .years__levels{color:var(--grey)}
+.bento>.kpi,.bento__row2 .kpi{height:auto;min-height:360px;gap:32px}
+.bento>.kpi--wide{min-height:0}
+.kpi--wide{grid-column:1/-1;height:auto;min-height:280px;flex-direction:row;align-items:flex-end;gap:64px}
+.kpi--wide .kpi__bottom{flex:0 1 600px}
+
+.projects__title{display:flex;flex-direction:column;gap:12px}
+.projects__note{color:var(--grey)}
+
+@media (max-width:1279px){
+  .prgn .box{grid-template-columns:minmax(0,1fr) 340px;gap:56px}
+}
+@media (max-width:1023px){
+  .prgn .box{grid-template-columns:1fr;gap:40px}
+  .prgn__card{max-width:480px}
+  .bento>.kpi,.bento__row2 .kpi{min-height:320px}
+  .bento>.kpi--wide{min-height:0}
+  .kpi--wide{flex-direction:column;align-items:stretch;gap:32px}
+  .kpi--wide .kpi__bottom{flex:none}
+}
+@media (max-width:767px){
+  .prgn .box{padding-top:56px;padding-bottom:56px}
+  .prgn__card{padding:24px;gap:24px}
+  .prgn__stat{padding-top:24px}
+  .prgn__stat b{font-size:56px}
+  .prgn__logo b{font-size:36px}
+  .bento>.kpi,.bento__row2 .kpi{min-height:0}
+}
