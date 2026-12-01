@@ -11,7 +11,7 @@ Prototyp to jeden plik z inline CSS/JS i GSAP z CDN. Przenieś go do struktury l
 
 1. **Hero** (`index.html`, sekcja `<!-- 2. Hero -->`): cała zawartość do wymiany na strukturę z prototypu:
    - przypięta scena na cały ekran,
-   - zdjęcie wejściowe (węzeł drogowy z góry), 4 warstwy zdjęć i finałowy kadr,
+   - zdjęcie wejściowe (estakady z góry, drogi na kilku poziomach), 4 warstwy zdjęć i finałowy kadr,
    - duże słowa,
    - zdanie wejściowe wyrównane do lewej ze wskaźnikiem „Przewiń w dół” pod spodem,
    - H1, lead i przyciski w finale,
@@ -48,7 +48,7 @@ Pliki źródłowe są w `../kplus-pa-hero-warstwy/img/`. Wszystkie pochodzą z A
 
 | Plik | Warstwa | Adobe Stock ID |
 |---|---|---|
-| `wezel.jpg` | wejście (pod zdaniem) | 586493678 |
+| `wezel.jpg` | wejście (pod zdaniem) | 218784008 |
 | `regulacje.jpg` | 1 | 394781421 |
 | `spolecznosci.jpg` | 2 | 422063153 |
 | `inwestycje.jpg` | 3 | 450366183 |
