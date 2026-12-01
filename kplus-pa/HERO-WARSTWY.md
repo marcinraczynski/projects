@@ -13,7 +13,7 @@ Prototyp to jeden plik z inline CSS/JS i GSAP z CDN. Przenieś go do struktury l
    - przypięta scena na cały ekran,
    - 4 warstwy zdjęć i finałowy kadr,
    - duże słowa,
-   - zdanie wejściowe,
+   - zdanie wejściowe na środku ekranu ze wskaźnikiem „Przewiń” pod spodem,
    - H1, lead i przyciski w finale,
    - pasek 4 tematów na dole,
    - wskazówka „Przewiń”.
@@ -64,16 +64,15 @@ Pliki źródłowe są w `../kplus-pa-hero-warstwy/img/`. Wszystkie pochodzą z A
 
 Odtwórz zachowanie prototypu:
 
-1. **Wejście bez przewijania:** pierwsze zdjęcie pojawia się (opacity 0→1, ok. 1,1 s) z lekkim zbliżeniem (scale 1.14→1.06). Po 0,4 s wchodzi zdanie wejściowe, po 0,7 s słowo „Regulacje.” (y 40→0, power3.out). Pierwszy segment paska jest aktywny.
+1. **Wejście bez przewijania:** pierwsze zdjęcie pojawia się (opacity 0→1, ok. 1,1 s) z lekkim zbliżeniem (scale 1.14→1.06). Po 0,4 s na środku ekranu wchodzi zdanie wejściowe (`clamp(28px, 3.6vw, 52px)`, waga 500, wyśrodkowane) z delikatnym ciemnym radialnym cieniem za tekstem. Pod nim jest wskaźnik „Przewiń”: kółko 52 px z cienką obwódką, w środku strzałka w dół, która w pętli wjeżdża od góry i wyjeżdża dołem (1,8 s; przy reduced motion stoi). Słowo „Regulacje.” jeszcze się nie pokazuje, a żaden segment paska nie jest aktywny.
 2. **Dalej tylko scroll:** sekcja ma ok. 600vh, scena jest `sticky` na 100vh, timeline ze `scrub: .7`, **bez snapowania**.
-   - Zdanie wejściowe znika na starcie scrolla.
+   - Na starcie scrolla zdanie wejściowe razem ze wskaźnikiem odpływa w górę i znika. Zaraz potem wjeżdża „Regulacje.” i aktywuje się pierwszy segment paska. Ten sam schemat mają kolejne warstwy.
    - Każda kolejna warstwa: poprzednie słowo blednie do opacity .16, ale zostaje na ekranie. Nowe zdjęcie robi crossfade z Ken Burns (scale 1.14→1), a nowe słowo wjeżdża od dołu.
    - Segment paska wypełnia się w czasie trwania warstwy, a aktywne etykiety robią się białe.
    - Finał: słowa odpływają w górę (stagger), wchodzi kadr finałowy. H1 i lead z przyciskami wchodzą kolejno, a cień przechodzi w gradient od lewej.
    - Na końcu cała ramka zmniejsza się do `inset(24px round 16px)`, czyli do zaokrąglonego kontenera jak reszta sekcji. Pasek tematów znika.
 3. **Pozycje słów** (procenty ekranu, left/top): Regulacje 7/20, Społeczności 38/52, Inwestycje 12/40, Debata 54/24. Rozmiar `clamp(52px, 9vw, 144px)`, waga 600, tracking −0.035em. Na EN sprawdź, czy dłuższe słowa nie wychodzą poza ekran, i w razie potrzeby przesuń left.
 4. **Pasek tematów:** to przyciski. Klik przewija płynnie do początku danej warstwy. Działa z klawiatury i ma widoczny focus.
-5. **Wskazówka „Przewiń”** znika po pierwszych pikselach scrolla.
 6. **Zdanie pod hero:** słowa zmieniają kolor z `#C9CDD3` na `--navy` razem ze scrollem (ScrollTrigger, scrub).
 
 ## 5. Mobile, dostępność, wydajność
@@ -82,7 +81,7 @@ Odtwórz zachowanie prototypu:
   - używaj `100svh` zamiast 100vh,
   - sekcja ok. 450vh,
   - słowa `clamp(44px, 13vw, 64px)` przy left 6%,
-  - pasek tematów 2×2, bez wskazówki „Przewiń”,
+  - pasek tematów 2×2, wskaźnik „Przewiń” zostaje pod zdaniem,
   - H1 i lead nie mogą nachodzić na pasek.
 - **`prefers-reduced-motion: reduce`:** bez przypinania i bez animacji. Widać kadr finałowy z H1, leadem i przyciskami, słowa jako statyczna, wyblakła warstwa w tle, wszystkie segmenty wypełnione, a zdanie pod hero w kolorze granatowym.
 - **Bez JS:** ten sam stan co przy reduced motion, ustawiony w CSS jako domyślny. JS dopiero przełącza go w tryb animacji, np. klasą na `<html>`.
