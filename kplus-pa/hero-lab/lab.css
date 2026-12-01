@@ -1,0 +1,51 @@
+/* K+ PA – laboratorium hero (koncepcje). Wspólna skorupa: pudełko hero na cały ekran,
+   paski rozdziałów (styl tematów z obecnego hero) i przycisk pauzy. */
+.lab-hero{padding:12px var(--gutter)}
+.lab-box{position:relative;border-radius:var(--r-box);overflow:hidden;background:var(--bg);
+  height:max(640px, calc(100svh - var(--nav-h) - 24px));max-height:980px;isolation:isolate}
+.lab-stage{position:absolute;inset:0;z-index:0}
+.lab-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lab-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;
+  padding:56px max(var(--pad-x), calc((100% - var(--content)) / 2)) 40px;pointer-events:none}
+.lab-in a,.lab-in button{pointer-events:auto}
+.lab-text{display:flex;flex-direction:column;gap:28px;max-width:600px}
+.lab-text .t-body{color:var(--grey)}
+.lab-btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Dolny pasek: rozdziały filmu + pauza */
+.lab-bar{display:flex;align-items:flex-end;gap:24px}
+.lab-chapters{flex:1;display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:24px}
+.lab-ch{display:flex;flex-direction:column;gap:12px;text-align:left;color:var(--grey-2);cursor:pointer}
+.lab-ch .topic__bar{height:3px;border-radius:2px;background:#D9DCE2;overflow:hidden}
+.lab-ch .topic__bar i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.lab-ch b{display:flex;gap:10px;align-items:baseline;font-weight:600;font-size:16px;line-height:1.35;color:inherit}
+.lab-ch b .t-num{color:inherit}
+.lab-ch.is-on{color:var(--ink)}
+.lab-ch.is-on .t-num{color:var(--accent)}
+.lab-ch.is-done .topic__bar i{transform:scaleX(1)}
+.lab-ch:hover{color:var(--ink)}
+.lab-pause{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.7);
+  display:grid;place-items:center;transition:border-color .2s}
+.lab-pause:hover{border-color:var(--grey-2)}
+.lab-pause svg{width:14px;height:14px}
+.lab-pause .i-play{display:none}
+.lab-pause[aria-pressed="true"] .i-play{display:block}
+.lab-pause[aria-pressed="true"] .i-pause{display:none}
+
+/* Mała etykieta koncepcji w rogu – tylko w podglądzie */
+.lab-tag{position:fixed;left:16px;bottom:16px;z-index:60;background:var(--ink);color:#fff;font-size:13px;line-height:1.3;
+  padding:8px 12px;border-radius:8px;letter-spacing:.02em}
+.lab-tag a{text-decoration:underline;text-underline-offset:2px;opacity:.8;margin-left:8px}
+
+@media (max-width:1023px){
+  .lab-in{padding:40px var(--pad-x) 28px}
+  .lab-chapters{gap:16px}
+}
+@media (max-width:767px){
+  .lab-box{height:auto;min-height:calc(100svh - var(--nav-h) - 24px);max-height:none}
+  .lab-in{gap:40px}
+  .lab-ch b{font-size:14px}
+  .lab-ch b span:not(.t-num){display:none}
+  .lab-chapters{gap:10px}
+  .lab-btns .btn{flex:1 1 auto}
+}

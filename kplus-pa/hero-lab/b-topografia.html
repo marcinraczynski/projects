@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hero B · Topografia | K+ PA</title>
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="lab.css">
+<style>
+.lab-stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,var(--bg) 0%,rgba(243,243,239,.94) 32%,rgba(243,243,239,0) 56%)}
+.b-statement{position:absolute;left:max(var(--pad-x), calc((100% - var(--content)) / 2));bottom:128px;z-index:2;max-width:520px;padding-left:20px;border-left:2px solid var(--accent);
+  font-size:18px;line-height:1.5;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.b-statement strong{font-weight:600;color:var(--accent)}
+.b-statement.is-on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.b-statement{opacity:1;transform:none}}
+@media (max-width:1023px){.lab-stage::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(243,243,239,.92) 45%,rgba(243,243,239,0) 72%)}
+  .b-statement{position:relative;left:auto;bottom:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do&nbsp;treści</a>
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="#top" aria-label="K+ Group Public Affairs, początek strony">
+      <img src="../assets/img/logo-kplus.svg" width="84" height="40" alt="K+">
+      <span>Public Affairs</span>
+    </a>
+    <div class="nav__right">
+      <nav aria-label="Główna">
+        <ul class="nav__links">
+          <li><a href="#tresc">Usługi</a></li>
+          <li><a href="#tresc">Jak pracujemy</a></li>
+          <li><a href="#tresc">Doświadczenie</a></li>
+          <li><a href="#tresc">Zespół</a></li>
+          <li><a href="#tresc">Kontakt</a></li>
+        </ul>
+      </nav>
+      <div class="lang"><a href="#" aria-current="true" lang="pl">PL</a><i aria-hidden="true"></i><a href="#" lang="en">EN</a></div>
+    </div>
+  </div>
+</header>
+<main id="tresc">
+<section class="lab-hero" id="top" aria-labelledby="hero-title">
+  <div class="lab-box">
+    <div class="lab-stage" aria-hidden="true"></div>
+    <div class="lab-in">
+      <div class="lab-text">
+        <h1 class="t-display" id="hero-title">Biznes nie&nbsp;działa w&nbsp;próżni.</h1>
+        <p class="t-body">Decyzje polityczne, zmiany regulacyjne, geopolityka i&nbsp;nastroje społeczne kształtują warunki prowadzenia biznesu. Pomagamy organizacjom rozumieć te procesy, przewidywać zmiany, budować strategiczne relacje i&nbsp;skutecznie reprezentować swoje interesy.</p>
+        <div class="lab-btns">
+          <a class="btn btn--primary" href="#tresc">Porozmawiajmy</a>
+          <a class="btn btn--secondary" href="#tresc">Nasze usługi</a>
+        </div>
+      </div>
+      <p class="b-statement">Wierzymy, że rolą Public Affairs jest nie&nbsp;tylko reagowanie na&nbsp;zmiany w&nbsp;otoczeniu biznesowym, ale przede wszystkim <strong>jego aktywne kształtowanie.</strong></p>
+      <div class="lab-bar">
+        <div class="lab-chapters" style="--n:3">
+          <button class="lab-ch" type="button"><span class="topic__bar"><i></i></span><b><span class="t-num">01</span><span>Rozpoznanie terenu</span></b></button>
+          <button class="lab-ch" type="button"><span class="topic__bar"><i></i></span><b><span class="t-num">02</span><span>Zmiana warunków</span></b></button>
+          <button class="lab-ch" type="button"><span class="topic__bar"><i></i></span><b><span class="t-num">03</span><span>Wytyczona droga</span></b></button>
+        </div>
+        <button class="lab-pause" type="button" aria-pressed="false" aria-label="Zatrzymaj animację">
+          <svg class="i-pause" viewBox="0 0 14 14"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/></svg>
+          <svg class="i-play" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<p class="lab-tag">Koncepcja B · Topografia</p>
+<script src="lab.js"></script>
+<script>
+/* Koncepcja B – topografia otoczenia.
+   Teren = cztery wzniesienia (siły otoczenia) + drobny szum; poziomice liczone na bieżąco (marching squares).
+   01 Rozpoznanie terenu: poziomice rysują się od zera, pojawiają się opisy wzniesień.
+   02 Zmiana warunków: wzniesienia rosną i maleją, teren się przesuwa.
+   03 Wytyczona droga: granatowa trasa przez doliny, od „Dziś” do „Celu”, z punktami etapów. */
+(function () {
+  var L = Lab, stage = document.querySelector('.lab-stage'), S = L.canvas(stage), ctx = S.ctx;
+  var statement = document.querySelector('.b-statement');
+  var H = [
+    { x: .62, y: .30, r: .15, h: 1.0, label: 'Decyzje polityczne', ph: 0 },
+    { x: .87, y: .36, r: .13, h: .8, label: 'Regulacje', ph: 1.9 },
+    { x: .70, y: .74, r: .16, h: .9, label: 'Geopolityka', ph: 3.3 },
+    { x: .95, y: .82, r: .12, h: .7, label: 'Nastroje społeczne', ph: 4.6 }
+  ];
+  var START = { x: .55, y: .80 }, GOAL = { x: .92, y: .16 };
+  var WAY = ['Analiza', 'Scenariusze', 'Relacje', 'Rzecznictwo'];
+  var CELL = 11, cols, rows, grid, LEV = 16;
+  function mob() { return S.w < 1024; }
+  function pos(o) { return mob() ? { x: (.1 + (o.x - .5) * 1.7) * S.w, y: (.5 + o.y * .46) * S.h } : { x: o.x * S.w, y: o.y * S.h }; }
+  S.onResize = function () { cols = Math.ceil(S.w / CELL) + 1; rows = Math.ceil(S.h / CELL) + 1; grid = new Float32Array(cols * rows); route = null; };
+  S.onResize();
+
+  var amp = [1, 1, 1, 1], drift = 0, route = null, routeT = -1;
+  function height(x, y, t) {
+    var sc = Math.min(S.w, S.h) * 1.1, v = 0;
+    for (var i = 0; i < 4; i++) {
+      var c = pos(H[i]), dx = x - c.x - Math.sin(drift * .7 + H[i].ph) * 40, dy = y - c.y - Math.cos(drift * .5 + H[i].ph) * 30;
+      var r = H[i].r * sc; v += H[i].h * amp[i] * Math.exp(-(dx * dx + dy * dy) / (2 * r * r));
+    }
+    return v + L.noise3(x * .0035, y * .0035, drift * .25) * .12 + L.noise3(x * .009, y * .009, drift * .4) * .035;
+  }
+  function sample(t) {
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) grid[j * cols + i] = height(i * CELL, j * CELL, t);
+  }
+  function contours(reveal) {
+    var lo = -.15, hi = 1.15;
+    for (var l = 1; l < LEV; l++) {
+      var iso = lo + (hi - lo) * l / LEV, major = l % 4 === 0, high = l > LEV * .62;
+      ctx.strokeStyle = high ? 'rgba(91,127,204,' + (major ? .75 : .5) + ')' : 'rgba(94,94,94,' + (major ? .5 : .26) + ')';
+      ctx.lineWidth = major ? 1.2 : .8; ctx.beginPath();
+      for (var j = 0; j < rows - 1; j++) for (var i = 0; i < cols - 1; i++) {
+        var a = grid[j * cols + i], b = grid[j * cols + i + 1], c = grid[(j + 1) * cols + i + 1], d = grid[(j + 1) * cols + i];
+        var k = (a > iso ? 8 : 0) | (b > iso ? 4 : 0) | (c > iso ? 2 : 0) | (d > iso ? 1 : 0);
+        if (k === 0 || k === 15) continue;
+        if (reveal < 1 && (i * CELL) > reveal * S.w * 1.2 - (j * CELL) * .2) continue;
+        var x = i * CELL, y = j * CELL;
+        var T = [x + CELL * (iso - a) / (b - a), y], R = [x + CELL, y + CELL * (iso - b) / (c - b)],
+            B = [x + CELL * (iso - d) / (c - d), y + CELL], Lf = [x, y + CELL * (iso - a) / (d - a)];
+        switch (k) {
+          case 1: case 14: ln(Lf, B); break; case 2: case 13: ln(B, R); break; case 3: case 12: ln(Lf, R); break;
+          case 4: case 11: ln(T, R); break; case 6: case 9: ln(T, B); break; case 7: case 8: ln(Lf, T); break;
+          case 5: ln(Lf, T); ln(B, R); break; case 10: ln(T, R); ln(Lf, B); break;
+        }
+      }
+      ctx.stroke();
+    }
+  }
+  function ln(p, q) { ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); }
+
+  /* Trasa: najtańsza droga po siatce (koszt rośnie z wysokością), wygładzona. */
+  function plan() {
+    var n = cols * rows, dist = new Float32Array(n).fill(1e9), prev = new Int32Array(n).fill(-1), done = new Uint8Array(n);
+    var s = pos(START), g = pos(GOAL);
+    var si = Math.round(s.y / CELL) * cols + Math.round(s.x / CELL), gi = Math.min(rows - 1, Math.round(g.y / CELL)) * cols + Math.min(cols - 1, Math.round(g.x / CELL));
+    var heap = [[0, si]]; dist[si] = 0;
+    function push(e) { heap.push(e); var i = heap.length - 1; while (i > 0) { var p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; var t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p; } }
+    function pop() { var top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; var i = 0; for (;;) { var l = 2 * i + 1, r = l + 1, m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; var t = heap[m]; heap[m] = heap[i]; heap[i] = t; i = m; } } return top; }
+    var D = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.414], [1, -1, 1.414], [-1, 1, 1.414], [-1, -1, 1.414]];
+    while (heap.length) {
+      var e = pop(), u = e[1]; if (done[u]) continue; done[u] = 1; if (u === gi) break;
+      var ux = u % cols, uy = (u / cols) | 0;
+      for (var k = 0; k < 8; k++) {
+        var vx = ux + D[k][0], vy = uy + D[k][1]; if (vx < 0 || vy < 0 || vx >= cols || vy >= rows) continue;
+        var v = vy * cols + vx, hgt = Math.max(0, grid[v]), px = vx * CELL, py = vy * CELL, out = mob() ? (py < S.h * .5 || py > S.h * .9 || px < 30 || px > S.w - 30) : (px < S.w * .5 || py < S.h * .1 || py > S.h * .82 || px > S.w - 60);
+        var c = D[k][2] * (1 + 14 * hgt + 25 * hgt * hgt + (out ? 60 : 0));
+        if (dist[u] + c < dist[v]) { dist[v] = dist[u] + c; prev[v] = u; push([dist[v], v]); }
+      }
+    }
+    var pts = []; for (var w = gi; w !== -1; w = prev[w]) pts.push([(w % cols) * CELL, ((w / cols) | 0) * CELL]);
+    pts.reverse();
+    var ds = []; for (var z = 0; z < pts.length; z += 7) ds.push(pts[z]); ds.push(pts[pts.length - 1]); pts = ds;
+    for (var it = 0; it < 4; it++) { var q = [pts[0]]; for (var i = 0; i < pts.length - 1; i++) { var a = pts[i], b = pts[i + 1]; q.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]); } q.push(pts[pts.length - 1]); pts = q; }
+    var len = [0]; for (i = 1; i < pts.length; i++) len[i] = len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    return { pts: pts, len: len };
+  }
+  function at(r, d) { for (var i = 1; i < r.pts.length; i++) if (r.len[i] >= d) return r.pts[i]; return r.pts[r.pts.length - 1]; }
+
+  function frame() {
+    ctx.strokeStyle = 'rgba(17,17,17,.18)'; ctx.lineWidth = 1; ctx.strokeRect(20.5, 20.5, S.w - 41, S.h - 41);
+    ctx.fillStyle = 'rgba(17,17,17,.35)'; ctx.font = '500 10px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    var step = 96, n = 0;
+    for (var x = 20 + step; x < S.w - 40; x += step, n++) { ctx.fillRect(x, 20, 1, 6); ctx.fillRect(x, S.h - 26, 1, 6); }
+    for (var y = 20 + step; y < S.h - 40; y += step) { ctx.fillRect(20, y, 6, 1); ctx.fillRect(S.w - 26, y, 6, 1); }
+    ctx.textAlign = 'left';
+  }
+
+  var frozen = 0;
+  function draw(t, ci, p, dt, live) {
+    if (live) drift += dt * .00009 * (ci === 1 ? 4 : ci === 2 ? .35 : 1);
+    for (var i = 0; i < 4; i++) amp[i] = .75 + .35 * Math.sin(drift * 2.2 + H[i].ph) + (ci === 1 && i === 1 ? .6 * Math.sin(Math.PI * p) : 0);
+    sample(t);
+    ctx.clearRect(0, 0, S.w, S.h);
+    frame();
+    var reveal = ci === 0 ? L.inout(L.seg(p, 0, .7)) : 1;
+    if (L.reduce) reveal = 1;
+    contours(reveal);
+    // opisy wzniesień
+    ctx.font = '600 11px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
+    for (i = 0; i < 4; i++) {
+      var c = pos(H[i]), a = ci === 0 ? L.seg(p, .35 + i * .1, .55 + i * .1) : 1; if (L.reduce) a = 1;
+      var cx = c.x + Math.sin(drift * .7 + H[i].ph) * 40, cy = c.y + Math.cos(drift * .5 + H[i].ph) * 30;
+      ctx.fillStyle = 'rgba(17,17,17,' + .85 * a + ')'; ctx.fillRect(cx - 3, cy - .6, 6, 1.2); ctx.fillRect(cx - .6, cy - 3, 1.2, 6);
+      var lab = H[i].label.toUpperCase(), lv = Math.round(amp[i] * H[i].h * 100), tw = ctx.measureText(lab).width + lab.length;
+      var tx = cx + 10; if (tx + tw > S.w - 36) tx = cx - 10 - tw;
+      pill(lab, tx, cy, a); ctx.fillStyle = 'rgba(91,127,204,' + a + ')'; ctx.font = '500 11px Inter, system-ui, sans-serif';
+      ctx.fillText('▲ ' + lv, tx, cy + 16); ctx.font = '600 11px Inter, system-ui, sans-serif';
+    }
+    // trasa
+    if (ci === 2 || L.reduce) {
+      if (!route || routeT !== ci) { route = plan(); routeT = ci; }
+      var pr = L.reduce ? 1 : L.inout(L.seg(p, .04, .6)), fade = L.reduce ? 1 : 1 - L.seg(p, .94, 1), total = route.len[route.len.length - 1], d = total * pr;
+      ctx.save(); ctx.globalAlpha = fade;
+      ctx.strokeStyle = 'rgba(243,243,239,.9)'; ctx.lineWidth = 7; path(route, d); ctx.stroke();
+      ctx.strokeStyle = '#16294D'; ctx.lineWidth = 2.2; path(route, d); ctx.stroke();
+      // etapy
+      for (i = 0; i < 4; i++) {
+        var dd = total * (i + 1) / 5; if (dd > d) break;
+        var pt = at(route, dd); ctx.fillStyle = '#F3F3EF'; ctx.strokeStyle = '#16294D'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(pt[0], pt[1], 5, 0, 6.283); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#16294D'; ctx.font = '600 12px Inter, system-ui, sans-serif'; var ww = ctx.measureText(WAY[i]).width; ctx.fillText(WAY[i], pt[0] + 12 + ww > S.w - 40 ? pt[0] - 12 - ww : pt[0] + 12, pt[1] - 12);
+      }
+      var s = route.pts[0], g = route.pts[route.pts.length - 1];
+      dot(s[0], s[1], 'Dziś', 1);
+      if (pr > .98) dot(g[0], g[1], 'Cel', 2);
+      ctx.restore();
+    } else route = null;
+    statement.classList.toggle('is-on', L.reduce || (ci === 2 && p > .45 && p < .96));
+  }
+  function path(r, d) { ctx.beginPath(); ctx.moveTo(r.pts[0][0], r.pts[0][1]); for (var i = 1; i < r.pts.length && r.len[i] <= d; i++) ctx.lineTo(r.pts[i][0], r.pts[i][1]); }
+  function dot(x, y, s, kind) {
+    ctx.fillStyle = '#16294D'; ctx.beginPath(); ctx.arc(x, y, kind === 2 ? 7 : 5, 0, 6.283); ctx.fill();
+    if (kind === 2) { ctx.strokeStyle = 'rgba(22,41,77,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, 14, 0, 6.283); ctx.stroke(); }
+    ctx.font = '600 13px Inter, system-ui, sans-serif'; ctx.fillText(s, kind === 2 ? x - 46 : x - 12 - ctx.measureText(s).width, y + 2);
+  }
+  function pill(s, x, y, a) {
+    var w = ctx.measureText(s).width + s.length + 12;
+    ctx.fillStyle = 'rgba(243,243,239,' + .85 * a + ')'; ctx.fillRect(x - 6, y - 10, w, 20);
+    ctx.fillStyle = 'rgba(17,17,17,' + .8 * a + ')';
+    if ('letterSpacing' in ctx) { ctx.letterSpacing = '1px'; ctx.fillText(s, x, y); ctx.letterSpacing = '0px'; } else ctx.fillText(s, x, y);
+  }
+  L.film({ chapters: [{ dur: 6000 }, { dur: 7000 }, { dur: 10000 }], restAt: 13000 + 7000, onFrame: draw });
+})();
+</script>
+</body>
+</html>
