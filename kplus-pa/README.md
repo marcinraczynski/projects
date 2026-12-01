@@ -1,4 +1,4 @@
-# K+ Group | Public Affairs – landing
+# K+Group | Public Affairs – landing
 
 Statyczna strona (HTML, CSS, JS) + `send.php` dla formularza. Wersja PL: `index.html`, EN: `en/index.html` (krok 6).
 

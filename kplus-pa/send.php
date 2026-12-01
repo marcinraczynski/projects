@@ -1,6 +1,6 @@
 <?php
 /*
- * K+ Group | Public Affairs – obsługa formularza kontaktowego.
+ * K+Group | Public Affairs – obsługa formularza kontaktowego.
  * Wysyłka przez SMTP (PHPMailer), odpowiedź w JSON. Bez JS (zwykły POST) wraca na stronę z ?form=ok|error#kontakt.
  * Ochrona: honeypot "website", minimalny czas wypełnienia (pole "ts"), limit prób z IP, walidacja po stronie serwera.
  */
@@ -145,7 +145,7 @@ $hits[] = $now;
 
 /* ---------- wiadomość ---------- */
 $body = implode("\n", [
-    'Nowe zapytanie z formularza K+ Group | Public Affairs (' . strtoupper($lang) . ')',
+    'Nowe zapytanie z formularza K+Group | Public Affairs (' . strtoupper($lang) . ')',
     '',
     'Imię i nazwisko: ' . $name,
     'Organizacja: ' . ($org !== '' ? $org : '-'),
