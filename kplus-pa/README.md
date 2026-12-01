@@ -29,7 +29,7 @@ Hero „Warstwy” według `HERO-WARSTWY.md`, wzorzec 1:1 to `../kplus-pa-hero-w
 - Dalej tylko scroll: sekcja 600vh (mobile 450vh), scena sticky 100svh, scrub, bez snapowania. Cztery warstwy zdjęć ze słowami (Regulacje, Społeczności, Inwestycje, Debata), pasek warstw na dole pokazuje postęp, klik przewija do warstwy.
 - Finał: kadr z wiatrakami, H1, lead i dwa przyciski, potem cała ramka zwęża się do zaokrąglonego kontenera (24 px, promień 16 px).
 - Pod hero zdanie „Wierzymy, że rolą Public Affairs…”, którego słowa przy przewijaniu przechodzą z szarego w granat.
-- Nawigacja nad hero jest przezroczysta z białym logo. Białe tło dostaje, gdy ramka finału zaczyna się zwężać (bez animacji: po 40 px scrolla), żeby H1 nie wchodziło pod menu.
+- Nawigacja nad hero jest przezroczysta z białym logo. Białe tło dostaje po lekkim scrollu (100 px) za zwężoną ramką finału (bez animacji: po 40 px scrolla), żeby H1 nie wchodziło pod menu.
 - Animowane są tylko `opacity`, `transform` i `clip-path`. Tryb animacji włącza klasa `hero-anim` na `<html>` (skrypt w `<head>`).
 - Bez JS i przy `prefers-reduced-motion`: bez przypinania, widać kadr finałowy z H1 i przyciskami, wyblakłe słowa, pełny pasek, zdanie w granacie.
 - Zdjęcia: `assets/img/hero/*-1920.webp` i `*-1200.webp` (srcset), `og.jpg` 1200×630 do podglądu linku. Źródło: darmowa kolekcja Adobe Stock (pricing „free”, licencja standardowa przez konto Adobe Marcina, sprawdzone 2026-12-01). Pliki w prototypie są bez znaku wodnego, 2200 px. ID: węzeł 218784008, regulacje 394781421, społeczności 238886031, inwestycje 450366183, debata 474357143, wiatraki 454196112. Kadr finałowy to osobny plik, łatwy do podmiany.

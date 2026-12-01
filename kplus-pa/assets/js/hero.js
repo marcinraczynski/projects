@@ -13,7 +13,7 @@
   if (!anim) root.classList.remove('hero-anim');
 
   /* ---------- Nawigacja: przezroczysta nad hero, białe tło po zjechaniu ---------- */
-  /* Białe tło wraca, gdy ramka zaczyna się zwężać (tryb animacji) albo po lekkim scrollu (tryb statyczny),
+  /* Białe tło wraca po lekkim scrollu za zwężoną ramką (tryb animacji) albo po lekkim scrollu (tryb statyczny),
      żeby H1 nie wchodziło pod menu. */
   var statement = document.querySelector('.statement');
   var solidAt = 40;
@@ -101,7 +101,7 @@
 
   function setSolidAt() {
     var st = tl.scrollTrigger;
-    solidAt = st.start + (st.end - st.start) * (tl.labels.done / tl.duration()) + 24;
+    solidAt = st.end + 100; /* ramka już zwężona, potem jeszcze lekki scroll */
     navState();
   }
   ST.addEventListener('refresh', setSolidAt);
