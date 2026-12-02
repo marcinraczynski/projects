@@ -36,6 +36,8 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
   - Generator: `python3 _zrodla/generuj-blog.py` (treść w liście `WPISY`, twarde spacje automatycznie), style w `css/blog.css`. `generuj-podstrony.py` już nie buduje bloga.
   - Kolejne tematy (do ustalenia): realizacje od kuchni, pytania klientów, zgodnie z cyklami social media.
 
+- [x] Etap 1.11: archiwum starej strony solidhale.pl (`archiwum-stara-strona/`, stan na 2.12.2026): pełna mapa 94 adresów z title, meta description, H1 i propozycją 301 (`mapa-url-seo.md`), treści oferty, realizacji (z adresami 386 zdjęć), bloga (29 wpisów), FAQ, opinie, oferta pracy, dane firmy i teksty prawne. Zdjęcia nie są pobrane, tylko adresy.
+
 ## Następny krok
 
 - [ ] Pokazanie klientowi, zebranie danych (arkusz xlsx), akceptacja frontu. Potem faza 2 (WordPress).
