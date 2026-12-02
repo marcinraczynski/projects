@@ -6,7 +6,7 @@ co reszta podstron (nagłówek, kontakt i stopka z realizacje.html).
 
 Uruchom z folderu solid-hale:  python3 _zrodla/generuj-blog.py
 Treść wpisów jest w liście WPISY poniżej. Wpisy są przykładowe, do zatwierdzenia przez klienta
-(na stronie widać żółtą etykietę). W WordPressie lista = archiwum wpisów, wpis = single.php.
+(bez oznaczenia na stronie, na prośbę Marcina). W WordPressie lista = archiwum wpisów, wpis = single.php.
 
 Bloki treści: ('h2', tekst), ('p', tekst), ('ul', [punkty]), ('cta', (nagłówek, tekst, adres, przycisk)),
 ('info', tekst). W tekście można używać <a>, <strong>, <em>. Twarde spacje dodawane są automatycznie.
@@ -191,7 +191,6 @@ def page(fname, title, body, desc):
 assert '<link rel="stylesheet" href="css/front.css">' in HEAD, 'brak css/front.css w powłoce'
 assert 'href="blog.html">Blog</a>' in HEAD, 'brak pozycji Blog w menu'
 
-PRZYKLAD = T('Wpis przykładowy, do zatwierdzenia przez klienta. Data publikacji i ewentualny autor do uzupełnienia.', True)
 
 
 def meta_line(w, dark=False):
@@ -226,9 +225,8 @@ lst = '''<!-- HERO PODSTRONY -->
 </section>
 
 <!-- WPISY -->
-<section style="background: #F3F3F1; padding: 72px 0 96px">
+<section style="background: #FFFFFF; padding: 72px 0 96px">
   <div style="max-width: 1320px; margin: 0 auto; padding: 0 32px">
-    <div style="margin-bottom: 32px">%s</div>
     %s
     <div class="bgrid">
       %s
@@ -237,7 +235,6 @@ lst = '''<!-- HERO PODSTRONY -->
 </section>
 ''' % (crumbs((None, 'Blog')), nb('Poradniki o budowie hal stalowych: koszty, formalności i technologia. Krótko i konkretnie, z odnośnikiem do konfiguratora przy każdym temacie.'),
        ''.join('<a href="blog-%s.html">%s</a>' % (w['slug'], w['kat']) for w in WPISY),
-       T('Trzy wpisy przykładowe, do zatwierdzenia przez klienta. Kolejne tematy w planie: realizacje od kuchni i pytania klientów (zgodnie z cyklami w social media).', True),
        karta(WPISY[0], True), '\n      '.join(karta(w) for w in WPISY[1:]))
 lst += cta('Wolisz od&nbsp;razu policzyć?', 'Szacunkowy koszt hali zobaczysz w konfiguratorze, bez podawania danych.', 'konfigurator.html', 'Uruchom konfigurator')
 page('blog.html', 'Blog', lst, 'Poradniki o budowie hal stalowych: koszty, formalności i technologia.')
@@ -290,7 +287,6 @@ for i, w in enumerate(WPISY):
     <figure class="art-img cut"><img src="img/%s" alt="%s"></figure>
     <div class="art-lay">
       <article class="art">
-        <div style="margin-bottom: 28px">%s</div>
         %s
       </article>
       <aside class="art-side">
@@ -321,7 +317,7 @@ for i, w in enumerate(WPISY):
   </div>
 </section>
 ''' % (crumbs(('blog.html', 'Blog'), (None, nb(w['tytul']))), meta_line(w, True), nb(w['tytul']), nb(w['lead']),
-       w['img'], w['alt'], PRZYKLAD, '\n        '.join(blok(b) for b in w['tresc']),
+       w['img'], w['alt'], '\n        '.join(blok(b) for b in w['tresc']),
        label('W tym wpisie'), toc, nb('Ustaw wymiary i obudowę. Szacunek netto zobaczysz od razu, bez podawania danych.'), w['cta'][2], ARR,
        label('Blog'), '\n      '.join(karta(x) for x in inne))
     body += cta(*w['cta'])
