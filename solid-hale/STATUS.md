@@ -24,13 +24,20 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
   - Przegląd działów: na głównej kafelek „Hale produkcyjne” prowadził do kariery, a „Hale rolnicze” do wiat (poprawione); gotowe warianty na ofercie i podstronach rodzajów otwierają konfigurator z wariantem; przyciski konfiguratora na podstronach rodzajów z przeznaczeniem; stopka „Oferta” z kotwicami sekcji; „Blog” prowadzi do szablonu `blog.html`; poziome przewijanie tabeli na `hale-stalowe.html` (telefon) usunięte; tekst w polu „Wiadomość” zamieniony na podpowiedź.
   - Arkusz dla klienta: `_zrodla/generuj-excel.py` (stawki konfiguratora, przeznaczenia, warianty, test wyceny liczący jak strona, dane realizacji). Gotowy plik w plikach projektu: `solid-hale/Solid Hale - dane konfiguratora i realizacji.xlsx`.
 
+- [x] Etap 1.10: blog (gałąź `claude/project-thread-d4zvcj`):
+  - „Blog” w menu głównym wszystkich stron (przed „Kontakt”), w stopce i pasku górnym był już wcześniej.
+  - Lista `blog.html` (wyróżniony pierwszy wpis, karty z kategorią i czasem czytania) i szablon wpisu `blog-<slug>.html` (hero, zdjęcie, spis treści, boczna karta konfiguratora, CTA w treści i na końcu, „Czytaj też”).
+  - Trzy przykładowe wpisy, oznaczone żółtą etykietą „do zatwierdzenia przez klienta”, bez cen: „Od czego zależy koszt hali stalowej” (Poradnik, CTA `#standard`), „Pozwolenie na budowę hali: od czego zacząć” (Formalności, CTA `#pod-klucz`), „Hala ciepła czy zimna: jak wybrać obudowę” (Technologia, CTA `#nie-wiem`).
+  - Generator: `python3 _zrodla/generuj-blog.py` (treść w liście `WPISY`, twarde spacje automatycznie), style w `css/blog.css`. `generuj-podstrony.py` już nie buduje bloga.
+  - Kolejne tematy (do ustalenia): realizacje od kuchni, pytania klientów, zgodnie z cyklami social media.
+
 ## Następny krok
 
 - [ ] Pokazanie klientowi, zebranie danych (arkusz xlsx), akceptacja frontu. Potem faza 2 (WordPress).
 
 ## Drobne poprawki na później
 
-- Adresy Facebook / Instagram, strona Blog i polityki: brak, linki zostają „#”.
+- Adresy Facebook / Instagram i polityki: brak, linki zostają „#”.
 - `404.html` w podfolderze GitHub Pages nie działa automatycznie (tylko w katalogu głównym repo); w WordPressie to szablon `404.php`.
 - Do potwierdzenia z klientem: czy zdjęcie `magazyn.jpg` (żółty pas) to Fimm Logistick i czy dwie karty „Gospodarstwo rolne” na podstronie hal rolniczych to ta sama realizacja (obie prowadzą do jednej podstrony).
 
