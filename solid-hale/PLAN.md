@@ -50,6 +50,23 @@ Folder `solid-hale/`, czysty HTML/CSS/JS, bez builda.
 - Analityka (GA4 / GTM) z banerem zgód (Consent Mode v2), zdarzenia: wysłanie konfiguratora, formularza, kliknięcia tel/mail.
 - Zdjęcie noindex na produkcji, przekierowania, test po migracji.
 
+## Cel docelowy: strona przyjazna AI i SEO
+
+Cała strona ma docelowo dobrze wypadać w Google i w odpowiedziach asystentów AI (ChatGPT, Claude, Perplexity, Gemini). Nie przerabiamy teraz reszty frontu, to kierunek dla fazy 2 i 5. Blog jest pierwszym miejscem, gdzie to zastosowano (`_zrodla/generuj-blog.py`).
+
+- **Blog jako narzędzie SEO i źródło leadów**, nie miejsce do czytania. Link tylko w pasku górnym i stopce (nie w menu głównym). Każdy wpis kończy się wyraźnym CTA do konfiguratora.
+- **Treści „answer-first”**: krótka odpowiedź w pierwszych 2 do 4 zdaniach, nagłówki H2 jako pytania klientów, jasne definicje, liczby tylko jako szacunek lub ze źródłem (np. ustawowe terminy), bez upychania słów kluczowych. Ten sam wzór na stronach ofertowych (hale magazynowe, rolnicze itd.).
+- **FAQ** na końcu wpisów i stron ofertowych, z danymi strukturalnymi FAQPage. Pytania brać z zapytań, które dostaje Aneta, i z FAQ starej strony (`archiwum-stara-strona/faq.md`).
+- **Dane strukturalne schema.org**: Organization i LocalBusiness (dane firmy, godziny, telefon, mapa), Article i FAQPage (blog), BreadcrumbList (podstrony), Service (rodzaje hal). W WordPressie przez motyw lub wtyczkę SEO.
+- **Spójne dane firmy (NAP)**: ta sama nazwa, adres i telefon na stronie, w Google Business Profile, na Facebooku i w katalogach. Do potwierdzenia, który adres jest główny (zob. `STATUS.md`).
+- **Opinie**: opinie z Google na stronie (z oznaczeniem źródła) i zachęcanie klientów do wystawiania nowych. Zebrane obecne opinie: `archiwum-stara-strona/opinie.md`.
+- **`llms.txt`** w katalogu głównym: krótki opis firmy, oferty i najważniejszych adresów dla modeli językowych.
+- **`robots.txt`**: dopuszczenie robotów AI (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended) po decyzji klienta. Bez blokady stron, które mają być cytowane.
+- **`sitemap.xml`** z wpisami bloga i realizacjami, zgłoszona w Google Search Console i Bing Webmaster Tools.
+- **Przekierowania 301** ze starej strony na nowe adresy wg `archiwum-stara-strona/mapa-url-seo.md`. Stary blog ma 29 wpisów pod `/blog/<slug>`: przenieść te z ruchem (zachowując adresy lub z 301), resztę scalić z nowymi wpisami, żeby dwa teksty nie walczyły o tę samą frazę (np. pozwolenie na halę rolniczą, izolacja hali).
+- **Plan treści bloga** pod pytania klientów, w cyklach jak w social media (Pytanie / Oferta / Realizacja), 1 do 2 wpisów w miesiącu. Każdy wpis z FAQ, danymi strukturalnymi i CTA do konfiguratora.
+- **Technika**: jedno H1 na stronę, meta title i description, canonical, szybkie ładowanie (obrazy WebP, lazy load), treść dostępna bez JavaScriptu (roboty AI często nie uruchamiają JS).
+
 ## Do weryfikacji z klientem
 
 Z `docs/wiedza-projekt.md`: liczby (10+ lat, 250+ hal, 150 tys. m²), lokalizacja i powierzchnia Fimm Logistick, parametry w tabelach, stawki konfiguratora, oferta pracy.
