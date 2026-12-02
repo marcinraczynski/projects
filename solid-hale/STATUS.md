@@ -37,7 +37,8 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
 ## Drobne poprawki na później
 
 - Strona Blog: brak treści. Polityka: aktualizacja pod nowe narzędzia wg `POLITYKA-DO-AKTUALIZACJI.md`.
-- Do potwierdzenia: adres rejestrowy (Kontakt: Szkolna 7, Mroków; polityka: Młochowska 88/1, Rozalin) i czy profil `facebook.com/SolidHaleStalowe/` to ten sam co w stopce starej strony.
+- Adres: na razie bez zmian (siedziba Młochowska 88, Rozalin w całym serwisie; polityka jak w oryginale Młochowska 88/1; blok danych firmy na Kontakcie z adresem rejestrowym Szkolna 7, Mroków i KRS). Do potwierdzenia z klientem, który adres jest rejestrowy i co wpisać w polityce.
+- Docelowe narzędzia: baner zgód, GA4 przez GTM, Google Ads, Meta Pixel, asystent AI Chatbase (obecny dostawca WeNet kończy współpracę). Polityka do przepisania wg `POLITYKA-DO-AKTUALIZACJI.md`.
 - `404.html` w podfolderze GitHub Pages nie działa automatycznie (tylko w katalogu głównym repo); w WordPressie to szablon `404.php`.
 - Do potwierdzenia z klientem: czy zdjęcie `magazyn.jpg` (żółty pas) to Fimm Logistick i czy dwie karty „Gospodarstwo rolne” na podstronie hal rolniczych to ta sama realizacja (obie prowadzą do jednej podstrony).
 

@@ -8,7 +8,7 @@ Każdy punkt wymaga decyzji Marcina lub potwierdzenia klienta.
 
 | Co | Obecna strona | Nowy front |
 |---|---|---|
-| Facebook | link w stopce do `facebook.com/people/SOLID-HALE-Hale-stalowe/100063670896202/` | `facebook.com/SolidHaleStalowe/` (adres od Marcina). Sprawdzić, czy to ten sam profil. |
+| Facebook | link w stopce do `facebook.com/people/SOLID-HALE-Hale-stalowe/100063670896202/` | `facebook.com/SolidHaleStalowe/` (adres od Marcina). Ten sam profil (firma ma jeden), zostaje adres od Marcina. |
 | Instagram | `instagram.com/solid_hale/` | to samo |
 | Adres | Młochowska 88/1 (polityka), Młochowska 88 (Kontakt, stopka) | ul. Młochowska 88; na Kontakcie adres rejestrowy ul. Szkolna 7, 05-552 Mroków i KRS (tego na starej stronie nie ma) |
 | NIP, REGON | 7343543956, 365876867 | zgodne |
@@ -16,8 +16,8 @@ Każdy punkt wymaga decyzji Marcina lub potwierdzenia klienta.
 | Miasta | Warszawa, Łódź, Kraków, Lublin, Częstochowa | to samo + Kielce |
 | Godziny, telefon, e-mail | Pn-Pt 8:00-16:00, +48 507 444 570, biuro@solidhale.pl | zgodne |
 | Kontakty imienne | Dział handlowy, Realizacje (2 osoby), Księgowość (osobny e-mail), mapa województw z handlowcami | tylko biuro@ i jeden telefon. Do decyzji, czy pokazywać osoby (zmiany kadrowe = aktualizacja strony). |
-| Chatbot | działa asystent AI („Twój AI asystent w SOLID HALE”, szybkie pytania: wstępna wycena, typy hal, czas budowy) | brak (planowany po starcie). Ważne przy decyzji o chatbocie: klient już go ma i opisuje w polityce. Ustalić dostawcę. |
-| Analityka i reklama | baner cookies, GA, Google Ads (`_gcl`), Meta Pixel (`_fbp`) wg tabeli cookies | brak. Ustalić, czy klient prowadzi kampanie (wpływa na GTM i baner). |
+| Chatbot | działa asystent AI („Twój AI asystent w SOLID HALE”, szybkie pytania: wstępna wycena, typy hal, czas budowy) | brak. Docelowo Chatbase; obecny dostawca (WeNet) kończy współpracę. |
+| Analityka i reklama | baner cookies, GA, Google Ads (`_gcl`), Meta Pixel (`_fbp`) wg tabeli cookies | docelowo baner zgód, GA4 przez GTM, Google Ads i Meta Pixel. |
 | Formularz | imię i nazwisko, e-mail, telefon, wiadomość, długa zgoda, captcha, link do obowiązku informacyjnego | imię, telefon lub e-mail, wiadomość, krótka zgoda |
 
 ## Treści, które warto wziąć

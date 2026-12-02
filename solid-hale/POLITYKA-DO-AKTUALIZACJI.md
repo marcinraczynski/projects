@@ -21,6 +21,12 @@ wynikający z narzędzi nowej strony, a nie gotowe brzmienie zapisów.
 - Instrukcje wyłączania cookies skrócone do jednej linii na przeglądarkę, z tymi samymi linkami.
 - Tabela cookies przeniesiona bez zmian treści (na telefonie jako karty).
 
+## Docelowe narzędzia (decyzja Marcina, 2.12.2026)
+
+Na nowej stronie będą: baner zgód na cookies, Google Analytics 4 przez Google Tag Manager, Google Ads, Meta Pixel
+oraz asystent AI **Chatbase**. Obecny asystent AI działa u dostawcy, z którym klient kończy współpracę (WeNet),
+więc obecnego asystenta i jego dostawcy nie przenosimy: zapisy o chatbocie trzeba przepisać pod Chatbase.
+
 ## Do aktualizacji pod narzędzia nowej strony
 
 | Narzędzie / funkcja | Co dopisać lub zmienić w polityce |
@@ -29,12 +35,12 @@ wynikający z narzędzi nowej strony, a nie gotowe brzmienie zapisów.
 | **Konfigurator i zapisywanie zapytań** | Nowa kategoria danych: parametry hali (wymiary, przeznaczenie, lokalizacja inwestycji, strefa śniegowa, dojazd, szacunkowa cena, termin). Cel: przygotowanie wyceny. Zapytania zapisywane w bazie WordPressa: wskazać, kto ma dostęp (handlowcy) i jak długo są trzymane. |
 | **Wysyłka zapytań mailem (SMTP)** | Dostawca poczty / usługi SMTP jako odbiorca danych (podmiot przetwarzający). Wpisać nazwę po wyborze dostawcy. |
 | **Okres przechowywania** | Obecny zapis „przez okres prowadzenia działalności” jest bardzo ogólny. Do ustalenia konkretne okresy lub kryteria: zapytania bez umowy (np. X miesięcy), dane klientów (okres umowy + przedawnienie roszczeń, obowiązki podatkowe), logi serwera, zgody na cookies. |
-| **Google Analytics 4 przez Google Tag Manager** | Tabela cookies: `_ga` i `_ga_<ID>` (GA4). Pliki `_gid`, `_gat`, `_gac` pochodzą ze starego Universal Analytics: usunąć, jeśli nie będą ustawiane. Analityka tylko po zgodzie (Prawo komunikacji elektronicznej), Google Consent Mode v2. Przekazanie danych do USA: Google LLC, EU-US Data Privacy Framework. Sam GTM nie ustawia cookies. |
-| **Google Ads, Meta Pixel** | Obecna tabela ma `_gcl_*`, `fr`, `_fbp`. Do ustalenia z klientem, czy prowadzi kampanie. Jeśli nie, usunąć pliki i akapit o profilowaniu reklam; jeśli tak, tagi tylko po zgodzie marketingowej. |
+| **Google Analytics 4 przez Google Tag Manager** (będzie) | Tabela cookies: `_ga` i `_ga_<ID>` (GA4). Pliki `_gid`, `_gat`, `_gac` pochodzą ze starego Universal Analytics: usunąć. Analityka tylko po zgodzie (Prawo komunikacji elektronicznej), Google Consent Mode v2. Przekazanie danych do USA: Google LLC, EU-US Data Privacy Framework. Sam GTM nie ustawia cookies. |
+| **Google Ads i Meta Pixel** (będą) | Zostają akapity o reklamach i profilowaniu (Google, Meta). Tabela: `_gcl_au` i pliki konwersji Google Ads, `_fbp` i `fr` (Meta); listę potwierdzić skanem po wdrożeniu. Tagi tylko po zgodzie marketingowej (Consent Mode v2, zgoda dla Meta). Odbiorcy: Google Ireland / Google LLC, Meta Platforms Ireland; przekazanie do USA (Data Privacy Framework). Wspomnieć remarketing i pomiar konwersji z formularzy. |
 | **Google Search Console** | Nie ustawia cookies ani nie zbiera danych z formularzy. Wpis w polityce zbędny. |
 | **Baner zgód (wtyczka WP)** | Pliki `cookiesDirective`, `cpnb_*` pochodzą z banera obecnej strony. Zastąpić plikami nowej wtyczki (np. Complianz, CookieYes, Cookiebot). Dopisać, że zgodę można zmienić w każdej chwili przez link „Ustawienia cookies” w stopce. Najlepiej, żeby tabelę generowała wtyczka po skanie strony. |
 | **reCAPTCHA albo Turnstile** | Jeśli zostaje reCAPTCHA: bez zmian (opisana). Jeśli Cloudflare Turnstile: zamienić Google reCAPTCHA na Cloudflare, Inc. w celach, odbiorcach i tabeli, usunąć `_GRECAPTCHA`. |
-| **Chatbot** | Obecna strona ma już asystenta AI i polityka go opisuje. Na nowej stronie chatbot dopiero po starcie: do decyzji, czy sekcje o chatbocie zostają od razu (jeśli obecny asystent przechodzi na nową stronę), czy wchodzą razem z nim. Dopisać dostawcę (np. Tidio, Crisp), kraj przetwarzania, okres przechowywania rozmów i jego pliki cookies. |
+| **Asystent AI: Chatbase** (będzie) | Zapisy o chatbocie zostają, ale pod nowego dostawcę: Chatbase jako podmiot przetwarzający (dostawca z USA: przekazanie poza EOG, podstawa transferu wg umowy DPA Chatbase), modele językowe, z których korzysta, okres przechowywania rozmów, pliki cookies i Local Storage widżetu (do tabeli po wdrożeniu), informacja przed rozmową, żeby nie podawać danych wrażliwych. Obecny asystent (WeNet) i jego dane wypadają z polityki. Do ustalenia, czy rozmowy z asystentem trafiają mailem do handlowców (wtedy dopisać ten cel). |
 | **Hosting WordPressa** | Firma hostingowa jako podmiot przetwarzający (umowa powierzenia), logi serwera z adresem IP i ich retencja. |
 | **Google Fonts** | Front ładuje fonty z fonts.googleapis.com (przekazanie IP do Google). W WordPressie hostować fonty lokalnie, wtedy wpis zbędny. |
 | **Mapa Google** | Obecnie tylko link do Map Google (nic nie jest osadzone, brak cookies). Jeśli dojdzie osadzona mapa: wpis o Google Maps i ładowanie po zgodzie. |
