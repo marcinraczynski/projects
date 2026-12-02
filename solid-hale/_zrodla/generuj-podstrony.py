@@ -172,12 +172,12 @@ N = len(REALIZACJE)
 for i, r in enumerate(REALIZACJE):
     lab, filt, typ, use = KAT[r['kat']]
     use = r.get('uzycie', use)
-    stat = lambda k, val: '<div style="background: #1A1C1E; padding: 20px 20px"><div style="font-size: 13px; color: #B9BCC1; letter-spacing: .08em; text-transform: uppercase">%s</div><div style="font: 800 28px/1.1 \'Barlow Condensed\', sans-serif; margin-top: 8px; text-transform: uppercase">%s</div></div>' % (k, val)
-    right = '<div style="flex: 0 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.12)">%s%s%s%s</div>' % (
-        stat('Lokalizacja', v(r['lok'])), stat('Powierzchnia', v(r['pow'])),
-        stat('Typ hali', '<a href="%s" style="color: #FFDA00; text-decoration: none">%s</a>' % (typ, lab)), stat('Rok realizacji', v(r['rok'])))
+    # Góra podstrony bez tabelki z danymi: tytuł, krótki opis i jedna linia z rodzajem hali (i miejscowością, jeśli znana).
+    meta = '<a href="%s" style="color: #FFDA00; text-decoration: none">%s</a>' % (typ, lab)
+    if r['lok']:
+        meta += ' · ' + nb(r['lok'])
     body = hero(crumbs(('realizacje.html', 'Realizacje'), (None, nb(r['nazwa']))),
-                nb(r['nazwa']), nb(r['krotko']) + '.', right)
+                nb(r['nazwa']), nb(r['krotko']) + '.<br><span style="display: inline-block; margin-top: 10px; font: 600 14px \'Barlow\', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #B9BCC1">%s</span>' % meta)
 
     zd = r['zdj']
     th = ''.join('<button type="button" aria-current="%s" aria-label="Zdjęcie %d"><img src="img/%s" alt="%s" loading="lazy"></button>' % ('true' if j == 0 else 'false', j + 1, f, a) for j, (f, a) in enumerate(zd))
@@ -315,22 +315,24 @@ blog += '''
 blog += cta('Wolisz od&nbsp;razu policzyć?', 'Szacunkowy koszt hali zobaczysz w&nbsp;konfiguratorze, bez podawania danych.', 'konfigurator.html', 'Uruchom konfigurator')
 page('blog.html', 'Blog', blog, cur=None)
 
-# ---------- polityka prywatności ----------
-pol = hero(crumbs((None, 'Polityka prywatności')), 'Polityka prywatności', 'Jak przetwarzamy dane osób, które kontaktują się z&nbsp;nami przez stronę.')
+# ---------- polityka prywatności i cookies ----------
+# Treść w _zrodla/polityka-tresc.html (scalona z obecnych polityk prywatności i cookies ze solidhale.pl).
+tresc = open(os.path.join('_zrodla', 'polityka-tresc.html'), encoding='utf-8').read()
+tresc = re.sub(r'<!--.*?-->\n?', '', tresc, count=1, flags=re.S)
+tresc = re.sub(r'>([^<]+)<', lambda m: '>' + nb(m.group(1)) + '<', tresc)  # twarde spacje tylko w tekście, nie w znacznikach
+tresc = tresc.replace('<!-- TBD-TABELA -->', '<p>%s</p>' % T('tabela z obecnej strony. Po wdrożeniu WordPressa i banera zgód do zastąpienia listą plików cookies, które faktycznie ustawia nowa strona.'))
+tresc = tresc.replace('<!-- TBD-DATA -->', '<p class="pol-date">Ostatnia aktualizacja: %s</p>' % T('data po zatwierdzeniu'))
+pol = hero(crumbs((None, 'Polityka prywatności i&nbsp;cookies')), 'Polityka prywatności i&nbsp;cookies',
+           'Jak przetwarzamy dane osób korzystających ze&nbsp;strony i&nbsp;jakich plików cookies używamy.')
 pol += '''
-<section style="background: #FFFFFF; padding: 80px 0 96px">
-  <div style="max-width: 820px; margin: 0 auto; padding: 0 32px">
+<section style="background: #FFFFFF; padding: 72px 0 96px">
+  <div class="pol" style="max-width: 860px; margin: 0 auto; padding: 0 32px">
     %s
-    <ul style="margin: 24px 0 0; padding-left: 20px; font-size: 16px; line-height: 1.8; color: #3A3D41">
-      <li>Administrator danych: Solid Hale Sp. z&nbsp;o.o., ul.&nbsp;Szkolna 7, 05-552 Mroków, KRS 0000646211</li>
-      <li>Cele i&nbsp;podstawy przetwarzania: odpowiedź na&nbsp;zapytanie, przygotowanie oferty, konfigurator, rekrutacja</li>
-      <li>Okres przechowywania danych, odbiorcy (hosting, poczta), prawa osób, kontakt w&nbsp;sprawie danych</li>
-      <li>Pliki cookies i&nbsp;narzędzia analityczne (po wdrożeniu banera zgód)</li>
-    </ul>
+    %s
   </div>
 </section>
-''' % T('Treść polityki prywatności dostarczy klient. Strona jest szablonem, do którego prowadzi link przy zgodzie w&nbsp;formularzach. Poniżej zakres, który powinna obejmować.', True)
-page('polityka-prywatnosci.html', 'Polityka prywatności', pol, cur=None, kontakt=False)
+''' % (T('Wersja robocza: treść obu obecnych dokumentów ze&nbsp;solidhale.pl (polityka prywatności z&nbsp;25.05.2026 i&nbsp;polityka cookies) połączona w&nbsp;jeden. Przed publikacją do&nbsp;aktualizacji pod narzędzia nowej strony i&nbsp;do&nbsp;zatwierdzenia przez klienta lub jego prawnika.', True), tresc)
+page('polityka-prywatnosci.html', 'Polityka prywatności i cookies', pol, cur=None, kontakt=False)
 
 # ---------- dziękujemy ----------
 CHK = '<span style="width: 72px; height: 72px; background: #FFDA00; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1A1C1E" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span>'

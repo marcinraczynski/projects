@@ -24,13 +24,20 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
   - Przegląd działów: na głównej kafelek „Hale produkcyjne” prowadził do kariery, a „Hale rolnicze” do wiat (poprawione); gotowe warianty na ofercie i podstronach rodzajów otwierają konfigurator z wariantem; przyciski konfiguratora na podstronach rodzajów z przeznaczeniem; stopka „Oferta” z kotwicami sekcji; „Blog” prowadzi do szablonu `blog.html`; poziome przewijanie tabeli na `hale-stalowe.html` (telefon) usunięte; tekst w polu „Wiadomość” zamieniony na podpowiedź.
   - Arkusz dla klienta: `_zrodla/generuj-excel.py` (stawki konfiguratora, przeznaczenia, warianty, test wyceny liczący jak strona, dane realizacji). Gotowy plik w plikach projektu: `solid-hale/Solid Hale - dane konfiguratora i realizacji.xlsx`.
 
+- [x] Etap 1.10: social media i polityka (gałąź `claude/project-thread-o0kwkk`):
+  - Facebook (`facebook.com/SolidHaleStalowe/`) i Instagram (`instagram.com/solid_hale/`) podpięte na wszystkich stronach (pasek górny, stopka, Kontakt), otwierają się w nowej karcie.
+  - Jedna strona „Polityka prywatności i cookies” (`polityka-prywatnosci.html`, treść w `_zrodla/polityka-tresc.html`) scalona z obu obecnych polityk ze solidhale.pl. Osobny link „Polityka cookies” usunięty ze stopek, zgody w formularzach linkują do nowej strony. Wersja robocza, do zatwierdzenia przez klienta lub prawnika.
+  - `POLITYKA-DO-AKTUALIZACJI.md`: co zmienić w polityce pod narzędzia nowej strony. `STARA-STRONA-POROWNANIE.md`: różnice w danych i treści do wzięcia ze starej strony (bez zmian na froncie).
+  - Podstrony realizacji: góra bez tabelki z danymi (tytuł, krótki opis, rodzaj hali i miejscowość w jednej linii). Dane zostają w liście pod opisem.
+
 ## Następny krok
 
 - [ ] Pokazanie klientowi, zebranie danych (arkusz xlsx), akceptacja frontu. Potem faza 2 (WordPress).
 
 ## Drobne poprawki na później
 
-- Adresy Facebook / Instagram, strona Blog i polityki: brak, linki zostają „#”.
+- Strona Blog: brak treści. Polityka: aktualizacja pod nowe narzędzia wg `POLITYKA-DO-AKTUALIZACJI.md`.
+- Do potwierdzenia: adres rejestrowy (Kontakt: Szkolna 7, Mroków; polityka: Młochowska 88/1, Rozalin) i czy profil `facebook.com/SolidHaleStalowe/` to ten sam co w stopce starej strony.
 - `404.html` w podfolderze GitHub Pages nie działa automatycznie (tylko w katalogu głównym repo); w WordPressie to szablon `404.php`.
 - Do potwierdzenia z klientem: czy zdjęcie `magazyn.jpg` (żółty pas) to Fimm Logistick i czy dwie karty „Gospodarstwo rolne” na podstronie hal rolniczych to ta sama realizacja (obie prowadzą do jednej podstrony).
 
