@@ -14,4 +14,21 @@
     else if (h === 'pod-klucz') Object.assign(c.state, { path: 'dib', unsure: false, step: 1 });
     else if (USES.some(function (u) { return u.id === h; })) { c.applyUse(h); c.state.step = 1; }
   });
+  /* Płynne przejście między krokami: treść kroku wjeżdża lekko od dołu. Web Animations API,
+     bo silnik podglądu nadpisuje atrybuty (klasy) przy każdym odświeżeniu. */
+  var kf = window.kf, render = kf && kf._render, last = kf && kf.state.step;
+  if (!render || !root.animate || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  kf._render = function () {
+    render();
+    if (kf.state.step === last) return;
+    last = kf.state.step;
+    var main = root.querySelector('.kf-main');
+    if (!main) return;
+    [].slice.call(main.children, 1).forEach(function (el, i) {
+      el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 380, delay: Math.min(i, 5) * 45, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+    });
+    var top = main.getBoundingClientRect().top;
+    if (top < 70) window.scrollBy({ top: top - 110, behavior: 'smooth' });
+  };
 })();

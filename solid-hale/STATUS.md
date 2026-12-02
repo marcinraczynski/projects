@@ -39,6 +39,10 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
   - Kolejne tematy (do ustalenia): realizacje od kuchni, pytania klientów, zgodnie z cyklami social media.
 
 - [x] Etap 1.11: archiwum starej strony solidhale.pl (`archiwum-stara-strona/`, stan na 2.12.2026): pełna mapa 94 adresów z title, meta description, H1 i propozycją 301 (`mapa-url-seo.md`), treści oferty, realizacji (z adresami 386 zdjęć), bloga (29 wpisów), FAQ, opinie, oferta pracy, dane firmy i teksty prawne. Zdjęcia nie są pobrane, tylko adresy.
+- [x] Etap 1.12: kafle realizacji i lekkie animacje (gałąź `claude/project-thread-77uh27`):
+  - Kafle realizacji: tekst pod zdjęciem ma margines 20/22 px (lista Realizacje i „Zobacz też”, generator `generuj-podstrony.py`), w hover biały box z cieniem nie jest już przyklejony do krawędzi.
+  - Animacje (`css/front.css` na końcu, `js/front.js`): pojawianie się kart, nagłówków i zdjęć przy przewijaniu (IntersectionObserver, tylko poniżej pierwszego ekranu), liczniki w pasku liczb (główna, O nas, klasa `.stats`), rysowane linie kroków realizacji, żółta linia u dołu kart przy hover, przesunięcie strzałek w przyciskach, karty po zmianie filtra realizacji, płynne przejście między krokami konfiguratora (`js/konfigurator.js`, Web Animations API). Wszystko wyłączone przy prefers-reduced-motion.
+  - Lighthouse przed i po bez zmian (różnice w granicach szumu). Do zrobienia przy WordPressie: zdjęcia w WebP i mniejszych rozmiarach (LCP na telefonie ok. 11-15 s na lokalnym serwerze, zdjęcia 400-500 KB) oraz fonty hostowane lokalnie (CLS 0,05-0,18 na desktopie od podmiany fontów Google).
 
 ## Następny krok
 
