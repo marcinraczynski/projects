@@ -24,7 +24,12 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
   - Przegląd działów: na głównej kafelek „Hale produkcyjne” prowadził do kariery, a „Hale rolnicze” do wiat (poprawione); gotowe warianty na ofercie i podstronach rodzajów otwierają konfigurator z wariantem; przyciski konfiguratora na podstronach rodzajów z przeznaczeniem; stopka „Oferta” z kotwicami sekcji; „Blog” prowadzi do szablonu `blog.html`; poziome przewijanie tabeli na `hale-stalowe.html` (telefon) usunięte; tekst w polu „Wiadomość” zamieniony na podpowiedź.
   - Arkusz dla klienta: `_zrodla/generuj-excel.py` (stawki konfiguratora, przeznaczenia, warianty, test wyceny liczący jak strona, dane realizacji). Gotowy plik w plikach projektu: `solid-hale/Solid Hale - dane konfiguratora i realizacji.xlsx`.
 
-- [x] Etap 1.10: blog (gałąź `claude/project-thread-d4zvcj`):
+- [x] Etap 1.10: social media i polityka (gałąź `claude/project-thread-o0kwkk`):
+  - Facebook (`facebook.com/SolidHaleStalowe/`) i Instagram (`instagram.com/solid_hale/`) podpięte na wszystkich stronach (pasek górny, stopka, Kontakt), otwierają się w nowej karcie.
+  - Jedna strona „Polityka prywatności i cookies” (`polityka-prywatnosci.html`, treść w `_zrodla/polityka-tresc.html`) scalona z obu obecnych polityk ze solidhale.pl. Osobny link „Polityka cookies” usunięty ze stopek, zgody w formularzach linkują do nowej strony. Wersja robocza, do zatwierdzenia przez klienta lub prawnika.
+  - `POLITYKA-DO-AKTUALIZACJI.md`: co zmienić w polityce pod narzędzia nowej strony. `STARA-STRONA-POROWNANIE.md`: różnice w danych i treści do wzięcia ze starej strony (bez zmian na froncie).
+  - Podstrony realizacji: góra bez tabelki z danymi (tytuł, krótki opis, rodzaj hali i miejscowość w jednej linii). Dane zostają w liście pod opisem.
+- [x] Etap 1.11: blog (gałąź `claude/project-thread-d4zvcj`):
   - „Blog” w menu głównym wszystkich stron (przed „Kontakt”), w stopce i pasku górnym był już wcześniej.
   - Lista `blog.html` (wyróżniony pierwszy wpis, karty z kategorią i czasem czytania) i szablon wpisu `blog-<slug>.html` (hero, zdjęcie, spis treści, boczna karta konfiguratora, CTA w treści i na końcu, „Czytaj też”).
   - Trzy przykładowe wpisy, oznaczone żółtą etykietą „do zatwierdzenia przez klienta”, bez cen: „Od czego zależy koszt hali stalowej” (Poradnik, CTA `#standard`), „Pozwolenie na budowę hali: od czego zacząć” (Formalności, CTA `#pod-klucz`), „Hala ciepła czy zimna: jak wybrać obudowę” (Technologia, CTA `#nie-wiem`).
@@ -37,7 +42,9 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
 
 ## Drobne poprawki na później
 
-- Adresy Facebook / Instagram i polityki: brak, linki zostają „#”.
+- Polityka: aktualizacja pod nowe narzędzia wg `POLITYKA-DO-AKTUALIZACJI.md`.
+- Adres: na razie bez zmian (siedziba Młochowska 88, Rozalin w całym serwisie; polityka jak w oryginale Młochowska 88/1; blok danych firmy na Kontakcie z adresem rejestrowym Szkolna 7, Mroków i KRS). Do potwierdzenia z klientem, który adres jest rejestrowy i co wpisać w polityce.
+- Docelowe narzędzia: baner zgód, GA4 przez GTM, Google Ads, Meta Pixel, asystent AI Chatbase (obecny dostawca WeNet kończy współpracę). Polityka do przepisania wg `POLITYKA-DO-AKTUALIZACJI.md`.
 - `404.html` w podfolderze GitHub Pages nie działa automatycznie (tylko w katalogu głównym repo); w WordPressie to szablon `404.php`.
 - Do potwierdzenia z klientem: czy zdjęcie `magazyn.jpg` (żółty pas) to Fimm Logistick i czy dwie karty „Gospodarstwo rolne” na podstronie hal rolniczych to ta sama realizacja (obie prowadzą do jednej podstrony).
 
