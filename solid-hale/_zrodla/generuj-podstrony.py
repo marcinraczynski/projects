@@ -3,7 +3,7 @@
 
 Buduje z jednej powłoki (nagłówek, sekcja kontaktu i stopka z realizacje.html):
   - realizacja-<slug>.html  (13 podstron realizacji, jeden szablon)
-  - kariera.html, blog.html, polityka-prywatnosci.html, dziekujemy.html, 404.html
+  - kariera.html, polityka-prywatnosci.html, dziekujemy.html, 404.html
 
 Uruchom z folderu solid-hale:  python3 _zrodla/generuj-podstrony.py
 Dane realizacji są w liście REALIZACJE poniżej. None = pole do uzupełnienia przez klienta
@@ -292,28 +292,7 @@ kar += '''
 page('kariera.html', 'Kariera', kar, cur='o-nas', kontakt=False)
 
 # ---------- blog ----------
-posty = [('budowa-konstrukcja.jpg', 'Poradnik', 'Ile kosztuje hala stalowa w&nbsp;2026 roku'),
-         ('budowa-fundament.jpg', 'Formalności', 'Pozwolenie na&nbsp;budowę hali: od&nbsp;czego zacząć'),
-         ('budowa-obudowa.jpg', 'Technologia', 'Hala ciepła czy zimna: jak wybrać obudowę')]
-blog = hero(crumbs((None, 'Blog')), 'Blog <span style="color: #FFDA00">Solid Hale</span>',
-            'Poradniki o&nbsp;budowie hal stalowych: koszty, formalności, technologia i&nbsp;nasze realizacje od&nbsp;kuchni.')
-blog += '''
-<!-- WPISY -->
-<section style="background: #FFFFFF; padding: 80px 0 96px">
-  <div style="max-width: 1320px; margin: 0 auto; padding: 0 32px">
-    <p style="margin: 0 0 28px">%s</p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px 20px">
-      %s
-    </div>
-  </div>
-</section>
-''' % (T('szablon listy wpisów. Tytuły poniżej to przykłady tematów, wpisów jeszcze nie ma. Do decyzji: czy blog startuje razem ze stroną.', True),
-       '\n      '.join('''<article style="display: flex; flex-direction: column; background: #FFFFFF">
-        <div class="cut-s" style="overflow: hidden; aspect-ratio: 16 / 10; background: #E4E5E7"><img src="img/%s" alt="" loading="lazy" style="width: 100%%; height: 100%%; object-fit: cover; display: block"></div>
-        <div style="padding: 18px 2px 0">%s<h3 style="font: 800 26px/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 10px 0 0">%s</h3><p style="margin: 8px 0 0">%s</p></div>
-      </article>''' % (img, label(kat, '#8A7400'), t, T('lead i treść wpisu')) for img, kat, t in posty))
-blog += cta('Wolisz od&nbsp;razu policzyć?', 'Szacunkowy koszt hali zobaczysz w&nbsp;konfiguratorze, bez podawania danych.', 'konfigurator.html', 'Uruchom konfigurator')
-page('blog.html', 'Blog', blog, cur=None)
+# Lista wpisów i wpisy: _zrodla/generuj-blog.py
 
 # ---------- polityka prywatności i cookies ----------
 # Treść w _zrodla/polityka-tresc.html (scalona z obecnych polityk prywatności i cookies ze solidhale.pl).
