@@ -57,3 +57,12 @@
 .art-box p{margin:10px 0 18px;font-size:15px;line-height:1.55;color:#C9CCD0}
 @media (max-width:1000px){.art-lay{flex-direction:column;gap:40px}.art-side{position:static;flex:none;width:100%;order:-1}.art-box{display:none}.art{max-width:none}}
 @media (max-width:560px){.art-wrap{padding:32px 20px 0}.art-img{aspect-ratio:4/3}.art{font-size:17px}.art-cta{padding:24px 20px}.art-lay{margin-top:36px}}
+/* Krótka odpowiedź na początku wpisu (answer-first) i FAQ na końcu */
+.art-odp{background:#F3F3F1;border-left:6px solid #FFDA00;padding:24px 26px 26px}
+.art-odp-k{font:600 13px 'Barlow',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A7400}
+.art-odp p{margin:10px 0 18px;color:#1F2124;font-size:18px;line-height:1.65}
+.art-odp .btn-y{padding:14px 20px;font:700 15px 'Barlow',sans-serif;display:inline-flex;gap:10px;align-items:center}
+.art-faq{margin-top:56px;padding-top:8px;border-top:1px solid #E4E5E7}
+.art-faq-i{padding:18px 0;border-bottom:1px solid #E4E5E7}
+.art-faq-i h3{font:700 19px/1.35 'Barlow',sans-serif;color:#1F2124;margin:0}
+.art-faq-i p{margin:8px 0 0;font-size:16px}
