@@ -32,8 +32,9 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
 - [x] Etap 1.11: blog (gałąź `claude/project-thread-d4zvcj`):
   - „Blog” w menu głównym wszystkich stron (przed „Kontakt”), w stopce i pasku górnym był już wcześniej.
   - Lista `blog.html` (wyróżniony pierwszy wpis, karty z kategorią i czasem czytania) i szablon wpisu `blog-<slug>.html` (hero, zdjęcie, spis treści, boczna karta konfiguratora, CTA w treści i na końcu, „Czytaj też”).
-  - Trzy przykładowe wpisy, oznaczone żółtą etykietą „do zatwierdzenia przez klienta”, bez cen: „Od czego zależy koszt hali stalowej” (Poradnik, CTA `#standard`), „Pozwolenie na budowę hali: od czego zacząć” (Formalności, CTA `#pod-klucz`), „Hala ciepła czy zimna: jak wybrać obudowę” (Technologia, CTA `#nie-wiem`).
+  - Trzy przykładowe wpisy (do zatwierdzenia przez klienta, na stronie bez oznaczenia na prośbę Marcina), bez cen: „Od czego zależy koszt hali stalowej” (Poradnik, CTA `#standard`), „Pozwolenie na budowę hali: od czego zacząć” (Formalności, CTA `#pod-klucz`), „Hala ciepła czy zimna: jak wybrać obudowę” (Technologia, CTA `#nie-wiem`).
   - Generator: `python3 _zrodla/generuj-blog.py` (treść w liście `WPISY`, twarde spacje automatycznie), style w `css/blog.css`. `generuj-podstrony.py` już nie buduje bloga.
+  - Poprawki: wyróżniony wpis ze zdjęciem na szerokość kolumny siatki, lista na białym tle, margines nad zdjęciem we wpisie.
   - Kolejne tematy (do ustalenia): realizacje od kuchni, pytania klientów, zgodnie z cyklami social media.
 
 - [x] Etap 1.11: archiwum starej strony solidhale.pl (`archiwum-stara-strona/`, stan na 2.12.2026): pełna mapa 94 adresów z title, meta description, H1 i propozycją 301 (`mapa-url-seo.md`), treści oferty, realizacji (z adresami 386 zdjęć), bloga (29 wpisów), FAQ, opinie, oferta pracy, dane firmy i teksty prawne. Zdjęcia nie są pobrane, tylko adresy.
