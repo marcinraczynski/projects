@@ -22,5 +22,4 @@
     pick(h);
     var g = chips[0].closest('section'); if (g) g.scrollIntoView();
   }
-  cards.forEach(function (card) { card.addEventListener('click', function (e) { e.preventDefault(); }); card.style.cursor = 'default'; });
 })();
