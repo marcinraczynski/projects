@@ -9,11 +9,19 @@
   function label(chip) { return norm(chip.firstChild.textContent); }
   function pick(name) {
     chips.forEach(function (c) { var on = label(c) === name; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    cards.forEach(function (card) { card.style.display = (name === 'wszystkie' || catOf(card) === name) ? '' : 'none'; });
+    var k = 0;
+    cards.forEach(function (card) {
+      var on = name === 'wszystkie' || catOf(card) === name;
+      card.style.display = on ? '' : 'none';
+      /* Krótkie pojawienie się kart po zmianie filtra (CSS .rv-pop, wyłączone przy reduced-motion). */
+      card.classList.remove('rv-pop');
+      if (on && pick.ready) { void card.offsetWidth; card.style.animationDelay = Math.min(k++, 8) * 0.04 + 's'; card.classList.add('rv-pop'); }
+    });
   }
+  pick.ready = false;
   chips.forEach(function (c) {
     c.addEventListener('click', function () {
-      var n = label(c); pick(n);
+      var n = label(c); pick.ready = true; pick(n);
       history.replaceState(null, '', n === 'wszystkie' ? location.pathname : '#' + n);
     });
   });

@@ -145,7 +145,7 @@ def card(r):
     img, alt = r['zdj'][0]
     return '''<a class="card rcard" href="realizacja-%s.html" style="text-decoration: none; color: #1F2124; display: flex; flex-direction: column; background: #FFFFFF">
           <div class="cut-s" style="overflow: hidden; aspect-ratio: 4 / 3; position: relative; background: #E4E5E7"><img src="img/%s" alt="%s" loading="lazy" style="width: 100%%; height: 100%%; object-fit: cover; display: block"><span style="position: absolute; left: 0; bottom: 0; background: #1F2124; color: #FFDA00; font: 700 12px 'Barlow', sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 7px 11px">%s</span></div>
-          <div style="padding: 18px 18px 18px; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between">
+          <div style="padding: 20px 22px 22px; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between">
             <div><h3 style="font: 800 26px/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 0">%s</h3><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #55595E">%s</p></div>
             <span class="arr" style="flex: none; width: 42px; height: 42px; background: #F3F3F1; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F2124" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
           </div>

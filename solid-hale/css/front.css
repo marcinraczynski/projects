@@ -69,3 +69,26 @@ div:has(>.ptab){position:relative}
 .pol-date{margin-top:40px!important;font-size:14px;color:#6B6F75}
 .pol-tab td:first-child{white-space:normal;word-break:break-word}
 @media (max-width:720px){.pol-tab{border:0;overflow:visible}.pol-tab table{min-width:0}.pol-tab thead{display:none}.pol-tab tr{display:block;border:1px solid #E4E5E7;margin-top:12px;padding:6px 0}.pol-tab td{display:grid;grid-template-columns:110px 1fr;gap:10px;border:0;padding:6px 14px}.pol-tab td::before{content:attr(data-l);font:600 11px/1.6 'Barlow',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6B6F75}.pol-tab td:first-child{font-weight:700;color:#1F2124}}
+/* Lekkie animacje (js/front.js). Tylko transform i opacity: bez wpływu na CLS. Wyłączone przy prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference){
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)!important;transition-delay:var(--rvd,0s)!important}
+.rv.rvin{opacity:1;transform:none}
+.rv-line{border-top-color:transparent!important;position:relative}
+.rv-line::after{content:"";position:absolute;left:0;right:0;top:calc(-1 * var(--lw,3px));height:var(--lw,3px);background:var(--lc,#1F2124);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.7,0,.3,1);transition-delay:calc(var(--rvd,0s) + .15s)}
+.rv-line.rvin::after{transform:none}
+@keyframes rvPop{from{opacity:0;transform:translateY(14px)}}
+.rv-pop{animation:rvPop .45s cubic-bezier(.2,.7,.2,1) both}
+}
+/* Karty: żółta linia rysowana u dołu przy najechaniu, strzałki w przyciskach. Tylko urządzenia z kursorem. */
+@media (hover:hover){
+.card,.proj{position:relative}
+.card::after,.proj::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#FFDA00;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.7,0,.3,1);pointer-events:none;z-index:2}
+.card:hover::after,.proj:hover::after{transform:scaleX(1)}
+.card[style*="#FFDA00"]::after{background:#1F2124}
+.btn-y svg,.btn-d svg,.btn-o svg,.hcta svg{transition:transform .25s}
+.btn-y:hover svg,.btn-d:hover svg,.btn-o:hover svg,.hcta:hover svg,.card:hover .btn-d svg{transform:translateX(4px)}
+.proj h3{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.proj:hover h3{transform:translateY(-4px)}
+}
+@media (prefers-reduced-motion: reduce){.card::after,.proj::after{transition:none}.proj h3{transition:none}}
+.sn{transition:background .25s,color .25s,border-color .25s}
