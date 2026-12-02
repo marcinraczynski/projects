@@ -30,6 +30,8 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
   - `POLITYKA-DO-AKTUALIZACJI.md`: co zmienić w polityce pod narzędzia nowej strony. `STARA-STRONA-POROWNANIE.md`: różnice w danych i treści do wzięcia ze starej strony (bez zmian na froncie).
   - Podstrony realizacji: góra bez tabelki z danymi (tytuł, krótki opis, rodzaj hali i miejscowość w jednej linii). Dane zostają w liście pod opisem.
 
+- [x] Etap 1.11: archiwum starej strony solidhale.pl (`archiwum-stara-strona/`, stan na 2.12.2026): pełna mapa 94 adresów z title, meta description, H1 i propozycją 301 (`mapa-url-seo.md`), treści oferty, realizacji (z adresami 386 zdjęć), bloga (29 wpisów), FAQ, opinie, oferta pracy, dane firmy i teksty prawne. Zdjęcia nie są pobrane, tylko adresy.
+
 ## Następny krok
 
 - [ ] Pokazanie klientowi, zebranie danych (arkusz xlsx), akceptacja frontu. Potem faza 2 (WordPress).
