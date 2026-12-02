@@ -1,6 +1,6 @@
 # Solid Hale: status prac
 
-Gałąź robocza: `solid-hale/front-klikalny`. Plan całości: `PLAN.md`.
+Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-u6dmsi`). Plan całości: `PLAN.md`.
 
 ## Zrobione
 
@@ -12,15 +12,27 @@ Gałąź robocza: `solid-hale/front-klikalny`. Plan całości: `PLAN.md`.
 - [x] Etap 1.6: konfigurator działa (`konfigurator.html`): logika 1:1 z projektu (`js/konfigurator-logika.js`), silnik szablonu `js/dc-lite.js`, start `js/konfigurator.js`. Wysyłka tylko symulowana. Adresy: `#wariant-1..3`, `#magazyn`, `#warsztat`, `#produkcja`, `#rolnicza`, `#wynajem` (linkowane ze strony głównej i podstron rodzajów).
 - [x] Etap 1.7: przegląd 390 / 820 / 1440 px: brak poziomego przewijania i błędów JS na wszystkich 14 stronach.
 
+- [x] Etap 1.8: front zmergowany, podgląd na GitHub Pages.
+- [x] Etap 1.9: domknięcie przed pokazaniem klientowi:
+  - 13 podstron realizacji z jednego szablonu (`realizacja-<slug>.html`: galeria, lokalizacja, powierzchnia, typ, rok, opis, CTA do konfiguratora z właściwym przeznaczeniem, „Zobacz też”, poprzednia/następna). Karty na liście, głównej i podstronach rodzajów linkują do nich. Braki oznaczone żółtą etykietą „do uzupełnienia” (klasa `.tbd`).
+  - Generator: `python3 _zrodla/generuj-podstrony.py` (dane realizacji w liście `REALIZACJE`, po zmianie danych uruchomić ponownie). Buduje też `kariera.html`, `blog.html`, `polityka-prywatnosci.html`, `dziekujemy.html`, `404.html`.
+  - Formularze (13 stron): walidacja (imię, telefon lub e-mail, zgoda) i przejście na `dziekujemy.html` (`js/formularz.js`). Nic nie jest wysyłane.
+  - Zgoda RODO linkuje do `polityka-prywatnosci.html` (szablon, treść od klienta). Linki w stopce do polityk i social zostają „#”.
+  - Kariera: kotwica `o-nas.html#kariera`, strona `kariera.html` z ofertą (obowiązki, wymagania, oferta do uzupełnienia), „Oferty pracy” w stopce prowadzą tam.
+  - Strona główna: kafelki „Czego potrzebujesz?” klikalne, „Dalej” przenosi wybór (`konfigurator.html#standard | #pod-klucz | #nie-wiem`).
+  - Konfigurator na telefonie: rysunek i szacunek nad krokiem.
+  - Przegląd działów: na głównej kafelek „Hale produkcyjne” prowadził do kariery, a „Hale rolnicze” do wiat (poprawione); gotowe warianty na ofercie i podstronach rodzajów otwierają konfigurator z wariantem; przyciski konfiguratora na podstronach rodzajów z przeznaczeniem; stopka „Oferta” z kotwicami sekcji; „Blog” prowadzi do szablonu `blog.html`; poziome przewijanie tabeli na `hale-stalowe.html` (telefon) usunięte; tekst w polu „Wiadomość” zamieniony na podpowiedź.
+  - Arkusz dla klienta: `_zrodla/generuj-excel.py` (stawki konfiguratora, przeznaczenia, warianty, test wyceny liczący jak strona, dane realizacji). Gotowy plik w plikach projektu: `solid-hale/Solid Hale - dane konfiguratora i realizacji.xlsx`.
+
 ## Następny krok
 
-- [ ] Etap 1.8: PR do pokazania klientowi (otwarty, czeka na akceptację Marcina i klienta; merge = publikacja na GitHub Pages).
+- [ ] Pokazanie klientowi, zebranie danych (arkusz xlsx), akceptacja frontu. Potem faza 2 (WordPress).
 
 ## Drobne poprawki na później
 
-- Konfigurator na telefonie: spec mówi, że rysunek i szacunek mają być nad krokiem; teraz są pod nim.
 - Adresy Facebook / Instagram, strona Blog i polityki: brak, linki zostają „#”.
-- Strona główna: sekcja konfiguratora prowadzi do `konfigurator.html` (nie jest interaktywna na miejscu).
+- `404.html` w podfolderze GitHub Pages nie działa automatycznie (tylko w katalogu głównym repo); w WordPressie to szablon `404.php`.
+- Do potwierdzenia z klientem: czy zdjęcie `magazyn.jpg` (żółty pas) to Fimm Logistick i czy dwie karty „Gospodarstwo rolne” na podstronie hal rolniczych to ta sama realizacja (obie prowadzą do jednej podstrony).
 
 ## Jak wznowić
 

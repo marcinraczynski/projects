@@ -21,3 +21,31 @@ body:has(.mnav-t:checked){overflow:hidden}
 .navl.cur{color:#FFDA00;border-bottom-color:#FFDA00}
 body{overflow-x:clip}img{max-width:100%}
 h1,h2,h3{overflow-wrap:break-word}
+/* Miejsca do uzupełnienia przez klienta: widoczne w podglądzie, do usunięcia przy wdrożeniu. */
+.tbd{display:inline-block;background:repeating-linear-gradient(-45deg,#FFF6BF 0 8px,#FFEFA6 8px 16px);color:#5C4B00;border:1px dashed #B39500;font:600 13px/1.45 'JetBrains Mono',monospace;padding:3px 8px;letter-spacing:0;text-transform:none;vertical-align:middle;text-align:left}
+.tbd-box{display:block;padding:14px 16px;font-size:14px}
+.ph-tbd{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;background:repeating-linear-gradient(-45deg,#F3F3F1 0 12px,#EAEAE7 12px 24px);border:1px dashed #A9ACB1;color:#55595E;font:600 12px/1.4 'JetBrains Mono',monospace}
+/* Formularze w podglądzie: komunikat walidacji. */
+.f-err{margin-top:14px;padding:12px 14px;background:#FDECEC;border-left:4px solid #C62828;color:#7A1414;font-size:14px;line-height:1.5}
+.f-err[hidden]{display:none}
+.fld.bad{border-color:#C62828}
+label a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* Konfigurator na telefonie: rysunek i szacunek nad krokiem (spec, pkt 4). */
+@media (max-width:1080px){.kf-lay{flex-direction:column;align-items:stretch!important}.kf-lay>.kf-side{order:-1;position:static!important;max-width:none!important;flex:none!important}.kf-lay>.kf-main{flex:none!important}}
+/* Galeria realizacji. */
+.gal-main{position:relative;aspect-ratio:16/10;overflow:hidden;background:#E4E5E7}
+.gal-main img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-th{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.gal-th button,.gal-th .ph-tbd{aspect-ratio:4/3;padding:0;border:0;cursor:pointer;background:#E4E5E7;overflow:hidden;position:relative}
+.gal-th button img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
+.gal-th button[aria-current="true"]{outline:3px solid #FFDA00;outline-offset:-3px}
+.gal-th button:not([aria-current="true"]) img{opacity:.75}.gal-th button:hover img{opacity:1}
+.gal-th .ph-tbd{cursor:default;padding:6px;font-size:11px}
+@media (max-width:560px){.gal-th{grid-template-columns:repeat(3,minmax(0,1fr))}.gal-th>:nth-child(n+4){display:none}}
+.rnav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rnav a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#1F2124;padding:18px 20px;background:#F3F3F1;flex:1 1 260px;transition:background .2s}
+.rnav a:hover{background:#FFDA00}
+.rnav a span{font-size:13px;color:#55595E;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.rnav a b{font:800 24px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.rnav a.nx{text-align:right}
+div:has(>.ptab){position:relative}
