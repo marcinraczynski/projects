@@ -23,14 +23,18 @@ Folder `solid-hale/`, czysty HTML/CSS/JS, bez builda.
 7. Przegląd na 390 / 820 / 1440 px, poprawki mobilne podstron.
 8. PR z podglądem do pokazania klientowi.
 
-## Faza 2: WordPress (po akceptacji frontu)
+## Faza 2: WordPress (motyw budowany etapami)
 
-1. Ustalenia z Marcinem: hosting, staging, wtyczki (domyślnie własny lekki motyw bez page buildera).
-2. SEO przed budową: crawl obecnej solidhale.pl, mapa stary adres → nowy, przekierowania 301.
-3. Motyw: zmienne CSS, fonty Barlow lokalnie (RODO), nagłówek, stopka, sekcja kontaktu, wzorce bloków.
-4. Strony w kolejności: główna, oferta, hale stalowe + 7 rodzajów (jeden szablon), realizacje, o nas, kontakt, polityka prywatności.
-5. CPT: realizacje (kategoria rodzaj hali, pola, galeria), opinie. Import realizacji ze zdjęciami.
-6. Filtr twardych spacji (sieroty) na treściach, tytułach i polach.
+Motyw powstaje w osobnym folderze `solid-hale/wordpress/`, obok podglądu. Pliki podglądu HTML (link dla klienta na GitHub Pages) zostają bez zmian do końca wdrożenia. Własny lekki motyw klasyczny (PHP), bez page buildera. Teksty i zdjęcia ustawiane w panelu WordPressa (strony, biblioteka mediów, ustawienia motywu), nie wpisane na sztywno w kod, bo po feedbacku klienta będą podmieniane. Test bez serwera: WordPress Playground (opis w `wordpress/README.md`).
+
+Każdy etap to osobny PR. Po każdym etapie przerwa i decyzja Marcina, czy jechać dalej.
+
+1. **Szkielet motywu, nagłówek, stopka, style.** Struktura plików, style bazowe (kolory, przyciski, siatka blueprint, ścięte rogi), fonty Barlow lokalnie (RODO), nagłówek z paskiem górnym i menu mobilnym, stopka, menu z panelu, dane firmy (telefon, e-mail, godziny, social media) w ustawieniach motywu, filtr twardych spacji (sieroty), proste szablony strony, wpisu i 404, środowisko testowe Playground.
+2. **Strona główna i podstrony.** Główna, oferta, hale stalowe i rodzaje hal (jeden szablon), o nas, kontakt, kariera, polityka prywatności, 404, dziękujemy. Sekcje jako wzorce bloków lub pola stron, zdjęcia z biblioteki mediów.
+3. **Realizacje i blog.** Typ treści „Realizacje” (rodzaj hali, miejscowość, galeria, filtr), import 13 realizacji. Blog: lista i szablon wpisu z FAQ, spisem treści, CTA do konfiguratora i danymi strukturalnymi (Article, FAQPage, BreadcrumbList). Import 3 przykładowych wpisów.
+4. **Konfigurator i formularze.** Konfigurator jako moduł motywu lub mała wtyczka, stawki w panelu. Wysyłka konfiguratora i formularza kontaktowego przez REST i `wp_mail` na adres Anety, nonce, honeypot, limit wysyłek, strona „Dziękujemy”.
+5. **Integracje.** Baner zgód (Consent Mode v2), GTM z GA4, Google Ads, Meta Pixel, zdarzenia (konfigurator, formularz, kliknięcia tel/mail). Chatbot Chatbase, który prowadzi do konfiguratora.
+6. **SEO i wdrożenie.** Przekierowania 301 wg `archiwum-stara-strona/mapa-url-seo.md`, meta i dane strukturalne, sitemap, `robots.txt`, `llms.txt`, obrazy WebP, hosting i staging, zabezpieczenia WP, migracja, test po przeniesieniu.
 
 ## Faza 3: animacje i dopracowanie
 
