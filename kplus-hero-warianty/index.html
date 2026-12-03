@@ -21,7 +21,19 @@ nav.top a{color:#111;text-decoration:none}nav.top .lang{font-size:14px;color:#88
 .shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(10,18,40,.86) 0%,rgba(10,18,40,.62) 30%,rgba(10,18,40,.12) 58%,rgba(10,18,40,0) 75%),linear-gradient(0deg,rgba(10,18,40,.45),rgba(10,18,40,0) 30%)}
 .v3 .shade{background:linear-gradient(90deg,rgba(1,7,26,.8) 0%,rgba(1,7,26,.4) 35%,rgba(1,7,26,0) 60%)}
 .v3 .hero{background:#01071A}
-canvas.grain{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:.09;mix-blend-mode:overlay}
+.fx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.fx i{position:absolute;border-radius:50%;display:block}
+/* wariant 1: cienie chmur przesuwające się nad krajobrazem */
+.v1 .fx i{width:60%;height:70%;background:radial-gradient(closest-side,rgba(10,16,30,.34),rgba(10,16,30,0));filter:blur(30px);mix-blend-mode:multiply;animation:cloud 46s linear infinite}
+.v1 .fx i:nth-child(1){top:-10%;left:-60%;animation-delay:0s}
+.v1 .fx i:nth-child(2){top:35%;left:-60%;width:45%;height:55%;animation-delay:-17s;animation-duration:52s}
+.v1 .fx i:nth-child(3){top:-25%;left:-60%;width:38%;height:50%;animation-delay:-33s;animation-duration:40s}
+@keyframes cloud{from{transform:translate(0,0)}to{transform:translate(260%,8%)}}
+/* wariant 2: miękki pas światła przechodzący po scenie */
+.v2 .fx i{top:-30%;left:-50%;width:38%;height:160%;border-radius:0;background:linear-gradient(90deg,rgba(255,244,210,0),rgba(255,244,210,.16) 50%,rgba(255,244,210,0));transform:rotate(14deg);mix-blend-mode:soft-light;animation:sheen 11s ease-in-out infinite}
+.v2 .fx i:nth-child(2),.v2 .fx i:nth-child(3){display:none}
+@keyframes sheen{0%{left:-50%}60%,100%{left:130%}}
+.v3 .fx{display:none}
 .vig{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(120% 90% at 60% 50%,transparent 55%,rgba(0,0,0,.28) 100%)}
 .copy{position:absolute;left:96px;top:50%;transform:translateY(-50%);max-width:560px;color:#fff;z-index:5}
 .eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--yel);margin-bottom:22px}
@@ -50,7 +62,7 @@ h1{font-size:clamp(40px,4.2vw,64px);line-height:1.04;font-weight:600;letter-spac
 <span class="lang"><b>PL</b> / EN</span></nav>
 <section class="hero" id="hero">
  <div class="stage" id="stage"></div>
- <div class="shade"></div><canvas class="grain" id="grain" width="220" height="220"></canvas><div class="vig"></div>
+ <div class="shade"></div><div class="fx" id="fx"><i></i><i></i><i></i></div><div class="vig"></div>
  <div class="copy">
   <p class="eyebrow"><svg viewBox="0 0 100 100"><path d="M35 0H65V35H100V65H65V100H35V65H0V35H35Z" fill="currentColor"/></svg>Strategiczne doradztwo komunikacyjne</p>
   <h1>Budujemy reputację.<br>Wzmacniamy marki.</h1>
@@ -88,18 +100,15 @@ function tick(now){if(list.length){bar.style.transform='scaleX('+Math.min(1,(now
 function stop(){clearInterval(timer);cancelAnimationFrame(raf);stage.innerHTML='';}
 function startSlides(v){list=V[v];cur=0;show(0,true);raf=requestAnimationFrame(tick);if(!reduce)timer=setInterval(()=>{cur=(cur+1)%list.length;show(cur);},DUR);}
 function startInk(){list=[];const a=document.createElement('video'),b=document.createElement('video');
- [a,b].forEach(x=>{x.muted=true;x.playsInline=true;x.setAttribute('playsinline','');x.preload='auto';stage.appendChild(x);});
- a.src='img/intro.mp4';b.src='img/loop_pingpong.mp4';b.loop=true;b.classList.add('hide');
- const go=()=>{if(a.dataset.done)return;a.dataset.done=1;b.currentTime=0;b.play().catch(()=>{});b.classList.remove('hide');setTimeout(()=>a.classList.add('hide'),80);};
- if(reduce){go();return;}
- a.addEventListener('timeupdate',()=>{if(a.duration&&a.currentTime>a.duration-0.25)go();});a.addEventListener('ended',go);a.play().catch(go);}
+ [a,b].forEach(x=>{x.muted=true;x.playsInline=true;x.setAttribute('playsinline','');x.preload='auto';stage.appendChild(x);x.style.transition='none';});
+ a.src='img/intro.mp4';b.src='img/loop_pingpong.mp4';b.loop=true;b.style.opacity=0;b.style.zIndex=1;a.style.zIndex=2;
+ b.addEventListener('loadeddata',()=>{try{b.pause();b.currentTime=0;}catch(e){}},{once:true});
+ let done=false;const go=()=>{if(done)return;done=true;b.style.opacity=1;b.play().then(()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>{a.style.opacity=0;}));}).catch(()=>{a.style.opacity=0;});};
+ if(reduce){a.style.opacity=0;b.style.opacity=1;return;}
+ a.addEventListener('ended',go);a.play().catch(go);}
 function setV(v){if(!['1','2','3'].includes(v))v='1';stop();document.body.className='v'+v;
  document.querySelectorAll('.switch a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
  if(v==='3')startInk();else startSlides(v);}
 addEventListener('hashchange',()=>setV(location.hash.slice(1)));
 setV(location.hash.slice(1)||'1');
-// film grain
-const g=document.getElementById('grain'),gx=g.getContext('2d'),gi=gx.createImageData(220,220);
-let lastG=0;function grain(now){if(now-lastG>80){lastG=now;const d=gi.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}gx.putImageData(gi,0,0);}if(!reduce)requestAnimationFrame(grain);}
-requestAnimationFrame(grain);
 </script></body></html>
