@@ -44,9 +44,17 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
   - Animacje (`css/front.css` na końcu, `js/front.js`): pojawianie się kart, nagłówków i zdjęć przy przewijaniu (IntersectionObserver, tylko poniżej pierwszego ekranu), liczniki w pasku liczb (główna, O nas, klasa `.stats`), rysowane linie kroków realizacji, żółta linia u dołu kart przy hover, przesunięcie strzałek w przyciskach, karty po zmianie filtra realizacji, płynne przejście między krokami konfiguratora (`js/konfigurator.js`, Web Animations API). Wszystko wyłączone przy prefers-reduced-motion.
   - Lighthouse przed i po bez zmian (różnice w granicach szumu). Do zrobienia przy WordPressie: zdjęcia w WebP i mniejszych rozmiarach (LCP na telefonie ok. 11-15 s na lokalnym serwerze, zdjęcia 400-500 KB) oraz fonty hostowane lokalnie (CLS 0,05-0,18 na desktopie od podmiany fontów Google).
 
+- [x] Faza 2, etap 1: motyw WordPress, szkielet (gałąź `claude/project-thread-0us7nx`):
+  - Folder `wordpress/solid-hale/` (motyw) i `wordpress/playground/blueprint.json` (podgląd w WordPress Playground). Podgląd HTML bez zmian.
+  - Nagłówek z paskiem górnym, menu mobilnym (bez JS) i przyciskiem „Wyceń halę”, stopka z trzema kolumnami. Wymiary i kolory jak w podglądzie (sprawdzone pomiarem na 1440 i 390 px).
+  - Dane firmy i teksty przycisków w Wygląd > Dostosuj > Dane firmy, menu w Wygląd > Menu (z linkami zapasowymi jak w podglądzie).
+  - Fonty lokalnie, filtr twardych spacji, szablony: strona, wpis, lista, 404 (jak `404.html`).
+  - Opis w `wordpress/README.md`, decyzje w `CONTEXT.md`.
+
 ## Następny krok
 
-- [ ] Pokazanie klientowi, zebranie danych (arkusz xlsx), akceptacja frontu. Potem faza 2 (WordPress).
+- [ ] Pokazanie klientowi, zebranie danych (arkusz xlsx), akceptacja frontu.
+- [ ] Faza 2, etap 2: strona główna i podstrony w motywie WP (po decyzji Marcina).
 
 ## Drobne poprawki na później
 

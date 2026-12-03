@@ -1,0 +1,51 @@
+# Solid Hale: motyw WordPress
+
+Motyw docelowej strony solidhale.pl. Powstaje etapami (plan w `../PLAN.md`, faza 2), obecnie **etap 1: szkielet, nagłówek, stopka, style**.
+
+Podgląd HTML dla klienta (`solid-hale/*.html`, GitHub Pages) zostaje bez zmian. Ten folder nie jest z nim powiązany.
+
+## Struktura
+
+```
+wordpress/
+  solid-hale/              motyw (ten folder wgrywa się do wp-content/themes/)
+    style.css              tylko nagłówek motywu
+    functions.php          ładuje pliki z inc/
+    header.php, footer.php nagłówek z paskiem górnym i menu mobilnym, stopka
+    page.php, single.php, index.php, 404.php
+    template-parts/hero-strony.php   ciemny nagłówek podstrony (ścieżka, H1, wstęp)
+    inc/setup.php          wsparcie motywu, miejsca menu, porządki w <head>
+    inc/assets.php         style, fonty, skrypt
+    inc/dane-firmy.php     telefon, e-mail, godziny, social media, teksty przycisków
+    inc/menu.php           menu z panelu + linki zapasowe jak w podglądzie
+    inc/sieroty.php        twarde spacje po krótkich słowach
+    inc/ikony.php          ikony SVG
+    assets/css/main.css    style bazowe (zmienne kolorów na górze pliku)
+    assets/css/fonty.css   Barlow, Barlow Condensed, JetBrains Mono hostowane lokalnie
+    assets/js/main.js      tło nagłówka po przewinięciu, zamykanie menu
+  playground/blueprint.json   podgląd w WordPress Playground z danymi testowymi
+```
+
+## Co edytuje się w panelu (bez kodu)
+
+- **Wygląd > Dostosuj > Dane firmy**: telefon, e-mail, godziny, Facebook, Instagram, nazwa firmy i opis w stopce, tekst i adres przycisku „Wyceń halę”.
+- **Wygląd > Dostosuj > Tożsamość witryny**: logo (domyślnie `assets/img/logo.png`) i ikona strony.
+- **Wygląd > Menu**: menu główne, trzy kolumny stopki, dolny pasek stopki. Nagłówek kolumny = nazwa menu. Gdy menu nie jest przypisane, motyw pokazuje linki jak w podglądzie HTML.
+- Treść stron i wpisów: edytor bloków. Twarde spacje dodają się same.
+
+## Podgląd w przeglądarce (bez serwera)
+
+Link (motyw z gałęzi `main`, dane testowe, zalogowany admin):
+
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/marcinraczynski/projects/main/solid-hale/wordpress/playground/blueprint.json
+
+Lokalnie, z Node.js: `npx @wp-playground/cli server --mount=./solid-hale:/wordpress/wp-content/themes/solid-hale --blueprint=./playground/blueprint.json --blueprint-may-read-adjacent-files --login` (w blueprincie krok `installTheme` można wtedy zamienić na `activateTheme` z `themeFolderName: solid-hale`).
+
+## Etapy
+
+1. Szkielet, nagłówek, stopka, style: **gotowe**.
+2. Strona główna i podstrony.
+3. Realizacje i blog.
+4. Konfigurator i formularze (zapytania mailem do Anety).
+5. Integracje: zgody, GTM/GA4, Google Ads, Meta Pixel, Chatbase.
+6. SEO i wdrożenie.

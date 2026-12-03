@@ -1,0 +1,6 @@
+/* Podgląd treści w edytorze bloków: te same fonty i kolory co na stronie. */
+body{font-family:'Barlow',sans-serif;color:#3A3D41;font-size:16px;line-height:1.7}
+h1,h2,h3,h4{color:#1F2124}
+h1,h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:1.05}
+h3{font-family:'Barlow',sans-serif;font-weight:700}
+a{color:#1F2124;text-decoration-color:#FFDA00;text-decoration-thickness:2px}
