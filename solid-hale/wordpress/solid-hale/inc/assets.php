@@ -16,6 +16,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( $slug && is_file( SH_DIR . '/assets/js/strony/' . $slug . '.js' ) ) {
 		wp_enqueue_script( 'sh-strona', SH_URI . '/assets/js/strony/' . $slug . '.js', array(), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
+	// Formularze zapytań: na razie tylko walidacja i przejście na „Dziękujemy” (wysyłka w etapie 4).
+	wp_enqueue_script( 'sh-formularz', SH_URI . '/assets/js/formularz.js', array(), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	wp_add_inline_script( 'sh-formularz', 'window.shFormularz=' . wp_json_encode( array( 'dziekujemy' => home_url( '/dziekujemy/' ) ) ) . ';', 'before' );
 	wp_enqueue_script( 'sh-main', SH_URI . '/assets/js/main.js', array(), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
 
 } );

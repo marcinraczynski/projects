@@ -133,6 +133,7 @@ p{text-wrap:pretty}
 .tresc table{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px}
 .tresc th,.tresc td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--sh-linia)}
 .tresc th{font-weight:700;color:var(--sh-grafit)}
+.tresc .pol-lead{font-size:18px;color:var(--sh-grafit)}
 .tresc-foto{margin:0 0 32px}
 .alignwide{max-width:none}
 .aligncenter{margin-left:auto;margin-right:auto}
