@@ -51,10 +51,16 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
   - Fonty lokalnie, filtr twardych spacji, szablony: strona, wpis, lista, 404 (jak `404.html`).
   - Opis w `wordpress/README.md`, decyzje w `CONTEXT.md`.
 
+- [x] Faza 2, etap 2: strona główna i podstrony w motywie WP (gałąź `claude/project-thread-0us7nx`):
+  - Narzędzie `wordpress/narzedzia/html-na-szablon.py`: układ strony z podglądu do `template-parts/strony/<slug>.php`, teksty i zdjęcia do `tresci/<slug>.php`, style do `assets/css/strony/<slug>.css`.
+  - Ramka „Treści strony” w panelu: każde pole można nadpisać, zdjęcia z biblioteki mediów, puste = domyślne.
+  - 2a strona główna, 2b oferta, hale stalowe, 7 rodzajów hal, 2c o nas, kontakt, kariera, dziękujemy, polityka (edytor). Wysokości wszystkich sekcji na 1440 px identyczne z podglądem, na 390 px różnica 4 px (pasek górny jak na stronie głównej).
+  - Formularze: na razie walidacja i przejście na „Dziękujemy”, jak w podglądzie.
+
 ## Następny krok
 
 - [ ] Pokazanie klientowi, zebranie danych (arkusz xlsx), akceptacja frontu.
-- [ ] Faza 2, etap 2: strona główna i podstrony w motywie WP (po decyzji Marcina).
+- [ ] Faza 2, etap 3: realizacje (typ treści, filtr, import 13 realizacji) i blog (po decyzji Marcina).
 
 ## Drobne poprawki na później
 

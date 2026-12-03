@@ -2,18 +2,19 @@
 
 Stan, decyzje i zasady całego folderu `solid-hale/`. Szczegóły: `PLAN.md` (plan), `STATUS.md` (co zrobione), `wordpress/README.md` (motyw).
 
-## Stan (3.12.2026)
+## Stan (3.12.2026, wieczór)
 
 - Front klikalny HTML gotowy i opublikowany: https://marcinraczynski.github.io/projects/solid-hale/ (stały wgląd klienta, noindex). Czeka na akceptację i dane od klienta.
-- Motyw WordPress: **etap 1 z 6 gotowy** (szkielet, nagłówek, stopka, style). Następny: etap 2 (strona główna i podstrony), dopiero po decyzji Marcina.
+- Motyw WordPress: **etapy 1 i 2 z 6 gotowe** (szkielet; główna i 12 podstron). Następny: etap 3 (realizacje i blog), dopiero po decyzji Marcina. Konfigurator, realizacje i blog na razie nie mają układów w WP.
 
 ## Decyzje
 
 - Motyw WP w `solid-hale/wordpress/solid-hale/`, osobno od podglądu. Pliki podglądu HTML nie są zmieniane przy pracy nad motywem.
 - Własny lekki motyw klasyczny (PHP), bez page buildera i bez wymaganych wtyczek.
-- Teksty i zdjęcia w panelu (Dostosuj, Menu, edytor, biblioteka mediów), nie w kodzie, bo będą podmieniane po feedbacku klienta.
+- Teksty i zdjęcia stron jako pola: domyślne w `tresci/<slug>.php`, nadpisywane w panelu (ramka „Treści strony”). Dane firmy w Dostosuj, menu w Wygląd > Menu. Powód: podmiana po feedbacku klienta bez grzebania w szablonach.
+- Układy stron przeniesione 1:1 z podglądu (style w atrybutach zostają, jak w podglądzie), żeby wygląd był identyczny. Porządkowanie styli do klas: przy okazji kolejnych etapów, nie jako osobna praca.
 - Fonty lokalnie (RODO), bez Google Fonts.
-- Adresy stron w WP: `/oferta/`, `/hale-stalowe/`, `/hale-magazynowe/`, `/realizacje/`, `/konfigurator/`, `/o-nas/`, `/kontakt/`, `/kariera/`, `/blog/`, `/polityka-prywatnosci/`.
+- Adresy stron w WP: `/oferta/`, `/hale-stalowe/`, `/hale-magazynowe/` (i pozostałe rodzaje hal), `/realizacje/<slug>/`, `/konfigurator/`, `/o-nas/`, `/kontakt/`, `/kariera/`, `/dziekujemy/`, `/polityka-prywatnosci/`. Wpisy bloga: `/blog/<slug>/` (jak na starej stronie, ważne dla SEO).
 - Test bez serwera: WordPress Playground (`wordpress/playground/blueprint.json`).
 - Każdy etap to osobny PR, merge od razu po skończeniu (stała zgoda Marcina).
 

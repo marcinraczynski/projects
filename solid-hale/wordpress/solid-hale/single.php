@@ -13,7 +13,7 @@ while ( have_posts() ) :
 		),
 	) );
 	?>
-	<section class="sec sec-white">
+	<section class="sekcja sekcja-biala">
 		<article class="tresc">
 			<?php if ( has_post_thumbnail() ) : ?>
 				<figure class="tresc-foto"><?php the_post_thumbnail( 'large' ); ?></figure>

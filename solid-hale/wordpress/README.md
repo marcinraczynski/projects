@@ -1,6 +1,6 @@
 # Solid Hale: motyw WordPress
 
-Motyw docelowej strony solidhale.pl. Powstaje etapami (plan w `../PLAN.md`, faza 2), obecnie **etap 1: szkielet, nagłówek, stopka, style**.
+Motyw docelowej strony solidhale.pl. Powstaje etapami (plan w `../PLAN.md`, faza 2), obecnie **etapy 1 i 2 gotowe** (szkielet oraz strona główna i podstrony).
 
 Podgląd HTML dla klienta (`solid-hale/*.html`, GitHub Pages) zostaje bez zmian. Ten folder nie jest z nim powiązany.
 
@@ -12,7 +12,12 @@ wordpress/
     style.css              tylko nagłówek motywu
     functions.php          ładuje pliki z inc/
     header.php, footer.php nagłówek z paskiem górnym i menu mobilnym, stopka
-    page.php, single.php, index.php, 404.php
+    front-page.php         strona główna (układ z template-parts/strony/strona-glowna.php)
+    page.php               strona: gdy jest template-parts/strony/<slug>.php, używa go, w innym razie tytuł + treść z edytora
+    single.php, index.php, 404.php
+    template-parts/strony/ układy stron z podglądu HTML (13 stron)
+    tresci/                domyślne teksty i zdjęcia tych stron, plik na stronę
+    inc/pola.php           pola treści i ramka „Treści strony” w panelu
     template-parts/hero-strony.php   ciemny nagłówek podstrony (ścieżka, H1, wstęp)
     inc/setup.php          wsparcie motywu, miejsca menu, porządki w <head>
     inc/assets.php         style, fonty, skrypt
@@ -23,6 +28,10 @@ wordpress/
     assets/css/main.css    style bazowe (zmienne kolorów na górze pliku)
     assets/css/fonty.css   Barlow, Barlow Condensed, JetBrains Mono hostowane lokalnie
     assets/js/main.js      tło nagłówka po przewinięciu, zamykanie menu
+    assets/css/sekcje.css, assets/js/animacje.js   wspólne style i animacje sekcji z podglądu
+    assets/css/strony/, assets/js/strony/          style i skrypty konkretnych stron
+    assets/js/formularz.js tymczasowa walidacja formularzy i przejście na „Dziękujemy” (wysyłka w etapie 4)
+  narzedzia/html-na-szablon.py   przenosi stronę z podglądu HTML do motywu (szablon + treści + style)
   playground/blueprint.json   podgląd w WordPress Playground z danymi testowymi
 ```
 
@@ -31,7 +40,15 @@ wordpress/
 - **Wygląd > Dostosuj > Dane firmy**: telefon, e-mail, godziny, Facebook, Instagram, nazwa firmy i opis w stopce, tekst i adres przycisku „Wyceń halę”.
 - **Wygląd > Dostosuj > Tożsamość witryny**: logo (domyślnie `assets/img/logo.png`) i ikona strony.
 - **Wygląd > Menu**: menu główne, trzy kolumny stopki, dolny pasek stopki. Nagłówek kolumny = nazwa menu. Gdy menu nie jest przypisane, motyw pokazuje linki jak w podglądzie HTML.
-- Treść stron i wpisów: edytor bloków. Twarde spacje dodają się same.
+- **Strony z układem z motywu** (główna, oferta, hale stalowe, 7 rodzajów hal, o nas, kontakt, kariera, dziękujemy): przy edycji strony ramka **„Treści strony”**, podzielona na sekcje. Puste pole = tekst domyślny z `tresci/<slug>.php` (widoczny szarym). Zdjęcie: przycisk „Wybierz zdjęcie” (biblioteka mediów), „Przywróć domyślne” wraca do pliku z motywu.
+- Pozostałe strony (np. polityka prywatności) i wpisy: edytor bloków.
+- Twarde spacje dodają się same.
+
+## Podmiana tekstów i zdjęć po feedbacku klienta
+
+- Pojedyncze zmiany: w panelu, ramka „Treści strony”.
+- Większe zmiany przed wdrożeniem: w pliku `tresci/<slug>.php` (klucz => typ, tekst). Nowe zdjęcie: plik do `assets/img/` i jego nazwa w polu typu `obraz`.
+- Nowa strona z podglądu: `python3 narzedzia/html-na-szablon.py ../<plik>.html <slug>`, potem strona o tym adresie w WordPressie.
 
 ## Podgląd w przeglądarce (bez serwera)
 
@@ -44,7 +61,7 @@ Lokalnie, z Node.js: `npx @wp-playground/cli server --mount=./solid-hale:/wordpr
 ## Etapy
 
 1. Szkielet, nagłówek, stopka, style: **gotowe**.
-2. Strona główna i podstrony.
+2. Strona główna i podstrony: **gotowe**.
 3. Realizacje i blog.
 4. Konfigurator i formularze (zapytania mailem do Anety).
 5. Integracje: zgody, GTM/GA4, Google Ads, Meta Pixel, Chatbase.

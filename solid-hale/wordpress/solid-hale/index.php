@@ -14,7 +14,7 @@ get_template_part( 'template-parts/hero-strony', null, array(
 	'sciezka' => array( array( $tytul, '' ) ),
 ) );
 ?>
-<section class="sec sec-white">
+<section class="sekcja sekcja-biala">
 	<div class="lista">
 		<?php if ( have_posts() ) : ?>
 			<?php while ( have_posts() ) : the_post(); ?>
