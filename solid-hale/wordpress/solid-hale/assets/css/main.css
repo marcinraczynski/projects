@@ -111,9 +111,9 @@ p{text-wrap:pretty}
 .phero-lead{font-size:17px;line-height:1.6;color:var(--sh-lead);margin:22px 0 0;max-width:560px}
 
 /* ---------- Sekcje ---------- */
-.sec{padding:72px 0 96px}
-.sec-white{background:var(--sh-bialy)}
-.sec-tlo{background:var(--sh-tlo)}
+.sekcja{padding:72px 0 96px}
+.sekcja-biala{background:var(--sh-bialy)}
+.sekcja-tlo{background:var(--sh-tlo)}
 .wrap{max-width:var(--sh-max);margin:0 auto;padding:0 var(--sh-pad)}
 
 /* ---------- Treść z edytora (strony, wpisy) ---------- */
@@ -179,8 +179,3 @@ p{text-wrap:pretty}
 .ftr-bot{max-width:var(--sh-max);margin:0 auto;padding:24px var(--sh-pad);border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:13px}
 .ftr-bot-l{display:flex;flex-wrap:wrap;gap:24px}
 .ftr-bot .flink{font-size:13px}
-
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
-  .stick{animation:none}
-}

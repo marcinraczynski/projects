@@ -5,6 +5,17 @@ add_action( 'wp_enqueue_scripts', function () {
 	$v = SH_WERSJA;
 	wp_enqueue_style( 'sh-fonty', SH_URI . '/assets/css/fonty.css', array(), $v );
 	wp_enqueue_style( 'sh-main', SH_URI . '/assets/css/main.css', array( 'sh-fonty' ), $v );
+	wp_enqueue_style( 'sh-sekcje', SH_URI . '/assets/css/sekcje.css', array( 'sh-main' ), $v );
+	wp_enqueue_script( 'sh-animacje', SH_URI . '/assets/js/animacje.js', array(), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
+
+	// Style i skrypt konkretnej strony (assets/css/strony/<slug>.css, assets/js/strony/<slug>.js).
+	$slug = is_front_page() ? 'strona-glowna' : ( is_page() ? sh_szablon_strony( get_queried_object_id() ) : '' );
+	if ( $slug && is_file( SH_DIR . '/assets/css/strony/' . $slug . '.css' ) ) {
+		wp_enqueue_style( 'sh-strona', SH_URI . '/assets/css/strony/' . $slug . '.css', array( 'sh-sekcje' ), $v );
+	}
+	if ( $slug && is_file( SH_DIR . '/assets/js/strony/' . $slug . '.js' ) ) {
+		wp_enqueue_script( 'sh-strona', SH_URI . '/assets/js/strony/' . $slug . '.js', array(), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	}
 	wp_enqueue_script( 'sh-main', SH_URI . '/assets/js/main.js', array(), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
 
 } );

@@ -15,3 +15,4 @@ require SH_DIR . '/inc/dane-firmy.php'; // telefon, e-mail, godziny, social medi
 require SH_DIR . '/inc/menu.php';       // menu z panelu z zapasowymi linkami
 require SH_DIR . '/inc/ikony.php';      // ikony SVG
 require SH_DIR . '/inc/sieroty.php';    // twarde spacje po krótkich słowach
+require SH_DIR . '/inc/pola.php';       // teksty i zdjęcia sekcji stron (tresci/*.php + panel)
