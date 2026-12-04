@@ -139,7 +139,7 @@ if ( $sh_n > 1 ) :
 <div><?php echo $sh_lab( 'Inne realizacje' ); ?><h2 style="<?php echo esc_attr( $sh_h2 ); ?>">Zobacz też</h2></div>
 <a class="lnk" href="<?php echo esc_url( $sh_lista_url . '#' . $sh_r['kat_slug'] ); ?>">Wszystkie: <?php echo esc_html( mb_strtolower( $sh_r['kat_nazwa'] ) ); ?></a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px 20px; margin-top: 36px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 28px 20px; margin-top: 36px">
 <?php foreach ( $sh_inne as $x ) { get_template_part( 'template-parts/karta-realizacji', null, array( 'post' => $x ) ); } ?>
 </div>
 <nav class="rnav" aria-label="Poprzednia i następna realizacja" style="margin-top: 40px">

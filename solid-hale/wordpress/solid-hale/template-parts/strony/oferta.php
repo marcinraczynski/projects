@@ -123,13 +123,13 @@ defined( 'ABSPATH' ) || exit;
 <div class="cmp-row cmp-head" role="row">
 <div class="cmp-k" role="columnheader" style="align-self: end; padding-bottom: 18px"><span class="lbl"><?php sh_e( 'dwa_sposoby_04' ); ?></span></div>
 <div class="cmp-card" role="columnheader">
-<div style="font: 800 28px/1 'Barlow Condensed', sans-serif; text-transform: uppercase"><?php sh_e( 'dwa_sposoby_05' ); ?></div>
+<div style="font: 800 28px/1 'Barlow Condensed', sans-serif; text-transform: uppercase"><span class="cmp-dl"><?php sh_e( 'dwa_sposoby_05' ); ?></span><span class="cmp-sh"><?php sh_e( 'dwa_sposoby_05b' ); ?></span></div>
 <p style="font-size: 14px; line-height: 1.5; color: #55595E; margin: 8px 0 0"><?php sh_e( 'dwa_sposoby_06' ); ?></p>
 <a class="lnk" href="<?php echo esc_url( sh_url( '/konfigurator/' ) ); ?>" style="display: inline-block; margin-top: 14px; font-size: 14px"><?php sh_e( 'dwa_sposoby_07' ); ?></a>
 </div>
 <div class="cmp-card dk" role="columnheader">
 <span class="cmp-badge"><?php sh_e( 'dwa_sposoby_08' ); ?></span>
-<div style="font: 800 28px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFDA00"><?php sh_e( 'dwa_sposoby_09' ); ?></div>
+<div style="font: 800 28px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFDA00"><span class="cmp-dl"><?php sh_e( 'dwa_sposoby_09' ); ?></span><span class="cmp-sh"><?php sh_e( 'dwa_sposoby_09b' ); ?></span></div>
 <p style="font-size: 14px; line-height: 1.5; color: #B9BCC1; margin: 8px 0 0"><?php sh_e( 'dwa_sposoby_10' ); ?></p>
 <a class="lnk-w" href="<?php echo esc_url( sh_url( '/konfigurator/' ) ); ?>" style="display: inline-block; margin-top: 14px; font-size: 14px"><?php sh_e( 'dwa_sposoby_11' ); ?></a>
 </div>

@@ -25,7 +25,7 @@ return array(
 	// KIM JESTESMY
 	'kim_jestesmy_01' => array( 'obraz', 'zespol/zespol-grupowe.jpg' ),
 	'kim_jestesmy_02' => array( 'alt', 'Zespół Solid Hale przed siedzibą firmy w Rozalinie' ),
-	'kim_jestesmy_03' => array( 'tekst', 'Polska stal, własna prefabrykacja, własne ekipy' ),
+	'kim_jestesmy_03' => array( 'tekst', 'Polska stal, własna prefabrykacja, własne ekipy' ), // tagi na zdjęciu, oddzielone przecinkami
 	'kim_jestesmy_04' => array( 'tekst', 'Kim jesteśmy' ),
 	'kim_jestesmy_05' => array( 'tekst', 'Jeden zespół od projektu do odbioru' ),
 	'kim_jestesmy_06' => array( 'tekst', 'Działamy od 2016 roku. Prowadzimy całe inwestycje: od koncepcji i formalności, przez produkcję konstrukcji i montaż, po odbiór hali.' ),

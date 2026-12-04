@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SH_WERSJA', '0.6.3' );
+define( 'SH_WERSJA', '0.6.4' );
 define( 'SH_DIR', get_template_directory() );
 define( 'SH_URI', get_template_directory_uri() );
 

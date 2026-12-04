@@ -183,7 +183,8 @@
 .no{width:16px;height:2px;background:#B9BCC1;display:inline-block}
 .cmp-v.dk .no{background:rgba(255,255,255,.3)}
 .part{font:600 13px 'Barlow',sans-serif;color:#FFDA00;text-align:center}
-@media (max-width:720px){.cmp-row{grid-template-columns:minmax(0,1.2fr) 76px 76px}.cmp-k{padding:12px 14px}.cmp-card{padding:16px 10px}.cmp-card div{font-size:18px!important}.cmp-card p,.cmp-badge{display:none}}
+.cmp-sh{display:none}
+@media (max-width:720px){.cmp-row{grid-template-columns:minmax(0,1fr) 84px 84px}.cmp-k{padding:12px 14px}.cmp-card{padding:16px 8px;text-align:center}.cmp-card div{font-size:17px!important;line-height:1.05!important}.cmp-card p,.cmp-card a,.cmp-badge,.cmp-dl{display:none!important}.cmp-sh{display:inline}}
 .faq{background:#FFFFFF;padding:0 24px}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 0;font:800 22px 'Barlow Condensed',sans-serif;text-transform:uppercase}
 .faq summary::-webkit-details-marker{display:none}

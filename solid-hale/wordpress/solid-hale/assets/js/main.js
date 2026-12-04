@@ -17,3 +17,21 @@
     if (e.key === 'Escape' && c.checked) c.checked = false;
   });
 })();
+
+/* Pasek rodzajów hal: aktywna zakładka widoczna od razu na telefonie. */
+(function () {
+  var cur = document.querySelector('.tabl.cur');
+  if (!cur || !cur.parentElement) return;
+  var nav = cur.parentElement;
+  if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, cur.offsetLeft - nav.offsetLeft - 20);
+})();
+
+/* Jak pracujemy: na ekranach dotykowych linia etapu ładuje się przy przewijaniu. */
+(function () {
+  var kroki = document.querySelectorAll('.krok');
+  if (!kroki.length || !('IntersectionObserver' in window) || window.matchMedia('(hover: hover)').matches) return;
+  var io = new IntersectionObserver(function (wpisy) {
+    wpisy.forEach(function (w) { if (w.isIntersecting) { w.target.classList.add('on'); io.unobserve(w.target); } });
+  }, { rootMargin: '0px 0px -30% 0px' });
+  kroki.forEach(function (k) { io.observe(k); });
+})();

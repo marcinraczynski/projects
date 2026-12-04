@@ -220,7 +220,8 @@ a{color:#1F2124}a:hover{color:#000}
 .no{width:16px;height:2px;background:#B9BCC1;display:inline-block}
 .cmp-v.dk .no{background:rgba(255,255,255,.3)}
 .part{font:600 13px 'Barlow',sans-serif;color:#FFDA00;text-align:center}
-@media (max-width:720px){.cmp-row{grid-template-columns:minmax(0,1.2fr) 76px 76px}.cmp-k{padding:12px 14px}.cmp-card{padding:16px 10px}.cmp-card div{font-size:18px!important}.cmp-card p,.cmp-badge{display:none}}
+.cmp-sh{display:none}
+@media (max-width:720px){.cmp-row{grid-template-columns:minmax(0,1fr) 84px 84px}.cmp-k{padding:12px 14px}.cmp-card{padding:16px 8px;text-align:center}.cmp-card div{font-size:17px!important;line-height:1.05!important}.cmp-card p,.cmp-card a,.cmp-badge,.cmp-dl{display:none!important}.cmp-sh{display:inline}}
 .faq{background:#FFFFFF;padding:0 24px}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 0;font:800 22px 'Barlow Condensed',sans-serif;text-transform:uppercase}
 .faq summary::-webkit-details-marker{display:none}
@@ -406,13 +407,13 @@ a{color:#1F2124}a:hover{color:#000}
       <div class="cmp-row cmp-head" role="row">
         <div role="columnheader" class="cmp-k" style="align-self: end; padding-bottom: 18px"><span class="lbl">Co obejmuje cena</span></div>
         <div role="columnheader" class="cmp-card">
-          <div style="font: 800 28px/1 'Barlow Condensed', sans-serif; text-transform: uppercase">Hala w&nbsp;standardzie</div>
+          <div style="font: 800 28px/1 'Barlow Condensed', sans-serif; text-transform: uppercase"><span class="cmp-dl">Hala w&nbsp;standardzie</span><span class="cmp-sh">Standard</span></div>
           <p style="font-size: 14px; line-height: 1.5; color: #55595E; margin: 8px 0 0">Fundamenty, posadzka, konstrukcja, obudowa, bramy i&nbsp;stolarka.</p>
           <a class="lnk" href="konfigurator.html" style="display: inline-block; margin-top: 14px; font-size: 14px">Policz w&nbsp;konfiguratorze</a>
         </div>
         <div role="columnheader" class="cmp-card dk">
           <span class="cmp-badge">Pod klucz</span>
-          <div style="font: 800 28px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFDA00">Zaprojektuj i&nbsp;wybuduj</div>
+          <div style="font: 800 28px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFDA00"><span class="cmp-dl">Zaprojektuj i&nbsp;wybuduj</span><span class="cmp-sh">Pod klucz</span></div>
           <p style="font-size: 14px; line-height: 1.5; color: #B9BCC1; margin: 8px 0 0">Stan deweloperski z&nbsp;instalacjami i&nbsp;projektem.</p>
           <a class="lnk-w" href="konfigurator.html" style="display: inline-block; margin-top: 14px; font-size: 14px">Policz w&nbsp;konfiguratorze</a>
         </div>
