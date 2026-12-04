@@ -78,6 +78,7 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
   - Blok „Porozmawiaj z handlowcem” (Rafał Prasuła, Sebastian Jaskuła) przy formularzu na 30 stronach podglądu, na Kontakcie karta w bocznej kolumnie. Styl w `css/front.css` (klasy `.hdl`, `.zsp-*`).
   - O nas: nowa sekcja „Zespół” (7 osób, handlowcy z linkiem do formularza), tło sekcji „Jak pracujemy” zmienione na białe dla przeplotu.
   - Motyw WP: `inc/zespol.php` (Dostosuj > Zespół i handlowcy), blok handlowców we wszystkich sekcjach kontaktu, sekcja zespołu na O nas, wersja motywu 0.6.0.
+  - Poprawki po uwagach Marcina: nagłówek bloku „Zapytanie trafi do handlowca” (formularz jest ogólny), ścięty tylko prawy górny róg awatara, bez linku „Zapraszam do kontaktu” na O nas. W WP pola „telefon bezpośredni” i „e-mail” przy każdej osobie: gdy są wpisane, pokazują się jako linki przy handlowcu i na karcie O nas.
   - Zdjęcie grupowe: handlowiec przesunięty w miejsce usuniętej osoby, tło do uzupełnienia w Photoshopie (Marcin). Po otrzymaniu `zdjecia_solid/retusz/GRUPOWE1_gotowe.jpg` wstawić w miejsce `<!--ZDJECIE-GRUPOWE-->` w `o-nas.html` i jako `assets/img/zespol/zespol-grupowe.jpg` w motywie (motyw pokaże je sam).
 
 ## Brakujące dane do motywu WP (placeholdery)

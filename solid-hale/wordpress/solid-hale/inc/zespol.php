@@ -22,9 +22,8 @@ function sh_zespol_domyslny() {
 
 function sh_zespol_teksty_domyslne() {
 	return array(
-		'hdl_lbl'    => array( 'Blok handlowców: nagłówek', 'Porozmawiaj z handlowcem' ),
-		'hdl_txt'    => array( 'Blok handlowców: tekst', 'Zapraszam do kontaktu. Zapytanie trafia do handlowca, który oddzwoni, doprecyzuje założenia i przygotuje wycenę.' ),
-		'hdl_link'   => array( 'Karta handlowca (O nas): link', 'Zapraszam do kontaktu' ),
+		'hdl_lbl'    => array( 'Blok handlowców: nagłówek', 'Zapytanie trafi do handlowca' ),
+		'hdl_txt'    => array( 'Blok handlowców: tekst', 'Po wysłaniu formularza handlowiec oddzwoni, doprecyzuje założenia i przygotuje wycenę.' ),
 		'zsp_lbl'    => array( 'O nas, zespół: etykieta', 'Zespół' ),
 		'zsp_h2'     => array( 'O nas, zespół: nagłówek', 'Ludzie, którzy prowadzą Twoją inwestycję' ),
 		'zsp_txt'    => array( 'O nas, zespół: tekst', 'Od pierwszej rozmowy z handlowcem, przez projekt, po montaż na budowie. Każdy etap ma swoją osobę.' ),
@@ -58,6 +57,8 @@ function sh_zespol() {
 			'webp'        => '',
 			'avatar_webp' => '',
 			'handlowiec'  => (bool) get_theme_mod( "sh_zsp_{$i}_handlowiec", false ),
+			'tel'         => trim( (string) get_theme_mod( "sh_zsp_{$i}_tel", '' ) ),
+			'email'       => sanitize_email( (string) get_theme_mod( "sh_zsp_{$i}_email", '' ) ),
 		);
 	}
 	if ( $z ) {
@@ -73,6 +74,8 @@ function sh_zespol() {
 			'webp'        => $u . $o[0] . '.webp',
 			'avatar_webp' => $u . $o[0] . '-avatar.webp',
 			'handlowiec'  => $o[3],
+			'tel'         => '',
+			'email'       => '',
 		);
 	}
 	return $z;
@@ -84,7 +87,19 @@ function sh_zespol_img( $jpg, $webp, $alt, $w, $h ) {
 	return $webp ? '<picture><source srcset="' . esc_url( $webp ) . '" type="image/webp">' . $img . '</picture>' : $img;
 }
 
-/** Blok „Porozmawiaj z handlowcem” (sekcje kontaktu). $jasny = wersja na jasnym tle. */
+/** Bezpośredni telefon i e-mail osoby (tylko gdy wpisane w panelu). */
+function sh_zespol_kontakt( $o ) {
+	$k = '';
+	if ( $o['tel'] ) {
+		$k .= '<a href="tel:' . esc_attr( preg_replace( '/[^\d+]/', '', $o['tel'] ) ) . '">' . esc_html( $o['tel'] ) . '</a>';
+	}
+	if ( $o['email'] ) {
+		$k .= '<a href="mailto:' . esc_attr( antispambot( $o['email'] ) ) . '">' . esc_html( antispambot( $o['email'] ) ) . '</a>';
+	}
+	return $k ? '<span class="zsp-kontakt">' . $k . '</span>' : '';
+}
+
+/** Blok „Zapytanie trafi do handlowca” (sekcje kontaktu). $jasny = wersja na jasnym tle. */
 function sh_handlowcy_blok( $jasny = false, $styl = '' ) {
 	$h = array_filter( sh_zespol(), fn( $o ) => $o['handlowiec'] && $o['avatar'] );
 	if ( ! $h ) {
@@ -94,7 +109,7 @@ function sh_handlowcy_blok( $jasny = false, $styl = '' ) {
 	echo '<div class="hdl-lbl">' . esc_html( sh_zespol_tekst( 'hdl_lbl' ) ) . '</div><div class="hdl-lst">';
 	foreach ( $h as $o ) {
 		$alt = $o['imie'] . ', ' . mb_strtolower( $o['funkcja'] ) . ' Solid Hale';
-		echo '<div class="hdl-os"><span class="hdl-av">' . sh_zespol_img( $o['avatar'], $o['avatar_webp'], $alt, 68, 68 ) . '</span><div><strong>' . esc_html( $o['imie'] ) . '</strong><span>' . esc_html( $o['funkcja'] ) . '</span></div></div>'; // phpcs:ignore
+		echo '<div class="hdl-os"><span class="hdl-av">' . sh_zespol_img( $o['avatar'], $o['avatar_webp'], $alt, 68, 68 ) . '</span><div><strong>' . esc_html( $o['imie'] ) . '</strong><span>' . esc_html( $o['funkcja'] ) . '</span>' . sh_zespol_kontakt( $o ) . '</div></div>'; // phpcs:ignore
 	}
 	echo '</div><p>' . esc_html( sh_zespol_tekst( 'hdl_txt' ) ) . '</p></div>';
 }
@@ -135,7 +150,7 @@ function sh_zespol_sekcja() {
 <?php endif; ?>
 <div class="zsp-grid">
 <?php foreach ( $zsp as $o ) : ?>
-<figure class="zsp-os"><?php echo sh_zespol_img( $o['foto'], $o['webp'], $o['imie'] . ', ' . mb_strtolower( $o['funkcja'] ) . ', Solid Hale', 600, 800 ); // phpcs:ignore ?><figcaption><strong><?php echo esc_html( $o['imie'] ); ?></strong><span><?php echo esc_html( $o['funkcja'] ); ?></span><?php if ( $o['handlowiec'] ) : ?><a href="#kontakt"><?php echo esc_html( sh_zespol_tekst( 'hdl_link' ) ); ?> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><?php endif; ?></figcaption></figure>
+<figure class="zsp-os"><?php echo sh_zespol_img( $o['foto'], $o['webp'], $o['imie'] . ', ' . mb_strtolower( $o['funkcja'] ) . ', Solid Hale', 600, 800 ); // phpcs:ignore ?><figcaption><strong><?php echo esc_html( $o['imie'] ); ?></strong><span><?php echo esc_html( $o['funkcja'] ); ?></span><?php echo sh_zespol_kontakt( $o ); // phpcs:ignore ?></figcaption></figure>
 <?php endforeach; ?>
 </div>
 </div>
@@ -171,6 +186,10 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wpc ) {
 		$wpc->add_control( "sh_zsp_{$i}_funkcja", array( 'label' => "Osoba {$i}: funkcja", 'section' => 'sh_zespol', 'type' => 'text' ) );
 		$wpc->add_setting( "sh_zsp_{$i}_foto", array( 'sanitize_callback' => 'absint' ) );
 		$wpc->add_control( new WP_Customize_Media_Control( $wpc, "sh_zsp_{$i}_foto", array( 'label' => "Osoba {$i}: zdjęcie", 'section' => 'sh_zespol', 'mime_type' => 'image' ) ) );
+		$wpc->add_setting( "sh_zsp_{$i}_tel", array( 'sanitize_callback' => 'sanitize_text_field' ) );
+		$wpc->add_control( "sh_zsp_{$i}_tel", array( 'label' => "Osoba {$i}: telefon bezpośredni (opcjonalnie)", 'section' => 'sh_zespol', 'type' => 'text' ) );
+		$wpc->add_setting( "sh_zsp_{$i}_email", array( 'sanitize_callback' => 'sanitize_email' ) );
+		$wpc->add_control( "sh_zsp_{$i}_email", array( 'label' => "Osoba {$i}: e-mail (opcjonalnie)", 'section' => 'sh_zespol', 'type' => 'email' ) );
 		$wpc->add_setting( "sh_zsp_{$i}_handlowiec", array( 'sanitize_callback' => 'rest_sanitize_boolean' ) );
 		$wpc->add_control( "sh_zsp_{$i}_handlowiec", array( 'label' => "Osoba {$i}: handlowiec (pokazuj przy formularzach)", 'section' => 'sh_zespol', 'type' => 'checkbox' ) );
 	}
