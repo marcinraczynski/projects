@@ -23,8 +23,8 @@ return array(
 	'hero_podstrony_13' => array( 'tekst', 'm² zabudowanej powierzchni' ),
 	'hero_podstrony_14' => array( 'tekst', 'wykonawca od projektu do odbioru' ),
 	// KIM JESTESMY
-	'kim_jestesmy_01' => array( 'obraz', 'budowa-obudowa.jpg' ),
-	'kim_jestesmy_02' => array( 'alt', 'Montaż płyt warstwowych na hali' ),
+	'kim_jestesmy_01' => array( 'obraz', 'zespol/zespol-grupowe.jpg' ),
+	'kim_jestesmy_02' => array( 'alt', 'Zespół Solid Hale przed siedzibą firmy w Rozalinie' ),
 	'kim_jestesmy_03' => array( 'tekst', 'Polska stal, własna prefabrykacja, własne ekipy' ),
 	'kim_jestesmy_04' => array( 'tekst', 'Kim jesteśmy' ),
 	'kim_jestesmy_05' => array( 'tekst', 'Jeden zespół od projektu do odbioru' ),
