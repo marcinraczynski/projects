@@ -25,6 +25,7 @@ $ig = sh_dane( 'instagram' );
 		<span>© <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php echo sh_sieroty( esc_html( sh_dane( 'firma' ) ) ); ?></span>
 		<div class="ftr-bot-l">
 			<?php sh_menu( 'stopka-dol', 'flink' ); ?>
+			<button type="button" class="flink sh-zgody-otworz" data-zgody-otworz hidden>Ustawienia cookies</button>
 			<?php if ( $fb ) : ?><a class="flink" href="<?php echo esc_url( $fb ); ?>" target="_blank" rel="noopener">Facebook</a><?php endif; ?>
 			<?php if ( $ig ) : ?><a class="flink" href="<?php echo esc_url( $ig ); ?>" target="_blank" rel="noopener">Instagram</a><?php endif; ?>
 		</div>
