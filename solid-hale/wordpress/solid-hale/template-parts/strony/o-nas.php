@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 </div>
 </div>
 <div style="border-top: 1px solid rgba(255,255,255,.08); background: #1A1C1E">
-<div class="stats" style="max-width: 1320px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))">
+<div class="stats stats-pas" style="max-width: 1320px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))">
 <div style="padding: 26px 24px 26px 0"><div style="font: 800 48px/1 'Barlow Condensed', sans-serif"><?php sh_e( 'hero_podstrony_08' ); ?></div><div style="font-size: 14px; color: #B9BCC1; margin-top: 6px"><?php sh_e( 'hero_podstrony_09' ); ?></div></div>
 <div style="padding: 26px 24px; border-left: 1px solid rgba(255,255,255,.08)"><div style="font: 800 48px/1 'Barlow Condensed', sans-serif"><?php sh_e( 'hero_podstrony_10' ); ?></div><div style="font-size: 14px; color: #B9BCC1; margin-top: 6px"><?php sh_e( 'hero_podstrony_11' ); ?></div></div>
 <div style="padding: 26px 24px; border-left: 1px solid rgba(255,255,255,.08)"><div style="font: 800 48px/1 'Barlow Condensed', sans-serif"><?php sh_e( 'hero_podstrony_12' ); ?></div><div style="font-size: 14px; color: #B9BCC1; margin-top: 6px"><?php sh_e( 'hero_podstrony_13' ); ?></div></div>
@@ -31,7 +31,7 @@ defined( 'ABSPATH' ) || exit;
 <div style="max-width: 1320px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: center">
 <div style="flex: 1 1 480px; min-width: 0; position: relative">
 <img alt="<?php echo esc_attr( sh_pole( 'kim_jestesmy_02' ) ); ?>" class="cut" src="<?php echo esc_url( sh_obraz( 'kim_jestesmy_01' ) ); ?>" style="width: 100%; height: auto; aspect-ratio: 1600 / 1216; object-fit: cover; display: block" loading="lazy" decoding="async"/>
-<div style="background: #FFDA00; padding: 18px 24px"><div style="font: 800 22px/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #1A1C1E"><?php sh_e( 'kim_jestesmy_03' ); ?></div></div>
+<div class="foto-tagi"><?php foreach ( array_filter( array_map( 'trim', explode( ',', sh_pole( 'kim_jestesmy_03' ) ) ) ) as $sh_tag ) : ?><span><?php echo esc_html( $sh_tag ); ?></span><?php endforeach; ?></div>
 </div>
 <div style="flex: 1 1 440px; min-width: 0">
 <div style="font: 600 13px 'Barlow', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #6B5B00"><?php sh_e( 'kim_jestesmy_04' ); ?></div>
@@ -58,7 +58,7 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <p style="flex: 1 1 340px; max-width: 430px; font-size: 17px; line-height: 1.6; color: #4A4D52; margin: 0"><?php sh_e( 'zasady_03' ); ?></p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 48px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; margin-top: 48px">
 <div class="dcard" style="background: #F3F3F1"><span class="ic"><svg aria-hidden="true" fill="none" height="26" stroke="#1F2124" stroke-width="1.7" viewBox="0 0 24 24" width="26"><rect height="16" rx="1" width="18" x="3" y="5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><path d="m9 15 2 2 4-4"></path></svg></span><h3><?php sh_e( 'zasady_04' ); ?></h3><p><?php sh_e( 'zasady_05' ); ?></p></div>
 <div class="dcard" style="background: #F3F3F1"><span class="ic"><svg aria-hidden="true" fill="none" height="26" stroke="#1F2124" stroke-width="1.7" viewBox="0 0 24 24" width="26"><path d="M4 20h16M6 20V10l6-6 6 6v10"></path><path d="M10 20v-5h4v5"></path></svg></span><h3><?php sh_e( 'zasady_06' ); ?></h3><p><?php sh_e( 'zasady_07' ); ?></p></div>
 <div class="dcard" style="background: #F3F3F1"><span class="ic"><svg aria-hidden="true" fill="none" height="26" stroke="#1F2124" stroke-width="1.7" viewBox="0 0 24 24" width="26"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h7M9 8h3"></path></svg></span><h3><?php sh_e( 'zasady_08' ); ?></h3><p><?php sh_e( 'zasady_09' ); ?></p></div>
@@ -73,7 +73,7 @@ defined( 'ABSPATH' ) || exit;
 <h2 style="font: 800 clamp(36px, 3.8vw, 54px)/0.98 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 0"><?php sh_e( 'opinie_01' ); ?></h2>
 <a class="btn-o" href="https://www.google.com/maps/search/?api=1&amp;query=Solid+Hale+M%C5%82ochowska+88+Rozalin" rel="noopener" style="padding: 15px 22px; font: 600 15px 'Barlow', sans-serif" target="_blank"><?php sh_e( 'opinie_02' ); ?></a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; margin-top: 44px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 20px; margin-top: 44px">
 <figure class="cut-s" style="margin: 0; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); padding: 32px 36px 28px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
 <blockquote style="margin: 0; font: 700 26px/1.25 'Barlow Condensed', sans-serif; text-transform: uppercase"><?php sh_e( 'opinie_03' ); ?></blockquote>
 <figcaption style="font-size: 14px; color: #B9BCC1"><?php sh_e( 'opinie_04' ); ?></figcaption>
@@ -87,7 +87,7 @@ defined( 'ABSPATH' ) || exit;
 </section>
 <!-- SIEDZIBA I KARIERA -->
 <section id="kariera" style="background: #FFFFFF; padding: 110px 0">
-<div style="max-width: 1320px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px">
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 20px">
 <div class="bp cut" style="color: #FFFFFF; padding: 40px 36px 0; position: relative; overflow: hidden; min-height: 460px; display: flex; flex-direction: column">
 <div style="font: 600 13px 'Barlow', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #FFDA00"><?php sh_e( 'siedziba_i_kariera_01' ); ?></div>
 <h2 style="font: 800 clamp(32px, 3.2vw, 44px)/1 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 12px 0 0"><?php sh_e( 'siedziba_i_kariera_02' ); ?></h2>

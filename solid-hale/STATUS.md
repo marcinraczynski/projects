@@ -57,6 +57,12 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
   - 2a strona główna, 2b oferta, hale stalowe, 7 rodzajów hal, 2c o nas, kontakt, kariera, dziękujemy, polityka (edytor). Wysokości wszystkich sekcji na 1440 px identyczne z podglądem, na 390 px różnica 4 px (pasek górny jak na stronie głównej).
   - Formularze: na razie walidacja i przejście na „Dziękujemy”, jak w podglądzie.
 
+- [x] Poprawki po przeglądzie na telefonie (4.12.2026, podgląd i motyw WP 0.6.4):
+  - O nas: zamiast żółtego paska pod zdjęciem grupowym lekkie tagi na zdjęciu (Polska stal, Własna prefabrykacja, Własne ekipy). W WP pole „kim_jestesmy_03”, tagi oddzielone przecinkami.
+  - Strona główna, Jak pracujemy: żółta linia etapu ładuje się po najechaniu, na telefonie przy przewijaniu.
+  - Formularze: pole wiadomości wypełnia wolne miejsce pod przyciskiem.
+  - Telefon: skrócone nagłówki w porównaniu zakresu (Standard, Pod klucz), pasek rodzajów hal przewijany w poziomie, poprawione prawe marginesy (siatki z minmax), statystyki na O nas (2 x 2) i w Realizacjach (wiersze), odstępy w bocznej kolumnie Kontaktu (brakujące domknięcie znacznika).
+
 ## Następny krok
 
 - [ ] Pokazanie klientowi, zebranie danych (arkusz xlsx), akceptacja frontu.

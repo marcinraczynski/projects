@@ -71,10 +71,12 @@ return array(
 	'dwa_sposoby_03' => array( 'tekst', 'Od początku wiesz, co jest w cenie, a co trzeba załatwić osobno. Te same dwie ścieżki znajdziesz w konfiguratorze.' ),
 	'dwa_sposoby_04' => array( 'tekst', 'Co obejmuje cena' ),
 	'dwa_sposoby_05' => array( 'tekst', 'Hala w standardzie' ),
+	'dwa_sposoby_05b' => array( 'tekst', 'Standard' ), // skrót na telefon
 	'dwa_sposoby_06' => array( 'tekst', 'Fundamenty, posadzka, konstrukcja, obudowa, bramy i stolarka.' ),
 	'dwa_sposoby_07' => array( 'tekst', 'Policz w konfiguratorze' ),
 	'dwa_sposoby_08' => array( 'tekst', 'Pod klucz' ),
 	'dwa_sposoby_09' => array( 'tekst', 'Zaprojektuj i wybuduj' ),
+	'dwa_sposoby_09b' => array( 'tekst', 'Pod klucz' ), // skrót na telefon
 	'dwa_sposoby_10' => array( 'tekst', 'Stan deweloperski z instalacjami i projektem.' ),
 	'dwa_sposoby_11' => array( 'tekst', 'Policz w konfiguratorze' ),
 	'dwa_sposoby_12' => array( 'tekst', 'Budowa hali' ),

@@ -237,7 +237,7 @@ for i, r in enumerate(REALIZACJE):
       <div>%s<h2 style="%s">Zobacz też</h2></div>
       <a class="lnk" href="realizacje.html#%s">Wszystkie: %s</a>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px 20px; margin-top: 36px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 28px 20px; margin-top: 36px">
         %s
     </div>
     <nav class="rnav" aria-label="Poprzednia i następna realizacja" style="margin-top: 40px">
@@ -274,7 +274,7 @@ kar += '''
         <a class="btn-y cut-s" href="mailto:biuro@solidhale.pl?subject=Aplikacja%%3A%%20Monter%%20konstrukcji%%20stalowych" style="padding: 16px 24px; font: 700 15px 'Barlow', sans-serif; display: inline-flex; gap: 10px; align-items: center">Aplikuj %s</a>
       </div>
     </article>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; margin-top: 12px">
       %s%s%s
     </div>
     <div style="margin-top: 40px; padding: 28px 26px; background: #FFFFFF; border-left: 6px solid #FFDA00">
@@ -328,7 +328,7 @@ dz = '''<!-- HERO PODSTRONY -->
   <div style="max-width: 1100px; margin: 0 auto; padding: 0 32px">
     %s
     <h2 style="%s">Co dalej</h2>
-    <ol style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; padding: 0; margin: 28px 0 0">%s%s%s</ol>
+    <ol style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; padding: 0; margin: 28px 0 0">%s%s%s</ol>
     <div style="display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 40px">
       <a class="btn-d" href="realizacje.html" style="padding: 17px 26px; font: 700 15px 'Barlow', sans-serif; display: inline-flex; gap: 10px; align-items: center">Zobacz nasze realizacje %s</a>
       <a class="lnk" href="index.html">Wróć na&nbsp;stronę główną</a>

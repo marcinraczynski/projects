@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
     </div>
     <div style="margin-top: 40px">
       <div style="font: 600 12px 'Barlow', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #FFDA00">Gotowe warianty: kliknij, żeby zacząć od&nbsp;nich</div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 14px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; margin-top: 14px">
         
           <button type="button" class="pre"><strong>Magazyn na nawozy</strong><span>20&nbsp;× 20&nbsp;m&nbsp;· 400&nbsp;m²&nbsp;· hala zimna&nbsp;· 2&nbsp;bramy</span><em>od 300&nbsp;tys.&nbsp;zł netto</em></button>
         
@@ -102,7 +102,7 @@ defined( 'ABSPATH' ) || exit;
     </div>
     <div style="margin-top: 40px">
       <div style="font: 600 12px 'Barlow', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #FFDA00">Gotowe warianty: kliknij, żeby zacząć od&nbsp;nich</div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 14px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; margin-top: 14px">
         <sc-for list="{{presets}}" as="p" hint-placeholder-count="3">
           <button type="button" class="pre" onClick="{{p.pick}}"><strong>{{p.n}}</strong><span>{{p.d}}</span><em>{{p.price}}</em></button>
         </sc-for>
@@ -192,7 +192,7 @@ defined( 'ABSPATH' ) || exit;
           <div style="font: 800 clamp(34px, 3.6vw, 48px)/1.05 'Barlow Condensed', sans-serif; margin-top: 10px">{{bigAmount}}</div>
           <p class="kl">{{bigLead}}</p>
           <sc-if value="{{noZip}}" hint-placeholder-val="{{ true }}"><p class="knote">Bez kodu pocztowego nie uwzględniamy strefy śniegowej i&nbsp;dojazdu. Kwota może wzrosnąć o&nbsp;kilka procent.</p></sc-if>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 22px">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; margin-top: 22px">
             <div style="background: #F3F3F1; padding: 20px 20px 18px"><div class="lbl">W&nbsp;cenie</div><ul class="chk sm" style="margin-top: 10px"><sc-for list="{{inList}}" as="x" hint-placeholder-count="5"><li>{{x.t}}</li></sc-for></ul></div>
             <div style="border: 1px solid #DADCDF; padding: 20px 20px 18px"><div class="lbl">Poza ceną</div><ul class="out" style="margin-top: 10px"><sc-for list="{{outList}}" as="x" hint-placeholder-count="4"><li>{{x.t}}</li></sc-for></ul></div>
           </div>

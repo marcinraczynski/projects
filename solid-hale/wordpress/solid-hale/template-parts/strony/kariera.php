@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) || exit;
 <a class="btn-y cut-s" href="mailto:<?php echo esc_attr( antispambot( sh_dane( 'email' ) ) ); ?>" style="padding: 16px 24px; font: 700 15px 'Barlow', sans-serif; display: inline-flex; gap: 10px; align-items: center"><?php sh_e( 'oferty_05' ); ?> <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" width="16"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 </article>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; margin-top: 12px">
 <div style="background: #FFFFFF; padding: 28px 26px"><h3 style="font: 800 24px 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 0"><?php sh_e( 'oferty_06' ); ?></h3><div style="margin-top: 12px"><span class="tbd tbd-box"><?php sh_e( 'oferty_07' ); ?></span></div></div><div style="background: #FFFFFF; padding: 28px 26px"><h3 style="font: 800 24px 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 0"><?php sh_e( 'oferty_08' ); ?></h3><div style="margin-top: 12px"><span class="tbd tbd-box"><?php sh_e( 'oferty_09' ); ?></span></div></div><div style="background: #FFFFFF; padding: 28px 26px"><h3 style="font: 800 24px 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 0"><?php sh_e( 'oferty_10' ); ?></h3><div style="margin-top: 12px"><span class="tbd tbd-box"><?php sh_e( 'oferty_11' ); ?></span></div></div>
 </div>
 <div style="margin-top: 40px; padding: 28px 26px; background: #FFFFFF; border-left: 6px solid #FFDA00">

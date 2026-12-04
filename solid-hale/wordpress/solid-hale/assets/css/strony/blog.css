@@ -10,7 +10,7 @@
 .bmeta .tbd{letter-spacing:0;font-size:12px;padding:1px 6px}
 
 /* Karty wpisów */
-.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px 20px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:28px 20px}
 .bcard{display:flex;flex-direction:column}
 .bcard-img{display:block;overflow:hidden;aspect-ratio:16/10;background:#E4E5E7}
 .bcard-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}

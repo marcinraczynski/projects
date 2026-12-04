@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 <h1 style="font: 800 clamp(44px, 4.6vw, 68px)/0.96 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 22px 0 0"><?php sh_e( 'hero_podstrony_04' ); ?></h1>
 <p style="font-size: 17px; line-height: 1.6; color: #C9CCD0; margin: 22px 0 0; max-width: 520px"><?php sh_e( 'hero_podstrony_05' ); ?></p>
 </div>
-<div style="flex: 0 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.12)">
+<div class="rstats" style="flex: 0 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.12)">
 <div style="background: #1A1C1E; padding: 22px 20px"><div style="font: 800 44px/1 'Barlow Condensed', sans-serif"><?php sh_e( 'hero_podstrony_06' ); ?></div><div style="font-size: 14px; color: #B9BCC1; margin-top: 6px"><?php sh_e( 'hero_podstrony_07' ); ?></div></div>
 <div style="background: #1A1C1E; padding: 22px 20px"><div style="font: 800 44px/1 'Barlow Condensed', sans-serif"><?php sh_e( 'hero_podstrony_08' ); ?></div><div style="font-size: 14px; color: #B9BCC1; margin-top: 6px"><?php sh_e( 'hero_podstrony_09' ); ?></div></div>
 <div style="background: #1A1C1E; padding: 22px 20px"><div style="font: 800 44px/1 'Barlow Condensed', sans-serif"><?php sh_e( 'hero_podstrony_10' ); ?></div><div style="font-size: 14px; color: #B9BCC1; margin-top: 6px"><?php sh_e( 'hero_podstrony_11' ); ?></div></div>
@@ -81,7 +81,7 @@ foreach ( $sh_lista as $sh_p ) {
 <?php endforeach; ?>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px 20px; margin-top: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 28px 20px; margin-top: 40px">
 <?php foreach ( $sh_lista as $sh_p ) { get_template_part( 'template-parts/karta-realizacji', null, array( 'post' => $sh_p ) ); } ?>
 </div>
 </div>

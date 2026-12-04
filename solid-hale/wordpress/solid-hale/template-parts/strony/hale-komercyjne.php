@@ -71,7 +71,7 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <p style="flex: 1 1 340px; max-width: 430px; font-size: 17px; line-height: 1.6; color: #4A4D52; margin: 0"><?php sh_e( 'co_zaplanowac_03' ); ?></p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; margin-top: 48px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px; margin-top: 48px">
 <div class="dcard"><span class="ic"><svg aria-hidden="true" fill="none" height="26" stroke="#1F2124" stroke-width="1.7" viewBox="0 0 24 24" width="26"><rect height="16" width="18" x="3" y="4"></rect><path d="M9 4v16M15 4v16M3 12h18"></path></svg></span><h3><?php sh_e( 'co_zaplanowac_04' ); ?></h3><p><?php sh_e( 'co_zaplanowac_05' ); ?></p></div>
 <div class="dcard"><span class="ic"><svg aria-hidden="true" fill="none" height="26" stroke="#1F2124" stroke-width="1.7" viewBox="0 0 24 24" width="26"><path d="M4 21V5h10v16M14 9h6v12M7 9h4M7 13h4M7 17h4"></path></svg></span><h3><?php sh_e( 'co_zaplanowac_06' ); ?></h3><p><?php sh_e( 'co_zaplanowac_07' ); ?></p></div>
 <div class="dcard"><span class="ic"><svg aria-hidden="true" fill="none" height="26" stroke="#1F2124" stroke-width="1.7" viewBox="0 0 24 24" width="26"><rect height="14" width="18" x="3" y="6"></rect><path d="M9 6v14M15 6v14"></path></svg></span><h3><?php sh_e( 'co_zaplanowac_08' ); ?></h3><p><?php sh_e( 'co_zaplanowac_09' ); ?></p></div>
@@ -86,7 +86,7 @@ defined( 'ABSPATH' ) || exit;
 <div style="max-width: 1320px; margin: 0 auto; padding: 0 32px">
 <div style="font: 600 13px 'Barlow', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #6B5B00"><?php sh_e( 'konfiguracje_01' ); ?></div>
 <h2 style="font: 800 clamp(36px, 3.8vw, 54px)/0.98 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 14px 0 0"><?php sh_e( 'konfiguracje_02' ); ?></h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; margin-top: 44px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 20px; margin-top: 44px">
 <a class="card cut" href="<?php echo esc_url( sh_url( '/konfigurator/#wariant-3' ) ); ?>" style="background: #FFFFFF; text-decoration: none; color: #1F2124; display: flex; flex-wrap: wrap">
 <div style="flex: 1 1 200px; min-height: 240px; overflow: hidden"><img alt="<?php echo esc_attr( sh_pole( 'konfiguracje_04' ) ); ?>" src="<?php echo esc_url( sh_obraz( 'konfiguracje_03' ) ); ?>" style="width: 100%; height: 100%; object-fit: cover; display: block"/></div>
 <div style="flex: 1 1 220px; padding: 28px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
@@ -116,7 +116,7 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <a class="lnk" href="<?php echo esc_url( sh_url( '/realizacje/#komercyjne' ) ); ?>" style="font-size: 16px"><?php sh_e( 'realizacje_03' ); ?></a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; margin-top: 44px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px; margin-top: 44px">
 <a class="proj" href="<?php echo esc_url( sh_url( '/realizacje/solhouse/' ) ); ?>" style="position: relative; overflow: hidden; min-height: 380px; display: block; color: #FFFFFF; text-decoration: none; background: #1F2124">
 <img alt="<?php echo esc_attr( sh_pole( 'realizacje_05' ) ); ?>" src="<?php echo esc_url( sh_obraz( 'realizacje_04' ) ); ?>" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/>
 <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 80px 24px 22px; background: linear-gradient(transparent, rgba(16,17,19,.85))"><h3 style="font: 800 28px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 0"><?php sh_e( 'realizacje_06' ); ?></h3><p style="margin: 6px 0 0; font-size: 15px; color: #D9DBDE"><?php sh_e( 'realizacje_07' ); ?></p></div>
