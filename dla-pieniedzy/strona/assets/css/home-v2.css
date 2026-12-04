@@ -524,26 +524,33 @@
 
 /* Tor: zaczyna się przy lewej krawędzi kontenera i wychodzi poza prawą krawędź ekranu */
 .dp-vod__track {
-  --dp-vod-start: max(var(--dp-gutter), calc((100vw - var(--dp-max)) / 2));
+  /* % zamiast 100vw: bez paska przewijania, więc pierwszy kafel stoi równo z nagłówkiem */
+  --dp-vod-start: max(var(--dp-gutter), calc((100% - var(--dp-max)) / 2));
+  position: relative;
   margin: 56px 0 0;
-  padding: 0 var(--dp-vod-start) 8px;
+  padding: 0 0 8px var(--dp-vod-start);
   list-style: none;
   display: flex;
+  align-items: stretch;
   gap: 24px;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--dp-vod-start);
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  /* proximity zamiast mandatory: Safari przy mandatory potrafił cofać tor na początek */
+  scroll-snap-type: x proximity;
+  scroll-padding-left: var(--dp-vod-start);
   scrollbar-width: none;
-  overscroll-behavior-x: contain;
 }
+/* Odstęp na końcu toru (Safari pomija prawy padding w przewijanym flexie) */
+.dp-vod__track::after { content: ""; flex: 0 0 max(1px, calc(var(--dp-gutter) - 24px)); align-self: stretch; }
 .dp-vod__track::-webkit-scrollbar { display: none; }
 .dp-vod__track:focus-visible { outline: 2px solid var(--dp-accent); outline-offset: 4px; }
 
 .dp-vod__item {
-  flex: 0 0 clamp(280px, 36vw, 520px);
+  /* Wszystkie kafle równe: przy 1440 px widać dwa i kawałek trzeciego */
+  flex: 0 0 clamp(280px, 40vw, 600px);
   scroll-snap-align: start;
 }
-.dp-vod__item--first { flex-basis: clamp(300px, 54vw, 760px); }
 
 .dp-tile-ep {
   display: block;
@@ -554,7 +561,7 @@
 .dp-tile-ep__media {
   position: relative;
   display: block;
-  height: clamp(300px, 30vw, 440px);
+  aspect-ratio: 16 / 9; /* cała miniatura YouTube, bez ucinania boków */
   overflow: hidden;
   background: var(--dp-surface);
   border: 1px solid var(--dp-hairline);
@@ -567,7 +574,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(.3) contrast(1.05) brightness(.8);
+  filter: saturate(.3) contrast(1.05) brightness(.72);
   transition: filter .6s ease, transform 1s var(--dp-ease);
 }
 .dp-tile-ep:hover .dp-tile-ep__thumb { filter: saturate(.9) brightness(.9); transform: scale(1.04); }
@@ -575,7 +582,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(10, 17, 29, .15) 0%, rgba(10, 17, 29, 0) 30%, rgba(10, 17, 29, .55) 55%, rgba(10, 17, 29, .96) 100%);
+    linear-gradient(180deg, rgba(10, 17, 29, .2) 0%, rgba(10, 17, 29, .1) 22%, rgba(10, 17, 29, .55) 45%, rgba(10, 17, 29, .88) 68%, rgba(10, 17, 29, .98) 100%);
 }
 .dp-tile-ep__badge,
 .dp-tile-ep__time {
@@ -634,15 +641,14 @@
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  text-shadow: 0 1px 14px rgba(10, 17, 29, .7);
 }
-.dp-vod__item--first .dp-tile-ep__body { padding: 32px; }
-.dp-vod__item--first .dp-tile-ep__title { font-size: 32px; line-height: 1.15; max-width: 620px; }
+.dp-tile-ep__body { padding: 28px; }
+.dp-tile-ep__title { font-size: 26px; line-height: 1.18; }
 
 /* Ostatni kafel: zaproszenie na kanał */
-.dp-vod__item--more { flex-basis: clamp(240px, 22vw, 320px); }
 .dp-vod__more {
-  height: 100%;
-  min-height: 100%;
+  aspect-ratio: 16 / 9;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -654,7 +660,6 @@
     var(--dp-surface);
   color: var(--dp-ink);
   text-decoration: none;
-  height: clamp(300px, 30vw, 440px);
   transition: border-color .3s ease;
 }
 .dp-vod__more:hover { color: var(--dp-ink); border-color: var(--dp-accent); }
@@ -855,25 +860,23 @@
 
 @media (max-width: 900px) {
   .dp-vod { padding: 112px 0 96px; }
-  .dp-vod__item--first { flex-basis: clamp(300px, 80vw, 640px); }
-  .dp-vod__item { flex-basis: clamp(260px, 64vw, 460px); }
+  .dp-vod__item { flex-basis: clamp(260px, 60vw, 480px); }
+  .dp-tile-ep__title { font-size: 22px; }
 }
 
 @media (max-width: 600px) {
   .dp-vod { padding: 88px 0 80px; }
   .dp-vod__controls { width: 100%; }
-  .dp-vod__arrow { display: none; }
-  .dp-vod__controls .dp-episodes__all { margin-left: 0; }
-  .dp-vod__track { margin-top: 36px; gap: 14px; }
-  .dp-vod__item,
-  .dp-vod__item--first { flex-basis: 84vw; }
-  .dp-tile-ep__media { height: 300px; }
-  .dp-vod__item--first .dp-tile-ep__body,
-  .dp-tile-ep__body { padding: 18px; }
-  .dp-vod__item--first .dp-tile-ep__title,
-  .dp-tile-ep__title { font-size: 20px; }
-  .dp-vod__item--more { flex-basis: 64vw; }
-  .dp-vod__more { height: 300px; }
+  .dp-vod__arrow { width: 44px; height: 44px; }
+  .dp-vod__controls .dp-episodes__all { margin-left: auto; }
+  .dp-vod__track { margin-top: 32px; gap: 12px; }
+  .dp-vod__track::after { flex-basis: 4px; }
+  .dp-vod__item { flex-basis: 86vw; }
+  .dp-tile-ep__media { aspect-ratio: 4 / 3; }
+  .dp-vod__more { aspect-ratio: 4 / 3; padding: 22px; }
+  .dp-tile-ep__body { padding: 18px; gap: 8px; }
+  .dp-tile-ep__title { font-size: 21px; }
+  .dp-tile-ep__badge { top: 14px; left: 14px; }
   @keyframes dp-mail-scroll {
     0%, 8% { transform: translateY(0); }
     92%, 100% { transform: translateY(calc(-100% + 540px)); }
