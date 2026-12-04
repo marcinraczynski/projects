@@ -1,7 +1,7 @@
 <?php
 /**
- * Zespół: osoby, zdjęcie grupowe i blok handlowców przy formularzach kontaktu.
- * Edycja w panelu: Wygląd > Dostosuj > Zespół i handlowcy. Puste pole = wartość domyślna (zdjęcia z assets/img/zespol).
+ * Zespół: osoby i blok handlowców przy formularzach kontaktu.
+ * Edycja w panelu: Wygląd > Dostosuj > Zespół i handlowcy. Zdjęcie grupowe: O nas, ramka „Treści strony”, sekcja Kim jesteśmy. Puste pole = wartość domyślna (zdjęcia z assets/img/zespol).
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,6 @@ function sh_zespol_teksty_domyslne() {
 		'zsp_lbl'    => array( 'O nas, zespół: etykieta', 'Zespół' ),
 		'zsp_h2'     => array( 'O nas, zespół: nagłówek', 'Ludzie, którzy prowadzą Twoją inwestycję' ),
 		'zsp_txt'    => array( 'O nas, zespół: tekst', 'Od pierwszej rozmowy z handlowcem, przez projekt, po montaż na budowie. Każdy etap ma swoją osobę.' ),
-		'zsp_alt'    => array( 'Zdjęcie grupowe: opis (alt)', 'Zespół Solid Hale przed siedzibą firmy w Rozalinie' ),
 	);
 }
 
@@ -114,26 +113,12 @@ function sh_handlowcy_blok( $jasny = false, $styl = '' ) {
 	echo '</div><p>' . esc_html( sh_zespol_tekst( 'hdl_txt' ) ) . '</p></div>';
 }
 
-/** Adres zdjęcia grupowego: biblioteka mediów albo plik motywu (gdy istnieje). */
-function sh_zespol_grupowe() {
-	$id = (int) get_theme_mod( 'sh_zsp_grupowe', 0 );
-	if ( $id ) {
-		return array( wp_get_attachment_image_url( $id, 'full' ), '' );
-	}
-	if ( is_file( SH_DIR . '/assets/img/zespol/zespol-grupowe.jpg' ) ) {
-		$u = SH_URI . '/assets/img/zespol/zespol-grupowe';
-		return array( $u . '.jpg', is_file( SH_DIR . '/assets/img/zespol/zespol-grupowe.webp' ) ? $u . '.webp' : '' );
-	}
-	return array( '', '' );
-}
-
 /** Sekcja „Zespół” na stronie O nas. */
 function sh_zespol_sekcja() {
 	$zsp = sh_zespol();
 	if ( ! $zsp ) {
 		return;
 	}
-	list( $gj, $gw ) = sh_zespol_grupowe();
 	?>
 <!-- ZESPÓŁ -->
 <section id="zespol" style="background: #F3F3F1; padding: 110px 0">
@@ -145,9 +130,6 @@ function sh_zespol_sekcja() {
 </div>
 <p style="flex: 1 1 340px; max-width: 430px; font-size: 17px; line-height: 1.6; color: #4A4D52; margin: 0"><?php echo esc_html( sh_zespol_tekst( 'zsp_txt' ) ); ?></p>
 </div>
-<?php if ( $gj ) : ?>
-<figure class="zsp-foto cut" style="margin-top: 48px"><?php echo sh_zespol_img( $gj, $gw, sh_zespol_tekst( 'zsp_alt' ), 1972, 1473 ); // phpcs:ignore ?></figure>
-<?php endif; ?>
 <div class="zsp-grid">
 <?php foreach ( $zsp as $o ) : ?>
 <figure class="zsp-os"><?php echo sh_zespol_img( $o['foto'], $o['webp'], $o['imie'] . ', ' . mb_strtolower( $o['funkcja'] ) . ', Solid Hale', 600, 800 ); // phpcs:ignore ?><figcaption><strong><?php echo esc_html( $o['imie'] ); ?></strong><span><?php echo esc_html( $o['funkcja'] ); ?></span><?php echo sh_zespol_kontakt( $o ); // phpcs:ignore ?></figcaption></figure>
@@ -164,12 +146,6 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wpc ) {
 		'description' => 'Osoby na stronie O nas i handlowcy przy formularzach kontaktu. Gdy wszystkie pola „Imię i nazwisko” są puste, motyw pokazuje skład domyślny ze zdjęciami od klienta. Po wpisaniu choć jednej osoby liczy się tylko lista z panelu. Zdjęcie: pionowe 3:4, twarz w górnej części.',
 		'priority'    => 31,
 	) );
-	$wpc->add_setting( 'sh_zsp_grupowe', array( 'sanitize_callback' => 'absint' ) );
-	$wpc->add_control( new WP_Customize_Media_Control( $wpc, 'sh_zsp_grupowe', array(
-		'label'     => 'Zdjęcie grupowe (O nas)',
-		'section'   => 'sh_zespol',
-		'mime_type' => 'image',
-	) ) );
 	foreach ( sh_zespol_teksty_domyslne() as $k => $d ) {
 		$wpc->add_setting( 'sh_' . $k, array( 'sanitize_callback' => 'sanitize_text_field' ) );
 		$wpc->add_control( 'sh_' . $k, array(

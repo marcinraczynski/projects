@@ -30,8 +30,8 @@ defined( 'ABSPATH' ) || exit;
 <section style="background: #FFFFFF; padding: 110px 0">
 <div style="max-width: 1320px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: center">
 <div style="flex: 1 1 480px; min-width: 0; position: relative">
-<img alt="<?php echo esc_attr( sh_pole( 'kim_jestesmy_02' ) ); ?>" class="cut" src="<?php echo esc_url( sh_obraz( 'kim_jestesmy_01' ) ); ?>" style="width: 100%; aspect-ratio: 1.2; object-fit: cover; display: block"/>
-<div style="position: absolute; right: -1px; bottom: -1px; background: #FFDA00; padding: 22px 26px; max-width: 260px"><div style="font: 800 22px/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #1A1C1E"><?php sh_e( 'kim_jestesmy_03' ); ?></div></div>
+<img alt="<?php echo esc_attr( sh_pole( 'kim_jestesmy_02' ) ); ?>" class="cut" src="<?php echo esc_url( sh_obraz( 'kim_jestesmy_01' ) ); ?>" style="width: 100%; height: auto; aspect-ratio: 1600 / 1216; object-fit: cover; display: block" loading="lazy" decoding="async"/>
+<div style="background: #FFDA00; padding: 18px 24px"><div style="font: 800 22px/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #1A1C1E"><?php sh_e( 'kim_jestesmy_03' ); ?></div></div>
 </div>
 <div style="flex: 1 1 440px; min-width: 0">
 <div style="font: 600 13px 'Barlow', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #6B5B00"><?php sh_e( 'kim_jestesmy_04' ); ?></div>
