@@ -1,0 +1,503 @@
+/* ==========================================================================
+   Dla Pieniędzy: home-v2.css
+   Wersja 2 strony głównej: newsletter + odcinki. Wymaga base.css i home.css.
+   Nowe sekcje: formularz w hero, pomost pod odcinkami, newsletter (rubryki
+   i podgląd wydania), rytm tygodnia z kaflami, zapis z pytaniami, pas dla marek.
+   ========================================================================== */
+
+/* ---------- Hero: formularz zamiast przycisku ---------- */
+
+.dp-hero__copy { padding-bottom: 250px; }
+
+.dp-hero__signup {
+  margin-top: 40px;
+  max-width: 520px;
+}
+.dp-hero__copy > :nth-child(4) { animation: dp-rise 1s .65s var(--dp-ease) both; }
+
+.dp-nl-form--hero .dp-nl-form__label { color: var(--dp-accent); }
+.dp-nl-form--hero .dp-nl-form__input { min-height: 54px; font-size: 17px; }
+
+.dp-hero__form-note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--dp-ink-muted);
+}
+
+/* ---------- Odcinki: pomost do newslettera ---------- */
+
+.dp-episodes { padding-bottom: 140px; }
+
+.dp-episodes__bridge {
+  margin: 56px 0 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--dp-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--dp-ink-body);
+}
+.dp-episodes__bridge span { flex: 1 1 420px; }
+.dp-episodes__bridge .dp-link { font-weight: 500; }
+
+/* ---------- Newsletter: rubryki i podgląd wydania ---------- */
+
+.dp-nl2 {
+  padding-top: 160px;
+  padding-bottom: 160px;
+  background: var(--dp-surface);
+  border-top: 1px solid var(--dp-hairline);
+  overflow: hidden;
+}
+
+.dp-nl2__layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 72px 96px;
+}
+.dp-nl2__content {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+.dp-nl2__text {
+  margin: 26px 0 0;
+  max-width: 560px;
+}
+
+.dp-rubrics {
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--dp-hairline);
+}
+.dp-rubrics__item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 24px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--dp-hairline);
+}
+.dp-rubrics__num {
+  font-family: var(--dp-font-display);
+  font-size: 56px;
+  line-height: .9;
+  color: var(--dp-accent);
+}
+.dp-rubrics__title {
+  margin: 0;
+  font-family: var(--dp-font-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+}
+.dp-rubrics__func {
+  margin: 6px 0 0;
+  font-family: var(--dp-font-display);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--dp-accent);
+}
+.dp-rubrics__text {
+  margin: 12px 0 0;
+  max-width: 480px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--dp-ink-muted);
+}
+
+.dp-nl2__partner {
+  margin: 24px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--dp-ink-muted);
+}
+
+/* Podgląd wydania: telefon w okręgu (motyw monety) */
+.dp-issue {
+  position: relative;
+  flex: 0 1 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.dp-issue__orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 640px;
+  height: 640px;
+  margin: -400px 0 0 -320px;
+  border-radius: 50%;
+  border: 1px solid var(--dp-gold-a18);
+  pointer-events: none;
+}
+.dp-issue__orbit::after {
+  content: "";
+  position: absolute;
+  inset: 70px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 160, 106, .1);
+}
+
+.dp-phone {
+  position: relative;
+  display: block;
+  width: 320px;
+  padding: 12px;
+  border-radius: 46px;
+  background: #060B14;
+  border: 1px solid rgba(198, 160, 106, .5);
+  text-decoration: none;
+}
+.dp-phone::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  left: 50%;
+  width: 84px;
+  height: 22px;
+  margin-left: -42px;
+  border-radius: var(--dp-radius-pill);
+  background: #060B14;
+}
+.dp-phone__screen {
+  position: relative;
+  display: block;
+  height: 620px;
+  overflow: hidden;
+  border-radius: 36px;
+  background: #F1EBE0;
+}
+.dp-phone__shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 9s cubic-bezier(.45, .05, .4, 1);
+}
+.dp-phone:hover .dp-phone__shot,
+.dp-phone:focus-visible .dp-phone__shot { transform: translateY(calc(-100% + 620px)); }
+
+.dp-issue__caption {
+  position: relative;
+  margin-top: 32px;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.dp-issue__label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--dp-accent);
+}
+.dp-issue__title {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dp-ink-body);
+}
+.dp-issue__link { margin-top: 4px; font-size: 15px; font-weight: 500; }
+
+/* ---------- Rytm tygodnia ---------- */
+
+.dp-rhythm {
+  padding-top: 160px;
+  padding-bottom: 160px;
+}
+
+.dp-week {
+  position: relative;
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+}
+.dp-week::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--dp-hairline);
+}
+.dp-week__item { position: relative; }
+.dp-week__dot {
+  position: relative;
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--dp-gold-a70);
+  background: var(--dp-bg);
+}
+.dp-week__item--key .dp-week__dot {
+  background: var(--dp-accent);
+  box-shadow: 0 0 0 6px rgba(198, 160, 106, .12);
+}
+.dp-week__when {
+  margin: 28px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--dp-accent);
+}
+.dp-week__title {
+  margin: 12px 0 0;
+  font-family: var(--dp-font-display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.15;
+}
+.dp-week__text {
+  margin: 14px 0 0;
+  max-width: 340px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--dp-ink-muted);
+}
+
+.dp-tiles {
+  margin-top: 88px;
+  padding-top: 40px;
+  border-top: 1px solid var(--dp-hairline);
+}
+.dp-tiles__label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--dp-ink-muted);
+}
+.dp-tiles__list {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--dp-hairline);
+}
+.dp-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 32px;
+}
+.dp-tile + .dp-tile { border-left: 1px solid var(--dp-hairline); }
+.dp-tile__name {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--dp-ink-soft);
+}
+.dp-tile__value {
+  font-family: var(--dp-font-display);
+  font-size: 48px;
+  line-height: 1;
+}
+.dp-tile--up .dp-tile__value { color: var(--dp-accent); }
+.dp-tile--down .dp-tile__value { color: var(--dp-ink); }
+.dp-tile__note {
+  font-size: 14px;
+  color: var(--dp-ink-muted);
+}
+.dp-tiles__note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--dp-ink-muted);
+}
+
+/* ---------- Zapis i pytania ---------- */
+
+.dp-close {
+  overflow: hidden;
+  border-top: 1px solid var(--dp-gold-a45);
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(198, 160, 106, .08), rgba(198, 160, 106, 0) 70%),
+    var(--dp-bg-deep);
+}
+.dp-close__rings span {
+  position: absolute;
+  top: -380px;
+  left: 50%;
+  width: 760px;
+  height: 760px;
+  margin-left: -380px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 160, 106, .12);
+  pointer-events: none;
+}
+.dp-close__rings span + span {
+  top: -300px;
+  width: 600px;
+  height: 600px;
+  margin-left: -300px;
+}
+
+.dp-close__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.dp-close__coin {
+  display: block;
+  width: 72px;
+  height: 72px;
+}
+.dp-close .dp-signup { margin-top: 64px; }
+
+.dp-faq {
+  margin-top: 112px;
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  gap: 32px 64px;
+}
+.dp-faq__label { padding-top: 26px; }
+.dp-faq__list { border-top: 1px solid var(--dp-hairline); }
+.dp-faq__item { border-bottom: 1px solid var(--dp-hairline); }
+.dp-faq__q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--dp-font-display);
+  font-size: 24px;
+  line-height: 1.25;
+  transition: color .2s ease;
+}
+.dp-faq__q::-webkit-details-marker { display: none; }
+.dp-faq__q:hover { color: var(--dp-accent-hover); }
+.dp-faq__icon {
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--dp-gold-a45);
+}
+.dp-faq__icon::before,
+.dp-faq__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1px;
+  margin: 0 0 0 -6px;
+  background: var(--dp-accent);
+  transition: transform .3s var(--dp-ease);
+}
+.dp-faq__icon::after { transform: rotate(90deg); }
+.dp-faq__item[open] .dp-faq__icon::after { transform: rotate(0deg); }
+.dp-faq__a {
+  margin: 0;
+  padding: 0 64px 26px 0;
+  max-width: 680px;
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--dp-ink-body);
+}
+
+/* ---------- Dla marek ---------- */
+
+.dp-brands {
+  padding-top: 48px;
+  padding-bottom: 48px;
+  background: var(--dp-bg-deep);
+  border-top: 1px solid var(--dp-hairline);
+}
+.dp-brands__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 40px;
+}
+.dp-brands__text {
+  flex: 1 1 360px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--dp-ink-body);
+}
+.dp-brands__cta { min-height: 48px; padding: 0 24px; font-size: 14px; }
+
+/* ---------- Responsywność ---------- */
+
+@media (max-width: 1100px) {
+  .dp-nl2__layout { gap: 72px 56px; }
+  .dp-tile { padding: 24px; }
+  .dp-tile__value { font-size: 40px; }
+}
+
+@media (max-width: 900px) {
+  .dp-hero__copy { padding-bottom: 0; }
+  .dp-episodes { padding-bottom: 100px; }
+  .dp-nl2,
+  .dp-rhythm { padding-top: 112px; padding-bottom: 112px; }
+  .dp-issue { flex-basis: 100%; }
+  .dp-week { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-left: 36px; }
+  .dp-week::before { top: 0; bottom: 0; left: 7px; right: auto; width: 1px; height: auto; }
+  .dp-week__dot { position: absolute; left: -36px; top: 2px; }
+  .dp-week__when { margin-top: 0; }
+  .dp-faq { grid-template-columns: minmax(0, 1fr); margin-top: 88px; }
+  .dp-faq__label { padding-top: 0; }
+}
+
+@media (max-width: 600px) {
+  .dp-hero__signup { margin-top: 32px; }
+  .dp-episodes { padding-bottom: 80px; }
+  .dp-episodes__bridge { margin-top: 40px; font-size: 16px; }
+  .dp-nl2,
+  .dp-rhythm { padding-top: 88px; padding-bottom: 88px; }
+  .dp-rubrics { margin-top: 40px; }
+  .dp-rubrics__item { grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding: 24px 0; }
+  .dp-rubrics__num { font-size: 40px; }
+  .dp-rubrics__title { font-size: 24px; }
+  .dp-rubrics__func { font-size: 17px; }
+  .dp-rubrics__text { font-size: 15px; }
+  .dp-issue__orbit { width: 480px; height: 480px; margin: -320px 0 0 -240px; }
+  .dp-phone { width: 280px; padding: 10px; border-radius: 40px; }
+  .dp-phone__screen { height: 540px; border-radius: 31px; }
+  .dp-phone:hover .dp-phone__shot,
+  .dp-phone:focus-visible .dp-phone__shot { transform: translateY(calc(-100% + 540px)); }
+  .dp-week__title { font-size: 26px; }
+  .dp-tiles { margin-top: 64px; }
+  .dp-tiles__list { grid-template-columns: minmax(0, 1fr); }
+  .dp-tile { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding: 18px 20px; }
+  .dp-tile__name { flex: 1 1 100%; }
+  .dp-tile__value { font-size: 36px; }
+  .dp-tile + .dp-tile { border-left: 0; border-top: 1px solid var(--dp-hairline); }
+  .dp-close .dp-signup { margin-top: 48px; }
+  .dp-close__coin { width: 56px; height: 56px; }
+  .dp-faq { margin-top: 72px; }
+  .dp-faq__q { font-size: 20px; padding: 20px 0; }
+  .dp-faq__a { padding-right: 0; font-size: 16px; }
+  .dp-brands__cta { width: 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-phone__shot { transition: none; }
+}
