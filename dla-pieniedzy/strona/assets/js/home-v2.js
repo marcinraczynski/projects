@@ -11,6 +11,7 @@ document.querySelectorAll('.dp-vod').forEach((section) => {
   const bar = section.querySelector('[data-dp-vod-bar]');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let snapTimer;
+  let moving = false;
 
   const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
   // Pozycja kafla na torze, liczona od miejsca, w którym stoi pierwszy kafel
@@ -42,15 +43,25 @@ document.querySelectorAll('.dp-vod').forEach((section) => {
     }
     target = Math.max(0, Math.min(target, maxScroll()));
     // Safari: przyciąganie kafli w trakcie płynnego przewijania potrafi cofnąć tor, więc na czas ruchu je wyłączamy
+    // Przyciąganie wraca dopiero, gdy tor stoi (150 ms bez zdarzenia scroll), inaczej przerwałoby animację
+    moving = true;
     track.style.scrollSnapType = 'none';
     track.scrollTo({ left: target, behavior: reduced ? 'auto' : 'smooth' });
+    settle();
+  };
+  const settle = () => {
     clearTimeout(snapTimer);
-    snapTimer = setTimeout(() => { track.style.scrollSnapType = ''; update(); }, 700);
+    snapTimer = setTimeout(() => {
+      if (!moving) return;
+      moving = false;
+      track.style.scrollSnapType = '';
+      update();
+    }, 150);
   };
 
   if (prev) prev.addEventListener('click', () => go(-1));
   if (next) next.addEventListener('click', () => go(1));
-  track.addEventListener('scroll', () => window.requestAnimationFrame(update), { passive: true });
+  track.addEventListener('scroll', () => { window.requestAnimationFrame(update); if (moving) settle(); }, { passive: true });
   window.addEventListener('resize', update);
   window.addEventListener('load', update);
   update();
