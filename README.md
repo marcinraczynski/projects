@@ -12,6 +12,7 @@ Zasady:
 | --- | --- |
 | Dla Pieniędzy, newsletter (wydanie 001) | https://marcinraczynski.github.io/projects/dla-pieniedzy/newsletter/ |
 | Dla Pieniędzy, newsletter: testy wyświetlania | https://marcinraczynski.github.io/projects/dla-pieniedzy/newsletter/testy/ |
+| Dla Pieniędzy, strona główna v2 (newsletter + odcinki) | https://marcinraczynski.github.io/projects/dla-pieniedzy/strona/ |
 | Solid Hale, strona główna | https://marcinraczynski.github.io/projects/solid-hale/ |
 | K+PR, hero | https://marcinraczynski.github.io/projects/kplus-hero/ |
 | K+ Group, Public Affairs (landing) | https://marcinraczynski.github.io/projects/kplus-pa/ |
