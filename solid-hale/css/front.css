@@ -98,7 +98,7 @@ div:has(>.ptab){position:relative}
 .hdl-lst{display:flex;flex-wrap:wrap;gap:16px 32px;margin-top:18px}
 .hdl-os{display:flex;gap:14px;align-items:center;min-width:0}
 .hdl-av{width:68px;height:68px;flex:0 0 68px;background:#FFDA00;padding:2px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
-.hdl-av img{width:100%;height:100%;object-fit:cover;display:block;clip-path:inherit}
+.hdl-av img{width:100%;height:100%;object-fit:cover;display:block;clip-path:polygon(0 0,calc(100% - 10.8px) 0,100% 10.8px,100% 100%,0 100%)}
 .hdl-os strong{display:block;font:700 21px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#FFFFFF}
 .hdl-os span{display:block;font-size:14px;color:#B9BCC1;margin-top:2px}
 .hdl>p{margin:16px 0 0;font-size:15px;line-height:1.6;color:#B9BCC1;max-width:470px}

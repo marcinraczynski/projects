@@ -63,6 +63,8 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
   - Formularze: pole wiadomości wypełnia wolne miejsce pod przyciskiem.
   - Telefon: skrócone nagłówki w porównaniu zakresu (Standard, Pod klucz), pasek rodzajów hal przewijany w poziomie, poprawione prawe marginesy (siatki z minmax), statystyki na O nas (2 x 2) i w Realizacjach (wiersze), odstępy w bocznej kolumnie Kontaktu (brakujące domknięcie znacznika).
 
+- [x] Awatary handlowców: żółty obrys biegnie też wzdłuż ściętego rogu (4.12.2026, WP 0.6.5).
+
 ## Następny krok
 
 - [ ] Pokazanie klientowi, zebranie danych (arkusz xlsx), akceptacja frontu.
