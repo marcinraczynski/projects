@@ -23,12 +23,22 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( $css && is_file( SH_DIR . '/assets/css/strony/' . $css . '.css' ) ) {
 		wp_enqueue_style( 'sh-strona', SH_URI . '/assets/css/strony/' . $css . '.css', array( 'sh-sekcje' ), $v );
 	}
-	if ( $slug && is_file( SH_DIR . '/assets/js/strony/' . $slug . '.js' ) ) {
-		wp_enqueue_script( 'sh-strona', SH_URI . '/assets/js/strony/' . $slug . '.js', array(), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
-	}
-	// Formularze zapytań: na razie tylko walidacja i przejście na „Dziękujemy” (wysyłka w etapie 4).
+	// Formularze zapytań: walidacja i wysyłka do REST (inc/formularze.php), potem „Dziękujemy”.
 	wp_enqueue_script( 'sh-formularz', SH_URI . '/assets/js/formularz.js', array(), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
-	wp_add_inline_script( 'sh-formularz', 'window.shFormularz=' . wp_json_encode( array( 'dziekujemy' => home_url( '/dziekujemy/' ) ) ) . ';', 'before' );
+	wp_add_inline_script( 'sh-formularz', 'window.shFormularz=' . wp_json_encode( array(
+		'dziekujemy' => home_url( '/dziekujemy/' ),
+		'rest'       => rest_url( 'solid-hale/v1/zapytanie' ),
+	) ) . ';', 'before' );
+	$zal = array( 'sh-formularz' );
+	if ( 'konfigurator' === $slug ) {
+		// Silnik szablonu i logika konfiguratora 1:1 z podglądu (kolejność ma znaczenie).
+		wp_enqueue_script( 'sh-dc-lite', SH_URI . '/assets/js/dc-lite.js', array(), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_enqueue_script( 'sh-konfigurator-logika', SH_URI . '/assets/js/konfigurator-logika.js', array( 'sh-dc-lite' ), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		$zal[] = 'sh-konfigurator-logika';
+	}
+	if ( $slug && is_file( SH_DIR . '/assets/js/strony/' . $slug . '.js' ) ) {
+		wp_enqueue_script( 'sh-strona', SH_URI . '/assets/js/strony/' . $slug . '.js', $zal, $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	}
 	wp_enqueue_script( 'sh-main', SH_URI . '/assets/js/main.js', array(), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
 
 } );

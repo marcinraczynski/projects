@@ -66,6 +66,11 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
   - Import treści startowych (`inc/import.php`, Narzędzia > Solid Hale: treści startowe): 13 realizacji i 3 wpisy ze zdjęciami, dane w `dane-startowe/*.json` (z podglądu przez `narzedzia/eksport-danych.py`).
   - Test w Playground: lista realizacji, realizacje i blog o tej samej wysokości sekcji co podgląd na 1440 px (lista wpisów i wpis różnią się o 5 px, bo zamiast żółtego „data” jest prawdziwa data), brak błędów PHP i JS.
 
+## Brakujące dane do motywu WP (placeholdery)
+
+- Adres e-mail Anety (odbiorca zapytań): wpisać w Wygląd > Dostosuj > Formularze. Do tego czasu zapytania idą na biuro@solidhale.pl.
+- Poczta na hostingu: wtyczka SMTP (np. WP Mail SMTP) ze skrzynką solidhale.pl, inaczej e-maile mogą trafiać do spamu. Test dostarczenia po wdrożeniu.
+
 ## Drobne poprawki na później
 
 - Polityka: aktualizacja pod nowe narzędzia wg `POLITYKA-DO-AKTUALIZACJI.md`.

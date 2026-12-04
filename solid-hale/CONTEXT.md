@@ -5,7 +5,7 @@ Stan, decyzje i zasady całego folderu `solid-hale/`. Szczegóły: `PLAN.md` (pl
 ## Stan (4.12.2026, noc)
 
 - Front klikalny HTML gotowy i opublikowany: https://marcinraczynski.github.io/projects/solid-hale/ (stały wgląd klienta, noindex). Czeka na akceptację i dane od klienta.
-- Motyw WordPress: **etapy 1-3 z 6 gotowe** (szkielet; główna i 12 podstron; realizacje i blog). Marcin zgodził się (4.12 w nocy) na pracę ciągiem przez etapy 4 i 5 bez akceptacji między etapami; etap 6 (SEO i wdrożenie) później.
+- Motyw WordPress: **etapy 1-4 z 6 gotowe** (szkielet; główna i 12 podstron; realizacje i blog; konfigurator i formularze). Marcin zgodził się (4.12 w nocy) na pracę ciągiem przez etapy 4 i 5 bez akceptacji między etapami; etap 6 (SEO i wdrożenie) później.
 
 ## Decyzje
 
@@ -19,6 +19,7 @@ Stan, decyzje i zasady całego folderu `solid-hale/`. Szczegóły: `PLAN.md` (pl
 - Realizacje to typ treści `realizacja` (adres `/realizacje/<slug>/`), rodzaj hali to taksonomia `rodzaj_hali` (magazynowe, produkcyjne, uslugowe, komercyjne, rolnicze). Lista realizacji to strona `/realizacje/` z polami, nie archiwum.
 - Wpisy: ramka z krótką odpowiedzią, FAQ (do 8), CTA i SEO w meta `_sh_*`. Motyw sam dodaje tytuł SEO, opis i JSON-LD tylko wtedy, gdy nie ma wtyczki SEO.
 - Treści startowe: `dane-startowe/*.json` generowane z podglądu (`narzedzia/eksport-danych.py`), import z panelu lub w blueprincie.
+- Formularze: REST `solid-hale/v1/zapytanie` + `wp_mail`, zapis w typie `sh_zapytanie` (menu Zapytania). Bez wtyczek formularzy. Konfigurator zostaje na silniku `dc-lite.js` z podglądu (logika 1:1, bez przepisywania).
 - Każdy etap to osobny PR, merge od razu po skończeniu (stała zgoda Marcina).
 
 ## Style

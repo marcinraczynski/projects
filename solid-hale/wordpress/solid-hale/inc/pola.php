@@ -93,8 +93,8 @@ function sh_szablon_strony( $post ) {
 
 add_action( 'add_meta_boxes_page', function ( $post ) {
 	$slug = sh_szablon_strony( $post );
-	if ( ! $slug ) {
-		return;
+	if ( ! $slug || ! sh_tresci( $slug ) ) {
+		return; // np. konfigurator: układ z motywu bez pól do edycji
 	}
 	add_meta_box( 'sh-pola', 'Treści strony', 'sh_pola_ramka', 'page', 'normal', 'high', array( 'slug' => $slug ) );
 } );
@@ -185,7 +185,10 @@ add_filter( 'use_block_editor_for_post', function ( $uzyj, $post ) {
 }, 10, 2 );
 
 add_action( 'edit_form_after_title', function ( $post ) {
-	if ( sh_szablon_strony( $post ) ) {
+	$slug = sh_szablon_strony( $post );
+	if ( 'konfigurator' === $slug ) {
+		echo '<div class="notice notice-info inline"><p>Konfigurator ma układ i logikę z motywu (stawki w <code>assets/js/konfigurator-logika.js</code>, jak w arkuszu klienta). Zapytania: Narzędzia &gt; Zapytania, adres odbiorcy: Wygląd &gt; Dostosuj &gt; Formularze.</p></div><style>#postdivrich{display:none}</style>';
+	} elseif ( $slug ) {
 		echo '<div class="notice notice-info inline"><p>Ta strona ma układ z motywu. Teksty i zdjęcia zmienia się w ramce „Treści strony” poniżej.</p></div><style>#postdivrich{display:none}</style>';
 	}
 } );
