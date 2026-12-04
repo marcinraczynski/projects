@@ -10,6 +10,7 @@ Zasady:
 
 | Projekt | Podgląd |
 | --- | --- |
+| Dla Pieniędzy, newsletter (wydanie 001) | https://marcinraczynski.github.io/projects/dla-pieniedzy/newsletter/ |
 | Solid Hale, strona główna | https://marcinraczynski.github.io/projects/solid-hale/ |
 | K+PR, hero | https://marcinraczynski.github.io/projects/kplus-hero/ |
 | K+ Group, Public Affairs (landing) | https://marcinraczynski.github.io/projects/kplus-pa/ |
