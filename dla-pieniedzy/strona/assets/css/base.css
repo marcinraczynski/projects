@@ -457,6 +457,23 @@ body.dp-body {
 .dp-menu::backdrop { background: transparent; }
 html:has(.dp-menu:popover-open) { overflow: hidden; }
 
+/* Wejście menu animacją klatkową: działa także w Safari, gdzie przejście z @starting-style bywa pomijane */
+.dp-menu:popover-open { animation: dp-menu-in .45s var(--dp-ease) both; }
+.dp-menu:popover-open .dp-menu__list li { animation: dp-menu-item .5s var(--dp-ease) both; }
+.dp-menu:popover-open .dp-menu__list li:nth-child(2) { animation-delay: .05s; }
+.dp-menu:popover-open .dp-menu__list li:nth-child(3) { animation-delay: .1s; }
+.dp-menu:popover-open .dp-menu__list li:nth-child(4) { animation-delay: .15s; }
+.dp-menu:popover-open .dp-menu__list li:nth-child(5) { animation-delay: .2s; }
+.dp-menu:popover-open .dp-menu__list li:nth-child(n+6) { animation-delay: .25s; }
+.dp-menu:popover-open .dp-menu__footer { animation: dp-menu-item .5s .25s var(--dp-ease) both; }
+@keyframes dp-menu-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes dp-menu-item { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .dp-menu:popover-open,
+  .dp-menu:popover-open .dp-menu__list li,
+  .dp-menu:popover-open .dp-menu__footer { animation: none; }
+}
+
 .dp-menu__bar {
   display: flex;
   align-items: center;

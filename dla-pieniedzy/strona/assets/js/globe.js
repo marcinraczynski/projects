@@ -323,8 +323,8 @@ function initGlobe(host) {
       pts: greatCircle(a, net.nodes[to], 48, 0.03 + omega * 0.13),
       age,
       draw: 1.8 + omega * 0.8,
-      hold: 4 + Math.random() * 4,
-      fade: 1.6,
+      hold: 1.6 + Math.random() * 1.8,
+      fade: 1.1,
       pulses: [],
       nextPulse: 0.2 + Math.random() * 0.8
     });
@@ -422,10 +422,10 @@ function initGlobe(host) {
 
     // Aktywne łuki: dorysowanie, przepływ punktów, wygaszenie.
     spawnTimer -= dt;
-    const target = w < 700 ? 7 : 13;
+    const target = w < 700 ? 4 : 7;
     if (spawnTimer <= 0 && arcs.length < target) {
       spawnArc();
-      spawnTimer = 0.45 + Math.random() * 0.5;
+      spawnTimer = 1 + Math.random() * 0.8;
     }
     ctx.lineWidth = 1;
     const lit = [];
@@ -436,7 +436,7 @@ function initGlobe(host) {
       const head = easeOut(Math.min(1, a.age / a.draw));
       const fadeT = Math.max(0, (a.age - a.draw - a.hold) / a.fade);
       const tail = easeInOut(fadeT);
-      const alpha = 0.6 * (1 - fadeT * 0.5);
+      const alpha = 0.45 * (1 - fadeT * 0.6);
 
       ctx.strokeStyle = `rgba(${GOLD}, ${alpha})`;
       ctx.beginPath();
@@ -556,8 +556,8 @@ function initGlobe(host) {
       fallback.after(canvas);
       layout();
       updateMatrix();
-      const target = w < 700 ? 7 : 13;
-      for (let i = 0; i < target; i++) spawnArc(Math.random() * 6);
+      const target = w < 700 ? 4 : 7;
+      for (let i = 0; i < target; i++) spawnArc(Math.random() * 3);
       render(0);
       started = true;
       // Przejście z obrazu zastępczego na żywy globus.
