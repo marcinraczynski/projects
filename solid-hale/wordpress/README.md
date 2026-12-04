@@ -1,6 +1,6 @@
 # Solid Hale: motyw WordPress
 
-Motyw docelowej strony solidhale.pl. Powstaje etapami (plan w `../PLAN.md`, faza 2), obecnie **etapy 1 i 2 gotowe** (szkielet oraz strona główna i podstrony).
+Motyw docelowej strony solidhale.pl. Powstaje etapami (plan w `../PLAN.md`, faza 2), obecnie **etapy 1-3 gotowe** (szkielet, strona główna i podstrony, realizacje i blog).
 
 Podgląd HTML dla klienta (`solid-hale/*.html`, GitHub Pages) zostaje bez zmian. Ten folder nie jest z nim powiązany.
 
@@ -41,7 +41,11 @@ wordpress/
 - **Wygląd > Dostosuj > Tożsamość witryny**: logo (domyślnie `assets/img/logo.png`) i ikona strony.
 - **Wygląd > Menu**: menu główne, trzy kolumny stopki, dolny pasek stopki. Nagłówek kolumny = nazwa menu. Gdy menu nie jest przypisane, motyw pokazuje linki jak w podglądzie HTML.
 - **Strony z układem z motywu** (główna, oferta, hale stalowe, 7 rodzajów hal, o nas, kontakt, kariera, dziękujemy): przy edycji strony ramka **„Treści strony”**, podzielona na sekcje. Puste pole = tekst domyślny z `tresci/<slug>.php` (widoczny szarym). Zdjęcie: przycisk „Wybierz zdjęcie” (biblioteka mediów), „Przywróć domyślne” wraca do pliku z motywu.
-- Pozostałe strony (np. polityka prywatności) i wpisy: edytor bloków.
+- **Realizacje** (menu Realizacje): tytuł, krótki opis (pole „Wypis”), opis inwestycji (edytor), zdjęcie wyróżniające (główne), rodzaj hali (z prawej), ramka „Dane realizacji” (dane, opinia, galeria, wyróżnienie na liście). Kolejność na liście: „Kolejność” w atrybutach. Puste dane na stronie mają żółte „do uzupełnienia”.
+- **Wpisy bloga**: edytor bloków, kategoria, zdjęcie wyróżniające, wypis (wstęp pod tytułem) i ramka „Wpis: krótka odpowiedź, FAQ, wezwanie do działania, SEO”. Nagłówki H2 tworzą spis treści.
+- **Strona „Blog”**: ramka „Treści strony” (nagłówek, wstęp, CTA). Teksty sekcji kontaktu na liście realizacji, realizacjach i blogu: ramka przy stronie „Realizacje”.
+- Treści startowe (13 realizacji, 3 wpisy): Narzędzia > Solid Hale: treści startowe (pomija to, co już jest).
+- Pozostałe strony (np. polityka prywatności): edytor bloków.
 - Twarde spacje dodają się same.
 
 ## Podmiana tekstów i zdjęć po feedbacku klienta
@@ -52,7 +56,7 @@ wordpress/
 
 ## Podgląd w przeglądarce (bez serwera)
 
-Link (motyw z gałęzi `main`, dane testowe, zalogowany admin):
+Link (motyw z gałęzi `main`, strony, 13 realizacji i 3 wpisy, zalogowany admin):
 
 https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/marcinraczynski/projects/main/solid-hale/wordpress/playground/blueprint.json
 
@@ -62,7 +66,7 @@ Lokalnie, z Node.js: `npx @wp-playground/cli server --mount=./solid-hale:/wordpr
 
 1. Szkielet, nagłówek, stopka, style: **gotowe**.
 2. Strona główna i podstrony: **gotowe**.
-3. Realizacje i blog.
+3. Realizacje i blog: **gotowe**.
 4. Konfigurator i formularze (zapytania mailem do Anety).
 5. Integracje: zgody, GTM/GA4, Google Ads, Meta Pixel, Chatbase.
 6. SEO i wdrożenie.

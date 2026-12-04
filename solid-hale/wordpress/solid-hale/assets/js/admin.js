@@ -16,3 +16,24 @@ jQuery(function ($) {
     box.find('img').attr('src', box.data('domyslne') || box.find('img').attr('src'));
   });
 });
+/* Galeria realizacji: wybór wielu zdjęć z biblioteki mediów. */
+jQuery(function ($) {
+  $(document).on('click', '.sh-galeria-wybierz', function () {
+    var box = $(this).closest('.sh-galeria'), pole = box.find('input[name="sh_galeria"]');
+    var ramka = wp.media({ title: 'Zdjęcia galerii', button: { text: 'Użyj zdjęć' }, library: { type: 'image' }, multiple: 'add' });
+    ramka.on('open', function () {
+      var sel = ramka.state().get('selection');
+      (pole.val() || '').split(',').filter(Boolean).forEach(function (id) { var a = wp.media.attachment(id); a.fetch(); sel.add(a); });
+    });
+    ramka.on('select', function () {
+      var z = ramka.state().get('selection').toJSON();
+      pole.val(z.map(function (x) { return x.id; }).join(','));
+      box.find('.sh-galeria-podglad').html(z.map(function (x) { return '<img src="' + (x.sizes && x.sizes.thumbnail ? x.sizes.thumbnail : x).url + '" alt="">'; }).join(''));
+    });
+    ramka.open();
+  });
+  $(document).on('click', '.sh-galeria-czysc', function () {
+    var box = $(this).closest('.sh-galeria');
+    box.find('input[name="sh_galeria"]').val(''); box.find('.sh-galeria-podglad').empty();
+  });
+});

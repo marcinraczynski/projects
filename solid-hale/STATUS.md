@@ -60,7 +60,11 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
 ## Następny krok
 
 - [ ] Pokazanie klientowi, zebranie danych (arkusz xlsx), akceptacja frontu.
-- [ ] Faza 2, etap 3: realizacje (typ treści, filtr, import 13 realizacji) i blog (po decyzji Marcina).
+- [x] Faza 2, etap 3: realizacje i blog w motywie WP:
+  - Typ treści „Realizacje” (`inc/realizacje.php`): rodzaj hali, dane (lokalizacja, powierzchnia, rok, obudowa, wyposażenie, zakres prac, opinia), galeria z biblioteki mediów, wyróżniona na liście. Lista `/realizacje/` z filtrem i licznikami liczonymi z bazy, strona realizacji `/realizacje/<slug>/` jak w podglądzie (puste dane pokazują „do uzupełnienia”).
+  - Blog (`inc/blog.php`, `home.php`, `single.php`): lista z kategoriami, wpis z krótką odpowiedzią, spisem treści z nagłówków H2, FAQ, ramką konfiguratora, „Czytaj też” i CTA. Ramka „Wpis: krótka odpowiedź, FAQ, wezwanie do działania, SEO”. Tytuł SEO, opis i dane strukturalne (Article, FAQPage, BreadcrumbList), wyłączane, gdy działa wtyczka SEO.
+  - Import treści startowych (`inc/import.php`, Narzędzia > Solid Hale: treści startowe): 13 realizacji i 3 wpisy ze zdjęciami, dane w `dane-startowe/*.json` (z podglądu przez `narzedzia/eksport-danych.py`).
+  - Test w Playground: lista realizacji, realizacje i blog o tej samej wysokości sekcji co podgląd na 1440 px (lista wpisów i wpis różnią się o 5 px, bo zamiast żółtego „data” jest prawdziwa data), brak błędów PHP i JS.
 
 ## Drobne poprawki na później
 
