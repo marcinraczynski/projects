@@ -1,11 +1,14 @@
-/* Ramka „Treści strony” w edycji strony. */
+/* Ramki motywu w edycji: „Treści strony”, „Dane realizacji”, „Wpis: odpowiedź, FAQ, SEO”. */
 #sh-pola .sh-sekcja{border:1px solid #dcdcde;margin:0 0 8px;background:#fff}
 #sh-pola summary{cursor:pointer;padding:10px 12px;font-weight:600;background:#f6f7f7}
-#sh-pola .sh-pola{padding:12px;display:grid;gap:14px}
-#sh-pola label{display:block;font-weight:600;margin-bottom:4px}
-#sh-pola label code{font-weight:400;font-size:11px;color:#8c8f94;background:none}
-#sh-pola input[type=text],#sh-pola textarea{width:100%}
-#sh-pola ::placeholder{color:#a7aaad}
-#sh-pola .sh-obraz{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#sh-pola .sh-obraz img{width:120px;height:80px;object-fit:cover;background:#f0f0f1;border:1px solid #dcdcde}
-#sh-pola .sh-obraz .description{width:100%}
+.sh-pola{padding:12px;display:grid;gap:14px}
+.sh-pola label{display:block;font-weight:600;margin-bottom:4px}
+.sh-pola label code{font-weight:400;font-size:11px;color:#8c8f94;background:none}
+.sh-pola input[type=text],.sh-pola textarea{width:100%}
+.sh-pola ::placeholder{color:#a7aaad}
+.sh-obraz{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sh-obraz img{width:120px;height:80px;object-fit:cover;background:#f0f0f1;border:1px solid #dcdcde}
+.sh-obraz .description{width:100%}
+.sh-galeria-podglad{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.sh-galeria-podglad img{width:90px;height:68px;object-fit:cover;border:1px solid #dcdcde}
+.sh-faq{display:grid;grid-template-columns:1fr 2fr;gap:6px 10px}

@@ -9,9 +9,19 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_script( 'sh-animacje', SH_URI . '/assets/js/animacje.js', array(), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
 
 	// Style i skrypt konkretnej strony (assets/css/strony/<slug>.css, assets/js/strony/<slug>.js).
-	$slug = is_front_page() ? 'strona-glowna' : ( is_page() ? sh_szablon_strony( get_queried_object_id() ) : '' );
-	if ( $slug && is_file( SH_DIR . '/assets/css/strony/' . $slug . '.css' ) ) {
-		wp_enqueue_style( 'sh-strona', SH_URI . '/assets/css/strony/' . $slug . '.css', array( 'sh-sekcje' ), $v );
+	// Realizacja: realizacja.js (galeria). Lista wpisów i wpis: blog.css.
+	if ( is_front_page() ) {
+		$slug = 'strona-glowna';
+	} elseif ( is_singular( 'realizacja' ) ) {
+		$slug = 'realizacja';
+	} elseif ( is_home() || is_singular( 'post' ) || is_category() || is_tag() ) {
+		$slug = 'blog';
+	} else {
+		$slug = is_page() ? sh_szablon_strony( get_queried_object_id() ) : '';
+	}
+	$css = 'realizacja' === $slug ? 'realizacje' : $slug;
+	if ( $css && is_file( SH_DIR . '/assets/css/strony/' . $css . '.css' ) ) {
+		wp_enqueue_style( 'sh-strona', SH_URI . '/assets/css/strony/' . $css . '.css', array( 'sh-sekcje' ), $v );
 	}
 	if ( $slug && is_file( SH_DIR . '/assets/js/strony/' . $slug . '.js' ) ) {
 		wp_enqueue_script( 'sh-strona', SH_URI . '/assets/js/strony/' . $slug . '.js', array(), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );

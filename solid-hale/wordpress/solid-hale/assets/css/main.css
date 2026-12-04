@@ -180,3 +180,4 @@ p{text-wrap:pretty}
 .ftr-bot{max-width:var(--sh-max);margin:0 auto;padding:24px var(--sh-pad);border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:13px}
 .ftr-bot-l{display:flex;flex-wrap:wrap;gap:24px}
 .ftr-bot .flink{font-size:13px}
+.real-opis p{margin:0}.real-opis p+p{margin-top:14px}

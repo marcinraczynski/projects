@@ -1,0 +1,333 @@
+[
+ {
+  "slug": "fimm-logistick",
+  "nazwa": "Fimm Logistick",
+  "rodzaj_hali": "magazynowe",
+  "krotko": "Kompleks hal magazynowych z biurem",
+  "opis": "Kompleks hal magazynowych dla firmy transportowej, z częścią biurową i placem manewrowym dla ciężarówek. Charakterystyczny żółty pas na elewacji powtarza się na wszystkich budynkach.",
+  "lokalizacja": "",
+  "powierzchnia": "",
+  "rok": "",
+  "rodzaj": "hale magazynowe z biurem",
+  "obudowa": "płyta warstwowa",
+  "wyposazenie": "bramy segmentowe",
+  "uzycie": "magazyn",
+  "opinia": "",
+  "opinia_autor": "",
+  "zdjecia": [
+   {
+    "plik": "fimm-aerial.jpg",
+    "alt": "Kompleks hal magazynowych Fimm Logistick z lotu ptaka"
+   },
+   {
+    "plik": "magazyn.jpg",
+    "alt": "Hala magazynowa z żółtym pasem na elewacji i bramami segmentowymi"
+   }
+  ],
+  "kolejnosc": 1
+ },
+ {
+  "slug": "hydrotop",
+  "nazwa": "Hydrotop",
+  "rodzaj_hali": "uslugowe",
+  "krotko": "Serwis hydrauliki siłowej i wulkanizacja",
+  "opis": "",
+  "lokalizacja": "",
+  "powierzchnia": "",
+  "rok": "",
+  "rodzaj": "hala usługowa z warsztatem",
+  "obudowa": "",
+  "wyposazenie": "",
+  "uzycie": "warsztat",
+  "opinia": "",
+  "opinia_autor": "",
+  "zdjecia": [
+   {
+    "plik": "r-hydrotop.jpg",
+    "alt": "Hala Hydrotop z żółtą elewacją"
+   },
+   {
+    "plik": "hero2-b.jpg",
+    "alt": "Hala usługowa Hydrotop z żółtą elewacją, widok z drona"
+   }
+  ],
+  "kolejnosc": 2
+ },
+ {
+  "slug": "ssg-performance",
+  "nazwa": "SSG Performance",
+  "rodzaj_hali": "uslugowe",
+  "krotko": "Warsztat z przeszklonym salonem",
+  "opis": "",
+  "lokalizacja": "",
+  "powierzchnia": "",
+  "rok": "",
+  "rodzaj": "warsztat z salonem",
+  "obudowa": "",
+  "wyposazenie": "przeszklony salon od frontu",
+  "uzycie": "warsztat",
+  "opinia": "Bardzo sprawna współpraca. Szybko, zgodnie z harmonogramem, rzetelnie, bez zbędnych przestojów.",
+  "opinia_autor": "Michał Gałązka, SSG Performance",
+  "zdjecia": [
+   {
+    "plik": "uslugowa.jpg",
+    "alt": "Hala SSG Performance z przeszklonym salonem"
+   },
+   {
+    "plik": "ssg-aerial.jpg",
+    "alt": "Hala usługowa SSG Performance z lotu ptaka"
+   }
+  ],
+  "kolejnosc": 3
+ },
+ {
+  "slug": "gospodarstwo-rolne",
+  "nazwa": "Gospodarstwo rolne",
+  "rodzaj_hali": "rolnicze",
+  "krotko": "Magazyny płodów rolnych z bramami 5 × 5 m",
+  "opis": "",
+  "lokalizacja": "",
+  "powierzchnia": "",
+  "rok": "",
+  "rodzaj": "magazyny płodów rolnych",
+  "obudowa": "",
+  "wyposazenie": "bramy 5 × 5 m",
+  "uzycie": "rolnicza",
+  "opinia": "",
+  "opinia_autor": "",
+  "zdjecia": [
+   {
+    "plik": "rolnicza-aerial.jpg",
+    "alt": "Magazyny płodów rolnych wśród pól, widok z drona"
+   },
+   {
+    "plik": "rolna-brama.jpg",
+    "alt": "Hala rolnicza z dużą bramą"
+   }
+  ],
+  "kolejnosc": 4
+ },
+ {
+  "slug": "tiross-sekocin-stary",
+  "nazwa": "Tiross, Sękocin Stary",
+  "rodzaj_hali": "magazynowe",
+  "krotko": "Magazyn z dokiem przeładunkowym",
+  "opis": "",
+  "lokalizacja": "Sękocin Stary",
+  "powierzchnia": "",
+  "rok": "",
+  "rodzaj": "hala magazynowa",
+  "obudowa": "",
+  "wyposazenie": "dok przeładunkowy",
+  "uzycie": "magazyn",
+  "opinia": "",
+  "opinia_autor": "",
+  "zdjecia": [
+   {
+    "plik": "dok.jpg",
+    "alt": "Hala magazynowa Tiross z dokiem przeładunkowym"
+   },
+   {
+    "plik": "tiros.jpg",
+    "alt": "Hala Tiross w Sękocinie Starym"
+   }
+  ],
+  "kolejnosc": 5
+ },
+ {
+  "slug": "litex-zawislak",
+  "nazwa": "Litex Zawiślak",
+  "rodzaj_hali": "produkcyjne",
+  "krotko": "Hala produkcyjno-magazynowa przy trasie",
+  "opis": "",
+  "lokalizacja": "",
+  "powierzchnia": "",
+  "rok": "",
+  "rodzaj": "hala produkcyjno-magazynowa",
+  "obudowa": "",
+  "wyposazenie": "",
+  "uzycie": "produkcja",
+  "opinia": "",
+  "opinia_autor": "",
+  "zdjecia": [
+   {
+    "plik": "r-litex.jpg",
+    "alt": "Hala Litex Zawiślak z lotu ptaka"
+   },
+   {
+    "plik": "hero-litex.jpg",
+    "alt": "Hala produkcyjno-magazynowa Litex Zawiślak z lotu ptaka"
+   }
+  ],
+  "kolejnosc": 6
+ },
+ {
+  "slug": "gorscy-transport",
+  "nazwa": "Górscy Transport",
+  "rodzaj_hali": "magazynowe",
+  "krotko": "Hala dla firmy transportowej",
+  "opis": "",
+  "lokalizacja": "",
+  "powierzchnia": "",
+  "rok": "",
+  "rodzaj": "hala magazynowa",
+  "obudowa": "",
+  "wyposazenie": "",
+  "uzycie": "magazyn",
+  "opinia": "",
+  "opinia_autor": "",
+  "zdjecia": [
+   {
+    "plik": "gorscy.jpg",
+    "alt": "Hala firmy Górscy Transport"
+   },
+   {
+    "plik": "hero2-c.jpg",
+    "alt": "Hala Górscy Transport z dwuspadowym dachem, widok z drona"
+   }
+  ],
+  "kolejnosc": 7
+ },
+ {
+  "slug": "rim-kowalczyk",
+  "nazwa": "RIM Kowalczyk",
+  "rodzaj_hali": "produkcyjne",
+  "krotko": "Hala produkcyjna ze świetlikami",
+  "opis": "",
+  "lokalizacja": "",
+  "powierzchnia": "",
+  "rok": "",
+  "rodzaj": "hala produkcyjna",
+  "obudowa": "",
+  "wyposazenie": "świetliki dachowe",
+  "uzycie": "produkcja",
+  "opinia": "",
+  "opinia_autor": "",
+  "zdjecia": [
+   {
+    "plik": "r-rim.jpg",
+    "alt": "Hala produkcyjna RIM Kowalczyk ze świetlikami"
+   }
+  ],
+  "kolejnosc": 8
+ },
+ {
+  "slug": "solhouse",
+  "nazwa": "Solhouse",
+  "rodzaj_hali": "komercyjne",
+  "krotko": "Hala z dwukondygnacyjną częścią biurową",
+  "opis": "",
+  "lokalizacja": "",
+  "powierzchnia": "",
+  "rok": "",
+  "rodzaj": "hala z biurem",
+  "obudowa": "",
+  "wyposazenie": "dwukondygnacyjna część biurowa",
+  "uzycie": "inne",
+  "opinia": "",
+  "opinia_autor": "",
+  "zdjecia": [
+   {
+    "plik": "r-solhouse.jpg",
+    "alt": "Hala Solhouse z częścią biurową"
+   },
+   {
+    "plik": "hero-solhouse.jpg",
+    "alt": "Hala Solhouse z dwukondygnacyjną częścią biurową"
+   }
+  ],
+  "kolejnosc": 9
+ },
+ {
+  "slug": "kruk-skaratki",
+  "nazwa": "Kruk, Skaratki",
+  "rodzaj_hali": "rolnicze",
+  "krotko": "Hala rolnicza 600 m²",
+  "opis": "",
+  "lokalizacja": "Skaratki",
+  "powierzchnia": "600 m²",
+  "rok": "",
+  "rodzaj": "hala rolnicza",
+  "obudowa": "",
+  "wyposazenie": "",
+  "uzycie": "rolnicza",
+  "opinia": "",
+  "opinia_autor": "",
+  "zdjecia": [
+   {
+    "plik": "r-kruk.jpg",
+    "alt": "Hala rolnicza w Skaratkach"
+   }
+  ],
+  "kolejnosc": 10
+ },
+ {
+  "slug": "gama-wola-mrokowska",
+  "nazwa": "Gama, Wola Mrokowska",
+  "rodzaj_hali": "magazynowe",
+  "krotko": "Hala magazynowa z biurem",
+  "opis": "",
+  "lokalizacja": "Wola Mrokowska",
+  "powierzchnia": "",
+  "rok": "",
+  "rodzaj": "hala magazynowa z biurem",
+  "obudowa": "",
+  "wyposazenie": "przeszklona część biurowa",
+  "uzycie": "magazyn",
+  "opinia": "",
+  "opinia_autor": "",
+  "zdjecia": [
+   {
+    "plik": "r-gama.jpg",
+    "alt": "Hala Gama w Woli Mrokowskiej"
+   }
+  ],
+  "kolejnosc": 11
+ },
+ {
+  "slug": "bilcza",
+  "nazwa": "Bilcza",
+  "rodzaj_hali": "komercyjne",
+  "krotko": "Zespół hal usługowych do wynajęcia",
+  "opis": "",
+  "lokalizacja": "Bilcza",
+  "powierzchnia": "",
+  "rok": "",
+  "rodzaj": "hale usługowe pod wynajem",
+  "obudowa": "",
+  "wyposazenie": "",
+  "uzycie": "wynajem",
+  "opinia": "",
+  "opinia_autor": "",
+  "zdjecia": [
+   {
+    "plik": "r-bilcza.jpg",
+    "alt": "Zespół hal usługowych w Bilczy"
+   }
+  ],
+  "kolejnosc": 12
+ },
+ {
+  "slug": "suchy-las",
+  "nazwa": "Suchy Las",
+  "rodzaj_hali": "komercyjne",
+  "krotko": "Hala z drewnianą elewacją frontową",
+  "opis": "",
+  "lokalizacja": "Suchy Las",
+  "powierzchnia": "",
+  "rok": "",
+  "rodzaj": "hala komercyjna",
+  "obudowa": "",
+  "wyposazenie": "drewniana elewacja frontowa",
+  "uzycie": "inne",
+  "opinia": "",
+  "opinia_autor": "",
+  "zdjecia": [
+   {
+    "plik": "r-suchylas.jpg",
+    "alt": "Hala z drewnianą elewacją frontową w Suchym Lesie"
+   }
+  ],
+  "kolejnosc": 13
+ }
+]
