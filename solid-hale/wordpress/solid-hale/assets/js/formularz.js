@@ -16,6 +16,8 @@
         /* Zdarzenie dla Google Tag Managera (konwersja: GA4, Google Ads, Meta Pixel). */
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: 'zapytanie_wyslane', formularz: dane.typ });
+        /* Konwersje bez GTM (Google Ads, Meta Pixel) obsługuje zgody.js, po zgodzie marketingowej. */
+        document.dispatchEvent(new CustomEvent('sh:zapytanie', { detail: { formularz: dane.typ } }));
         return j;
       });
     });

@@ -1,6 +1,6 @@
 # Solid Hale: motyw WordPress
 
-Motyw docelowej strony solidhale.pl. Powstaje etapami (plan w `../PLAN.md`, faza 2), obecnie **etapy 1-4 gotowe** (szkielet, strona główna i podstrony, realizacje i blog, konfigurator i formularze).
+Motyw docelowej strony solidhale.pl. Powstaje etapami (plan w `../PLAN.md`, faza 2), obecnie **etapy 1-5 gotowe** (szkielet, strona główna i podstrony, realizacje i blog, konfigurator i formularze, integracje). Został etap 6: SEO i wdrożenie.
 
 Podgląd HTML dla klienta (`solid-hale/*.html`, GitHub Pages) zostaje bez zmian. Ten folder nie jest z nim powiązany.
 
@@ -44,6 +44,7 @@ wordpress/
 - **Realizacje** (menu Realizacje): tytuł, krótki opis (pole „Wypis”), opis inwestycji (edytor), zdjęcie wyróżniające (główne), rodzaj hali (z prawej), ramka „Dane realizacji” (dane, opinia, galeria, wyróżnienie na liście). Kolejność na liście: „Kolejność” w atrybutach. Puste dane na stronie mają żółte „do uzupełnienia”.
 - **Wpisy bloga**: edytor bloków, kategoria, zdjęcie wyróżniające, wypis (wstęp pod tytułem) i ramka „Wpis: krótka odpowiedź, FAQ, wezwanie do działania, SEO”. Nagłówki H2 tworzą spis treści.
 - **Strona „Blog”**: ramka „Treści strony” (nagłówek, wstęp, CTA). Teksty sekcji kontaktu na liście realizacji, realizacjach i blogu: ramka przy stronie „Realizacje”.
+- **Wygląd > Dostosuj > Integracje i zgody**: GTM, GA4, Google Ads, Meta Pixel, Chatbase. Opis i lista brakujących danych: `INTEGRACJE.md`.
 - **Wygląd > Dostosuj > Formularze**: e-mail odbiorcy zapytań (np. Aneta), ukryta kopia, wysyłka zestawienia z konfiguratora do klienta.
 - **Zapytania** (menu w panelu): każde zapytanie z formularzy i konfiguratora, z informacją, czy e-mail do firmy wyszedł.
 - **Konfigurator**: stawki i logika w `assets/js/konfigurator-logika.js` (te same co w podglądzie i arkuszu klienta). Zmiana stawek: w tym pliku.
@@ -71,5 +72,5 @@ Lokalnie, z Node.js: `npx @wp-playground/cli server --mount=./solid-hale:/wordpr
 2. Strona główna i podstrony: **gotowe**.
 3. Realizacje i blog: **gotowe**.
 4. Konfigurator i formularze: **gotowe** (odbiorca do wpisania w Dostosuj > Formularze).
-5. Integracje: zgody, GTM/GA4, Google Ads, Meta Pixel, Chatbase.
+5. Integracje: zgody, GTM/GA4, Google Ads, Meta Pixel, Chatbase: **gotowe** (identyfikatory do wpisania, `INTEGRACJE.md`).
 6. SEO i wdrożenie.

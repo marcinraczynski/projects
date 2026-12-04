@@ -66,7 +66,20 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
   - Import treści startowych (`inc/import.php`, Narzędzia > Solid Hale: treści startowe): 13 realizacji i 3 wpisy ze zdjęciami, dane w `dane-startowe/*.json` (z podglądu przez `narzedzia/eksport-danych.py`).
   - Test w Playground: lista realizacji, realizacje i blog o tej samej wysokości sekcji co podgląd na 1440 px (lista wpisów i wpis różnią się o 5 px, bo zamiast żółtego „data” jest prawdziwa data), brak błędów PHP i JS.
 
+- [x] Faza 2, etap 5: integracje w motywie WP (`inc/integracje.php`, `assets/js/zgody.js`, opis w `wordpress/INTEGRACJE.md`):
+  - Baner zgód w stylu strony (niezbędne, funkcjonalne, analityczne, marketingowe), „Tylko niezbędne” i „Akceptuję wszystkie” na pierwszym ekranie, ustawienia szczegółowe, zmiana zgody w stopce („Ustawienia cookies”). Google Consent Mode v2.
+  - Google Tag Manager, a bez GTM: GA4, Google Ads (z konwersją po wysłaniu zapytania), Meta Pixel (Lead po wysłaniu). Pixel i czat ładują się dopiero po zgodzie.
+  - Chatbase: czat po zgodzie na funkcjonalne. Instrukcja dla asystenta (prowadzi do konfiguratora, zapytania przez formularz) w `wordpress/INTEGRACJE.md`.
+  - Wszystko wpisuje się w Wygląd > Dostosuj > Integracje i zgody. Puste pole = wyłączone, baner pokazuje się sam po wpisaniu identyfikatora.
+  - Test w Playground z testowymi identyfikatorami (1440 i 390 px): przed zgodą nie ładuje się Pixel ani czat, po akceptacji ładują się, zgoda trafia do Consent Mode i `dataLayer`, wybór pamiętany po przeładowaniu, brak błędów JS.
+
 ## Brakujące dane do motywu WP (placeholdery)
+
+- ID kontenera GTM, ID GA4, Google Ads (ID konta i etykieta konwersji), Meta Pixel, ID agenta Chatbase: tabela w `wordpress/INTEGRACJE.md`. Do czasu wpisania narzędzia są wyłączone.
+- Chatbase: założenie agenta, wklejenie instrukcji z `wordpress/INTEGRACJE.md`, porównanie kodu osadzenia z panelu z loaderem w motywie.
+- Polityka prywatności: dopisać włączone narzędzia (GTM, GA4, Google Ads, Meta Pixel, Chatbase) wg `POLITYKA-DO-AKTUALIZACJI.md`.
+- Tryb Consent Mode: zaawansowany (GTM ładuje się przed zgodą, bez plików cookie). Do potwierdzenia z klientem lub prawnikiem, czy wolą tryb podstawowy.
+- Hosting i domena: brak danych, potrzebne do etapu 6 (wdrożenie).
 
 - Adres e-mail Anety (odbiorca zapytań): wpisać w Wygląd > Dostosuj > Formularze. Do tego czasu zapytania idą na biuro@solidhale.pl.
 - Poczta na hostingu: wtyczka SMTP (np. WP Mail SMTP) ze skrzynką solidhale.pl, inaczej e-maile mogą trafiać do spamu. Test dostarczenia po wdrożeniu.
