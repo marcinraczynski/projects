@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SH_WERSJA', '0.3.0' );
+define( 'SH_WERSJA', '0.4.0' );
 define( 'SH_DIR', get_template_directory() );
 define( 'SH_URI', get_template_directory_uri() );
 
@@ -19,3 +19,4 @@ require SH_DIR . '/inc/pola.php';       // teksty i zdjęcia sekcji stron (tresc
 require SH_DIR . '/inc/realizacje.php'; // typ treści Realizacje, galeria, dane inwestycji
 require SH_DIR . '/inc/blog.php';       // wpisy: krótka odpowiedź, FAQ, CTA, SEO, dane strukturalne
 require SH_DIR . '/inc/import.php';     // treści startowe (realizacje i wpisy z podglądu)
+require SH_DIR . '/inc/formularze.php'; // zapytania z formularzy i konfiguratora: REST, e-mail, lista w panelu
