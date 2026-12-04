@@ -9,6 +9,8 @@ Stan, decyzje i zasady całego folderu `solid-hale/`. Szczegóły: `PLAN.md` (pl
 
 ## Decyzje
 
+- Zespół (4.12.2026): handlowcy z awatarem przy każdym formularzu kontaktu, pełny zespół i zdjęcie grupowe na O nas. W WP edycja w Dostosuj > Zespół i handlowcy. Imiona i funkcje z nazw plików od Anety, bez zgadywania.
+
 - Motyw WP w `solid-hale/wordpress/solid-hale/`, osobno od podglądu. Pliki podglądu HTML nie są zmieniane przy pracy nad motywem.
 - Własny lekki motyw klasyczny (PHP), bez page buildera i bez wymaganych wtyczek.
 - Teksty i zdjęcia stron jako pola: domyślne w `tresci/<slug>.php`, nadpisywane w panelu (ramka „Treści strony”). Dane firmy w Dostosuj, menu w Wygląd > Menu. Powód: podmiana po feedbacku klienta bez grzebania w szablonach.

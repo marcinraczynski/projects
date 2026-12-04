@@ -47,8 +47,9 @@ defined( 'ABSPATH' ) || exit;
 </div>
 </div>
 </section>
+<?php sh_zespol_sekcja(); ?>
 <!-- ZASADY -->
-<section style="background: #F3F3F1; padding: 110px 0">
+<section style="background: #FFFFFF; padding: 110px 0">
 <div style="max-width: 1320px; margin: 0 auto; padding: 0 32px">
 <div style="display: flex; flex-wrap: wrap; gap: 20px 60px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 520px; min-width: 0">
@@ -58,10 +59,10 @@ defined( 'ABSPATH' ) || exit;
 <p style="flex: 1 1 340px; max-width: 430px; font-size: 17px; line-height: 1.6; color: #4A4D52; margin: 0"><?php sh_e( 'zasady_03' ); ?></p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 48px">
-<div class="dcard" style="background: #FFFFFF"><span class="ic"><svg aria-hidden="true" fill="none" height="26" stroke="#1F2124" stroke-width="1.7" viewBox="0 0 24 24" width="26"><rect height="16" rx="1" width="18" x="3" y="5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><path d="m9 15 2 2 4-4"></path></svg></span><h3><?php sh_e( 'zasady_04' ); ?></h3><p><?php sh_e( 'zasady_05' ); ?></p></div>
-<div class="dcard" style="background: #FFFFFF"><span class="ic"><svg aria-hidden="true" fill="none" height="26" stroke="#1F2124" stroke-width="1.7" viewBox="0 0 24 24" width="26"><path d="M4 20h16M6 20V10l6-6 6 6v10"></path><path d="M10 20v-5h4v5"></path></svg></span><h3><?php sh_e( 'zasady_06' ); ?></h3><p><?php sh_e( 'zasady_07' ); ?></p></div>
-<div class="dcard" style="background: #FFFFFF"><span class="ic"><svg aria-hidden="true" fill="none" height="26" stroke="#1F2124" stroke-width="1.7" viewBox="0 0 24 24" width="26"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h7M9 8h3"></path></svg></span><h3><?php sh_e( 'zasady_08' ); ?></h3><p><?php sh_e( 'zasady_09' ); ?></p></div>
-<div class="dcard" style="background: #FFFFFF"><span class="ic"><svg aria-hidden="true" fill="none" height="26" stroke="#1F2124" stroke-width="1.7" viewBox="0 0 24 24" width="26"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></span><h3><?php sh_e( 'zasady_10' ); ?></h3><p><?php sh_e( 'zasady_11' ); ?></p></div>
+<div class="dcard" style="background: #F3F3F1"><span class="ic"><svg aria-hidden="true" fill="none" height="26" stroke="#1F2124" stroke-width="1.7" viewBox="0 0 24 24" width="26"><rect height="16" rx="1" width="18" x="3" y="5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><path d="m9 15 2 2 4-4"></path></svg></span><h3><?php sh_e( 'zasady_04' ); ?></h3><p><?php sh_e( 'zasady_05' ); ?></p></div>
+<div class="dcard" style="background: #F3F3F1"><span class="ic"><svg aria-hidden="true" fill="none" height="26" stroke="#1F2124" stroke-width="1.7" viewBox="0 0 24 24" width="26"><path d="M4 20h16M6 20V10l6-6 6 6v10"></path><path d="M10 20v-5h4v5"></path></svg></span><h3><?php sh_e( 'zasady_06' ); ?></h3><p><?php sh_e( 'zasady_07' ); ?></p></div>
+<div class="dcard" style="background: #F3F3F1"><span class="ic"><svg aria-hidden="true" fill="none" height="26" stroke="#1F2124" stroke-width="1.7" viewBox="0 0 24 24" width="26"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h7M9 8h3"></path></svg></span><h3><?php sh_e( 'zasady_08' ); ?></h3><p><?php sh_e( 'zasady_09' ); ?></p></div>
+<div class="dcard" style="background: #F3F3F1"><span class="ic"><svg aria-hidden="true" fill="none" height="26" stroke="#1F2124" stroke-width="1.7" viewBox="0 0 24 24" width="26"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></span><h3><?php sh_e( 'zasady_10' ); ?></h3><p><?php sh_e( 'zasady_11' ); ?></p></div>
 </div>
 </div>
 </section>
@@ -109,7 +110,7 @@ defined( 'ABSPATH' ) || exit;
 </div>
 </section>
 <!-- KONTAKT -->
-<section style="background: #1A1C1E; color: #FFFFFF; position: relative; overflow: hidden">
+<section id="kontakt" style="background: #1A1C1E; color: #FFFFFF; position: relative; overflow: hidden">
 <img alt="" aria-hidden="true" src="<?php echo esc_url( SH_URI . '/assets/img/budowa-obudowa.jpg' ); ?>" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .14"/>
 <div style="max-width: 1320px; margin: 0 auto; padding: 110px 32px; display: flex; flex-wrap: wrap; gap: 56px; position: relative">
 <div style="flex: 1 1 440px; min-width: 0">
@@ -122,6 +123,7 @@ defined( 'ABSPATH' ) || exit;
 <div><?php sh_e( 'kontakt_04' ); ?></div>
 <div><?php sh_e( 'kontakt_05' ); ?></div>
 </div>
+<?php sh_handlowcy_blok(); ?>
 </div>
 <form class="cut" style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; color: #1F2124; padding: 40px">
 <h3 style="font: 800 30px 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 0"><?php sh_e( 'kontakt_06' ); ?></h3>

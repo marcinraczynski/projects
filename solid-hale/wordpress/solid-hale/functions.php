@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SH_WERSJA', '0.5.0' );
+define( 'SH_WERSJA', '0.6.0' );
 define( 'SH_DIR', get_template_directory() );
 define( 'SH_URI', get_template_directory_uri() );
 
@@ -21,3 +21,4 @@ require SH_DIR . '/inc/blog.php';       // wpisy: krótka odpowiedź, FAQ, CTA, 
 require SH_DIR . '/inc/import.php';     // treści startowe (realizacje i wpisy z podglądu)
 require SH_DIR . '/inc/integracje.php'; // baner zgód, GTM, GA4, Google Ads, Meta Pixel, Chatbase
 require SH_DIR . '/inc/formularze.php'; // zapytania z formularzy i konfiguratora: REST, e-mail, lista w panelu
+require SH_DIR . '/inc/zespol.php';    // zespół, zdjęcie grupowe, handlowcy przy formularzach (Wygląd > Dostosuj)
