@@ -28,10 +28,10 @@ a{color:var(--ink)}
 </style></head><body><div class="wrap">
 <p class="label">Dla Pieniędzy · Newsletter nr 001</p>
 <h1>Jak mail wygląda <em>w różnych skrzynkach.</em></h1>
-<p class="lead">Zrzuty z przeglądarki, która udaje zachowanie popularnych programów pocztowych: bez stylów w nagłówku, bez własnych fontów, bez obrazków i z wymuszonym trybem ciemnym. To symulacja, a nie test w prawdziwych aplikacjach. Każdy podgląd można przewijać.</p>
+<p class="lead">Zrzuty z przeglądarki, która udaje zachowanie popularnych programów pocztowych: bez stylów w nagłówku, bez własnych fontów, bez obrazków i z wymuszonym trybem ciemnym. To symulacja, uzupełniona o wysyłkę testową na prawdziwe skrzynki (Gmail w przeglądarce, Mail na Macu i iPhonie). Każdy podgląd można przewijać.</p>
 <table class="sum"><thead><tr><th>Wariant</th><th>Wynik</th><th>Co się zmienia</th></tr></thead><tbody>
-<tr><td>Apple Mail, iPhone, iPad</td><td class="ok">Tak jak w projekcie</td><td>Fonty marki, układ mobilny z media queries.</td></tr>
-<tr><td>Gmail, także konta firmowe przez Gmaila</td><td class="ok">Czytelny</td><td>Georgia zamiast DM Serif Display, Arial zamiast Inter Tight. Gdy Gmail wytnie style, kafle i liczby same układają się w kolumnę.</td></tr>
+<tr><td>Apple Mail, iPhone, iPad</td><td class="ok">Tak jak w projekcie</td><td>Fonty marki i wymuszony jasny motyw, więc tryb ciemny nie odwraca kolorów. Układ działa też bez media queries. Potwierdzone wysyłką testową na iPhone i Mac 4.12.2026.</td></tr>
+<tr><td>Gmail, także konta firmowe przez Gmaila</td><td class="ok">Czytelny</td><td>Georgia zamiast DM Serif Display, Arial zamiast Inter Tight. Gdy Gmail wytnie style, kafle zostają w jednym rzędzie, a liczby z sekcji 03 same układają się w kolumnę. Potwierdzone wysyłką testową 4.12.2026.</td></tr>
 <tr><td>Outlook na Windows</td><td class="ok">Czytelny</td><td>Przycisk partnera prostokątny zamiast zaokrąglonego, fonty systemowe. Kolumny trzyma ukryta tabela tylko dla Outlooka.</td></tr>
 <tr><td>Tryb ciemny z pełnym odwróceniem kolorów (Gmail na iOS)</td><td class="warn">Czytelny, inny wygląd</td><td>Granatowy nagłówek robi się jasny, logo zostaje na granatowym prostokącie. Tekst i obrazki są w porządku.</td></tr>
 <tr><td>Wyłączone obrazki</td><td class="ok">Czytelny</td><td>W miejscu logo, zdjęć i ikon pojawiają się opisy. Cała treść jest tekstem.</td></tr>
@@ -39,9 +39,9 @@ a{color:var(--ink)}
 </tbody></table>
 <div class="grid">
 <div class="card"><header><span class="label">Wzorzec</span><h2>Apple Mail, komputer</h2><p>Pełne style i fonty marki.</p></header><div class="shot"><img src="img/apple-desktop.jpg" alt="Mail w Apple Mail na komputerze" loading="lazy"></div></div>
-<div class="card"><header><span class="label">Wzorzec</span><h2>iPhone</h2><p>Układ mobilny: kafle i liczby w kolumnie.</p></header><div class="shot"><img src="img/apple-telefon.jpg" alt="Mail na iPhonie" loading="lazy"></div></div>
+<div class="card"><header><span class="label">Wzorzec</span><h2>iPhone</h2><p>Układ mobilny: kafle w jednym rzędzie, liczby w kolumnie.</p></header><div class="shot"><img src="img/apple-telefon.jpg" alt="Mail na iPhonie" loading="lazy"></div></div>
 <div class="card"><header><span class="label">Najgorszy przypadek</span><h2>Gmail bez stylów, komputer</h2><p>Bez bloku style i bez fontów z Google Fonts.</p></header><div class="shot"><img src="img/gmail-bez-stylow-desktop.jpg" alt="Mail bez stylów na komputerze" loading="lazy"></div></div>
-<div class="card"><header><span class="label">Najgorszy przypadek</span><h2>Gmail bez stylów, telefon</h2><p>Bez media queries: kolumny zawijają się same.</p></header><div class="shot"><img src="img/gmail-bez-stylow-telefon.jpg" alt="Mail bez stylów na telefonie" loading="lazy"></div></div>
+<div class="card"><header><span class="label">Najgorszy przypadek</span><h2>Gmail bez stylów, telefon</h2><p>Bez media queries: treść mieści się na ekranie, nic nie wychodzi w bok.</p></header><div class="shot"><img src="img/gmail-bez-stylow-telefon.jpg" alt="Mail bez stylów na telefonie" loading="lazy"></div></div>
 <div class="card"><header><span class="label">Symulacja</span><h2>Outlook na Windows</h2><p>Fonty systemowe, bez zaokrągleń.</p></header><div class="shot"><img src="img/outlook-symulacja.jpg" alt="Symulacja Outlooka" loading="lazy"></div></div>
 <div class="card"><header><span class="label">Najgorszy przypadek</span><h2>Tryb ciemny, pełne odwrócenie</h2><p>Kolory tła odwrócone, obrazki bez zmian.</p></header><div class="shot"><img src="img/tryb-ciemny-telefon.jpg" alt="Mail w trybie ciemnym" loading="lazy"></div></div>
 <div class="card"><header><span class="label">Najgorszy przypadek</span><h2>Obrazki wyłączone</h2><p>Opisy w miejscu logo, zdjęć i ikon.</p></header><div class="shot"><img src="img/bez-obrazkow-telefon.jpg" alt="Mail z wyłączonymi obrazkami" loading="lazy"></div></div>
