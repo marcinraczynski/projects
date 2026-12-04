@@ -46,6 +46,7 @@ wordpress/
 - **Strona „Blog”**: ramka „Treści strony” (nagłówek, wstęp, CTA). Teksty sekcji kontaktu na liście realizacji, realizacjach i blogu: ramka przy stronie „Realizacje”.
 - **Wygląd > Dostosuj > Integracje i zgody**: GTM, GA4, Google Ads, Meta Pixel, Chatbase. Opis i lista brakujących danych: `INTEGRACJE.md`.
 - **Wygląd > Dostosuj > Formularze**: e-mail odbiorcy zapytań (np. Aneta), ukryta kopia, wysyłka zestawienia z konfiguratora do klienta.
+- **Wygląd > Dostosuj > Zespół i handlowcy**: zdjęcie grupowe na O nas, do 10 osób (imię, funkcja, zdjęcie, zaznaczenie „handlowiec”) i teksty bloku „Porozmawiaj z handlowcem”. Handlowcy pokazują się przy każdym formularzu kontaktu (główna, oferta, rodzaje hal, o nas, kontakt, realizacje, blog). Puste pola = skład domyślny ze zdjęciami z `assets/img/zespol/` (`inc/zespol.php`).
 - **Zapytania** (menu w panelu): każde zapytanie z formularzy i konfiguratora, z informacją, czy e-mail do firmy wyszedł.
 - **Konfigurator**: stawki i logika w `assets/js/konfigurator-logika.js` (te same co w podglądzie i arkuszu klienta). Zmiana stawek: w tym pliku.
 - Treści startowe (13 realizacji, 3 wpisy): Narzędzia > Solid Hale: treści startowe (pomija to, co już jest).

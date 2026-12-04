@@ -174,6 +174,7 @@ defined( 'ABSPATH' ) || exit;
 <div><?php sh_e( 'kontakt_04' ); ?></div>
 <div><?php sh_e( 'kontakt_05' ); ?></div>
 </div>
+<?php sh_handlowcy_blok(); ?>
 </div>
 <form class="cut" style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; color: #1F2124; padding: 40px">
 <h3 style="font: 800 30px 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 0"><?php sh_e( 'kontakt_06' ); ?></h3>

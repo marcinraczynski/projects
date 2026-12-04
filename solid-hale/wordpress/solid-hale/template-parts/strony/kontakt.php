@@ -42,6 +42,7 @@ defined( 'ABSPATH' ) || exit;
 <button class="btn-y" style="margin-top: 24px; border: 0; cursor: pointer; padding: 0 32px; height: 58px; font: 700 16px 'Barlow', sans-serif; display: inline-flex; gap: 10px; align-items: center" type="button"><?php sh_e( 'formularz_15' ); ?> <svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" width="18"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
 </form>
 <aside style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #FFFFFF; padding: 32px 30px"><?php sh_handlowcy_blok( true, 'margin: 0; padding: 0; border: 0' ); ?></div>
 <div style="background: #1F2124; color: #FFFFFF; padding: 32px 30px">
 <div style="font: 600 12px 'Barlow', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #FFDA00"><?php sh_e( 'formularz_16' ); ?></div>
 <h3 style="font: 800 26px/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 10px 0 0"><?php sh_e( 'formularz_17' ); ?></h3>

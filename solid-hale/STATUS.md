@@ -73,10 +73,18 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
   - Wszystko wpisuje się w Wygląd > Dostosuj > Integracje i zgody. Puste pole = wyłączone, baner pokazuje się sam po wpisaniu identyfikatora.
   - Test w Playground z testowymi identyfikatorami (1440 i 390 px): przed zgodą nie ładuje się Pixel ani czat, po akceptacji ładują się, zgoda trafia do Consent Mode i `dataLayer`, wybór pamiętany po przeładowaniu, brak błędów JS.
 
+- [x] Zdjęcia zespołu od klienta (4.12.2026, gałąź `claude/project-thread-28p5dg`):
+  - 7 portretów (WebP + JPG, 600x800 i awatary 320x320) w `img/zespol/` i `wordpress/solid-hale/assets/img/zespol/`, alt po polsku. Źródła: `Solid Hale/zdjecia_solid` na dysku Marcina.
+  - Blok „Porozmawiaj z handlowcem” (Rafał Prasuła, Sebastian Jaskuła) przy formularzu na 30 stronach podglądu, na Kontakcie karta w bocznej kolumnie. Styl w `css/front.css` (klasy `.hdl`, `.zsp-*`).
+  - O nas: nowa sekcja „Zespół” (7 osób, handlowcy z linkiem do formularza), tło sekcji „Jak pracujemy” zmienione na białe dla przeplotu.
+  - Motyw WP: `inc/zespol.php` (Dostosuj > Zespół i handlowcy), blok handlowców we wszystkich sekcjach kontaktu, sekcja zespołu na O nas, wersja motywu 0.6.0.
+  - Zdjęcie grupowe: handlowiec przesunięty w miejsce usuniętej osoby, tło do uzupełnienia w Photoshopie (Marcin). Po otrzymaniu `zdjecia_solid/retusz/GRUPOWE1_gotowe.jpg` wstawić w miejsce `<!--ZDJECIE-GRUPOWE-->` w `o-nas.html` i jako `assets/img/zespol/zespol-grupowe.jpg` w motywie (motyw pokaże je sam).
+
 ## Brakujące dane do motywu WP (placeholdery)
 
 - ID kontenera GTM, ID GA4, Google Ads (ID konta i etykieta konwersji), Meta Pixel, ID agenta Chatbase: tabela w `wordpress/INTEGRACJE.md`. Do czasu wpisania narzędzia są wyłączone.
 - Chatbase: założenie agenta, wklejenie instrukcji z `wordpress/INTEGRACJE.md`, porównanie kodu osadzenia z panelu z loaderem w motywie.
+- Zespół: bezpośrednie telefony i e-maile handlowców (na razie przy handlowcach jest numer i e-mail firmy).
 - Polityka prywatności: dopisać włączone narzędzia (GTM, GA4, Google Ads, Meta Pixel, Chatbase) wg `POLITYKA-DO-AKTUALIZACJI.md`.
 - Tryb Consent Mode: zaawansowany (GTM ładuje się przed zgodą, bez plików cookie). Do potwierdzenia z klientem lub prawnikiem, czy wolą tryb podstawowy.
 - Hosting i domena: brak danych, potrzebne do etapu 6 (wdrożenie).
