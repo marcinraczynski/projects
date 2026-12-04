@@ -22,8 +22,8 @@ function sh_zespol_domyslny() {
 
 function sh_zespol_teksty_domyslne() {
 	return array(
-		'hdl_lbl'    => array( 'Blok handlowców: nagłówek', 'Zapytanie trafi do handlowca' ),
-		'hdl_txt'    => array( 'Blok handlowców: tekst', 'Po wysłaniu formularza handlowiec oddzwoni, doprecyzuje założenia i przygotuje wycenę.' ),
+		'hdl_lbl'    => array( 'Blok handlowców: nagłówek', 'Zapytanie trafi do naszych handlowców' ),
+		'hdl_txt'    => array( 'Blok handlowców: tekst', 'Po wysłaniu formularza jeden z handlowców oddzwoni, doprecyzuje założenia i przygotuje wycenę.' ),
 		'zsp_lbl'    => array( 'O nas, zespół: etykieta', 'Zespół' ),
 		'zsp_h2'     => array( 'O nas, zespół: nagłówek', 'Ludzie, którzy prowadzą Twoją inwestycję' ),
 		'zsp_txt'    => array( 'O nas, zespół: tekst', 'Od pierwszej rozmowy z handlowcem, przez projekt, po montaż na budowie. Każdy etap ma swoją osobę.' ),
