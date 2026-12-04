@@ -1,0 +1,201 @@
+DLA PIENIĘDZY · Piątkowe wydanie · Nr 001 · 4 grudnia 2026
+Tydzień w szerszej perspektywie.
+
+========================================================================
+
+Cześć,
+
+to pierwsze wydanie newslettera „Dla Pieniędzy”. Od dziś w każdy piątek
+dostaniesz ode mnie jeden mail z tym, co w mijającym tygodniu naprawdę
+miało znaczenie dla gospodarki i dla Twoich pieniędzy.
+
+Na kanale przechodzę co tydzień przez dziesiątki wiadomości. Tutaj
+zostawiam tylko kilka, ale tłumaczę je dokładniej: skąd się wzięły,
+jakie liczby za nimi stoją i co z nich wynika dla Ciebie.
+
+Dziś piszę o końcu sporu Allegro z InPostem, nowych cłach w USA,
+kłopotach Volkswagena i rekordowym debiucie giełdowym. Na weekend
+zostawiłem historię gry, która kosztowała więcej niż jakikolwiek film.
+
+Paweł
+
+========================================================================
+01 NEWSY TYGODNIA
+========================================================================
+
+1. Allegro i InPost kończą spór. Pieniądze wolą spokój.
+
+Allegro i InPost podpisały nową umowę, która obowiązuje do końca 2031
+roku. Jej wartość to co najmniej 8 mld zł. Tym samym kończy się ponad
+roczny spór przed sądem arbitrażowym, w którym InPost żądał blisko 100
+mln zł kary. Chodziło o to, że Allegro promowało w koszyku własne
+automaty One Box.
+
+W ugodzie Allegro zobowiązało się pokazywać wszystkie metody dostawy na
+równych zasadach. W zamian dostało niższe stawki, zależne od liczby
+paczek. InPost ma dziś 29 500 automatów, One Box 10 700. Allegro nie
+opłacało się dalej walczyć z siecią, z której korzysta 17 mln ludzi.
+
+Co to znaczy dla Ciebie: Jako klient nic nie tracisz, bo paczkomat
+InPostu zostaje w koszyku na równych prawach. Jeśli masz akcje którejś
+ze spółek, z ich wyceny znika ryzyko kosztownego procesu.
+
+Obejrzyj odcinek: {{LINK_ODCINKA_1}}
+
+------------------------------------------------------------------------
+
+2. Wracają cła w USA. Ktoś za nie zapłaci.
+
+Biały Dom szykuje nowy pakiet ceł odwetowych wobec 16 partnerów
+handlowych. Podstawą ma być sekcja 301 amerykańskiej ustawy o handlu z
+1974 roku. Według przecieków stawki mają sięgnąć 40% na towary z Chin i
+20% na towary z Unii Europejskiej, czyli także z Polski. Rynek
+zareagował od razu: w ciągu kilku minut wartość amerykańskich spółek
+spadła o 1,7 bln dolarów [DO SPRAWDZENIA].
+
+Najmocniej odczują to polscy eksporterzy mebli, kosmetyków i
+elektroniki. Cła z USA negocjuje cała Unia, a nie Warszawa osobno, więc
+firmy nie mają na co czekać. Ich towary za oceanem zdrożeją, marże
+spadną, a część sprzedaży trzeba będzie przenieść na inne rynki.
+
+Co to znaczy dla Ciebie: Jeśli pracujesz w firmie, która sprzedaje do
+USA, albo masz akcje takich spółek, w najbliższych wynikach patrz
+najpierw na sprzedaż za oceanem, bo tam cła pokażą się najszybciej.
+
+Obejrzyj odcinek: {{LINK_ODCINKA_2}}
+
+------------------------------------------------------------------------
+
+3. Volkswagen prawie bez zysku. Regulacje nie zarabiają.
+
+Marża operacyjna Volkswagena w pierwszych dziewięciu miesiącach 2026
+roku spadła z 2,3% do 0,03% [DO SPRAWDZENIA]. To około 12 euro zysku na
+każdym sprzedanym aucie, przy średniej w branży 1363 euro [DO
+SPRAWDZENIA]. W tym samym czasie Mercedes-Benz wstrzymał nowe inwestycje
+w niemieckich fabrykach. Powód: godzina pracy w Niemczech kosztuje nawet
+pięć razy więcej [DO SPRAWDZENIA] niż w naszej części Europy.
+
+Na koncerny naciska jednocześnie kilka rzeczy: unijne normy emisji,
+amerykańskie cła i koniec taniego kredytu. Dlatego przenoszą produkcję
+tam, gdzie jest taniej.
+
+Co to znaczy dla Ciebie: Jeśli pracujesz u dostawcy części albo masz
+jego akcje, licz się ze słabszymi zamówieniami w najbliższych
+kwartałach, ale obserwuj też, czy produkcja z Niemiec nie zacznie
+przenosić się do Polski.
+
+Obejrzyj odcinek: {{LINK_ODCINKA_3}}
+
+------------------------------------------------------------------------
+
+4. Rekordowe IPO Anthropic. Rynek zapłacił płynnością.
+
+Anthropic, twórca modelu Claude, zadebiutował na giełdzie. To największe
+IPO w historii pod względem pozyskanych pieniędzy: 81,3 mld dolarów [DO
+SPRAWDZENIA]. Na starcie spółkę wyceniono na 1,76 bln dolarów [DO
+SPRAWDZENIA], co stawia ją w pierwszej dziesiątce najcenniejszych firm
+świata.
+
+Tego samego dnia z indeksów S&P 500 i Nasdaq ubyło około 2 bln dolarów
+[DO SPRAWDZENIA]. Żeby kupić nowe akcje, inwestorzy sprzedawali inne
+spółki. Widać też szerszy trend: rynek coraz częściej pyta firmy
+technologiczne, kiedy miliardy wydane na AI zaczną na siebie zarabiać.
+
+Co to znaczy dla Ciebie: Jeśli masz fundusz na S&P 500 albo Nasdaq, duże
+debiuty potrafią na chwilę ściągnąć w dół ceny innych spółek, więc nie
+oceniaj portfela po jednym dniu.
+
+Obejrzyj odcinek: {{LINK_ODCINKA_4}}
+
+------------------------------------------------------------------------
+
+PARTNER WYDANIA (materiał partnerski)
+Miejsce na partnera wydania.
+Tu pojawi się krótka treść partnera: dwa, trzy zdania, logo i jeden
+link. Blok stoi między newsami a podsumowaniem finansowym i zawsze ma
+oznaczenie „materiał partnerski”.
+Sprawdź ofertę partnera: {{LINK_PARTNERA}}
+
+========================================================================
+02 PODSUMOWANIE FINANSOWE
+========================================================================
+
+WIG20: +1,7% (4 160,71 pkt)
+Bitcoin: −11,9% (52 761 $)
+Złoto: +2,2% (3 734 $ za uncję)
+Zmiana tygodniowa: zamknięcie 27.11 wobec zamknięcia 3.12.2026.
+
+Tani pieniądz się skończył. Rynki to czują.
+
+Na Wall Street trwa korekta. S&P 500 miał 31 spadkowych sesji z rzędu
+[DO SPRAWDZENIA], a w ciągu 45 dni z indeksu ubyło 6 bln dolarów [DO
+SPRAWDZENIA]. Od październikowego szczytu to spadek o 11,5%.
+Jednocześnie zyski spółek z S&P 500 w trzecim kwartale wzrosły o 32% rok
+do roku [DO SPRAWDZENIA]. Firmy zarabiają, a inwestorzy mimo to
+sprzedają.
+
+Powodem są inflacja i stopy procentowe. Wskaźnik PCE, czyli miara
+inflacji, na którą najbardziej patrzy Fed, jest najwyżej od pięciu
+miesięcy. Cel 2% jest przekroczony od 67 miesięcy [DO SPRAWDZENIA].
+Rynek zakłada więc, że Fed będzie dalej zacieśniał politykę [DO
+SPRAWDZENIA]. W Europie EBC podniósł główną stopę do 3,40% [DO
+SPRAWDZENIA].
+
+Droższy pieniądz wzmacnia dolara (indeks DXY powyżej 103 pkt [DO
+SPRAWDZENIA]) i podnosi rentowności obligacji. Tanieją aktywa, które nie
+płacą odsetek: ropa spadła ze 105 do 82 dolarów za baryłkę, a złoto z
+4150 do 3830 dolarów za uncję [DO SPRAWDZENIA]. Słabszy złoty podnosi z
+kolei koszt naszych długów w walutach, w tym pożyczki z unijnego
+programu SAFE. Według szacunków odsetki mają wynieść 192 mld zł przy 185
+mld zł kapitału [DO SPRAWDZENIA].
+
+Co to znaczy dla Ciebie: Drogi pieniądz zostaje z nami na dłużej, więc
+przy kredycie ze zmienną stopą nie licz na szybkie obniżki rat.
+
+Obejrzyj odcinek: {{LINK_ODCINKA_5}}
+
+========================================================================
+03 POZA NAGŁÓWKAMI
+========================================================================
+
+GTA VI. Gra droższa niż każdy film.
+
+1-1,5 mld $: budżet produkcji i marketingu GTA VI
+200-300 mln $: koszt dużego filmu z Hollywood
+
+Kiedy rozmawiamy o stopach i cłach, łatwo przeoczyć, że jedna gra wideo
+właśnie pobiła kilka rekordów gospodarczych naraz. Grand Theft Auto VI
+od Rockstar Games to najdroższa produkcja rozrywkowa w historii.
+
+Gra zarobiła na siebie, zanim trafiła do sklepów. Przedsprzedaż na
+konsole przekroczyła 15 mln egzemplarzy [DO SPRAWDZENIA], co dało około
+1,5 mld dolarów przychodu.
+
+Wersja na PlayStation 5 zajmuje 210 GB. Gdy gracze zaczęli ją pobierać,
+Vodafone odnotował 60% więcej ruchu w sieci, a brytyjski Openreach 33%
+więcej. Z badania BambooHR na 1530 pracownikach w USA wynika, że 18%
+planowało wziąć wolne, żeby zagrać w dniu premiery.
+
+Jedna premiera potrafi dziś obciążyć sieci telekomunikacyjne w kilku
+krajach i odbić się na frekwencji w pracy. Rozrywka dawno przestała być
+niszą w gospodarce.
+
+Obejrzyj odcinek: {{LINK_ODCINKA_1}}
+
+------------------------------------------------------------------------
+
+Dobrego weekendu i do przeczytania w kolejny piątek.
+Paweł
+
+------------------------------------------------------------------------
+YouTube: {{YOUTUBE_URL}} | Instagram: {{INSTAGRAM_URL}} | TikTok: {{TIKTOK_URL}} | Facebook: {{FACEBOOK_URL}}
+
+Dostajesz ten mail, bo Twój adres jest zapisany do newslettera Dla
+Pieniędzy na stronie dlapieniedzy.pl.
+Zarządzaj subskrypcją: {{MANAGE_URL}}
+Wypisz się: {{UNSUBSCRIBE_URL}}
+
+Materiały Dla Pieniędzy mają charakter wyłącznie edukacyjny i
+informacyjny. Nie stanowią rekomendacji inwestycyjnej ani porady
+finansowej.
+© 2026 Dla Pieniędzy · {{ADRES_NADAWCY}}
