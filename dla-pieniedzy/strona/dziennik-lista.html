@@ -55,7 +55,7 @@
 </div>
 
 <main id="tresc">
-<section id="top" class="dj-hero" aria-labelledby="dj-hero-title">
+<section id="top" class="dj-hero" data-dp-comets aria-labelledby="dj-hero-title">
 	<div class="dj-hero__head">
 		<p class="dp-label dj-rise">Dziennik Dla Pieniędzy</p>
 		<h1 id="dj-hero-title" class="dj-hero__title dj-rise dj-rise--2"><span>90 dni finansowej</span> <span class="dp-em">przemiany</span></h1>
@@ -69,7 +69,12 @@
 
 	<div class="dj-hero__stage dj-float">
 		<span class="dj-hero__halo" aria-hidden="true"></span>
-		<svg class="dj-hero__rings dp-deco" aria-hidden="true" viewBox="0 0 800 800" fill="none" stroke="#C6A06A"><circle cx="400" cy="400" r="398" stroke-opacity=".22"/><circle cx="400" cy="400" r="340" stroke-opacity=".14" stroke-dasharray="2 12"/></svg>
+		<div class="dj-orbits dj-hero__orbits" aria-hidden="true">
+			<svg class="dj-orbits__deco" viewBox="0 0 800 800" fill="none" stroke="#C6A06A"><circle cx="400" cy="400" r="398" stroke-opacity=".22"/><circle cx="400" cy="400" r="320" stroke-opacity=".15"/><circle cx="400" cy="400" r="242" stroke-opacity=".1"/></svg>
+			<span class="dp-comet dj-orbits__comet dj-orbits__comet--outer"></span>
+			<span class="dp-comet dj-orbits__comet dj-orbits__comet--middle"></span>
+			<span class="dp-comet dj-orbits__comet dj-orbits__comet--inner"></span>
+		</div>
 			<div class="dj-book dj-book--turn" role="img" aria-label="Dziennik 90 dni finansowej przemiany w granatowej twardej oprawie" style="--w: 330px; --ry: 30deg;">
 		<div class="dj-book__in">
 						<div class="dj-book__f"><img src="assets/img/dziennik/okladka-przod-800.webp?ver=1796418087" srcset="assets/img/dziennik/okladka-przod-400.webp?ver=1796418087 400w, assets/img/dziennik/okladka-przod-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" sizes="330px"></div>
@@ -92,11 +97,11 @@
 <section id="idea" class="dj-section dj-story" aria-labelledby="dj-story-label">
 	<div class="dp-container">
 		<p id="dj-story-label" class="dp-label" data-dp-reveal>Dlaczego ten dziennik</p>
-		<p class="dj-story__text" data-dp-reveal>Pieniądze rzadko znikają w wielkich decyzjach. Znikają w drobnych, codziennych wydatkach, których nikt nie zapisuje. <span class="dp-em">Ten dziennik sprawia, że je widzisz.</span></p>
+		<p class="dj-story__text" data-dp-scrub>Pieniądze rzadko znikają w wielkich decyzjach. Znikają w drobnych, codziennych wydatkach, których nikt nie zapisuje. <span class="dp-em">Ten dziennik sprawia, że je widzisz.</span></p>
 		<div class="dj-numbers">
-						<div class="dj-numbers__item" data-dp-reveal><div class="dj-numbers__v">90</div><p>dni prowadzenia, dzień po dniu. Dość długo, żeby zmiana stała się nawykiem.</p></div>
-						<div class="dj-numbers__item" data-dp-reveal><div class="dj-numbers__v">5</div><p>kroków, które powtarzasz codziennie: planuj, działaj, zapisuj, analizuj, koryguj.</p></div>
-						<div class="dj-numbers__item" data-dp-reveal><div class="dj-numbers__v">1</div><p>mierzalny wynik na koniec. Te same liczby w dniu 0 i w dniu 90.</p></div>
+						<div class="dj-numbers__item" data-dp-reveal><div class="dj-numbers__v" data-dp-count>90</div><p>dni prowadzenia, dzień po dniu. Dość długo, żeby zmiana stała się nawykiem.</p></div>
+						<div class="dj-numbers__item" data-dp-reveal><div class="dj-numbers__v" data-dp-count>5</div><p>kroków, które powtarzasz codziennie: planuj, działaj, zapisuj, analizuj, koryguj.</p></div>
+						<div class="dj-numbers__item" data-dp-reveal><div class="dj-numbers__v" data-dp-count>1</div><p>mierzalny wynik na koniec. Te same liczby w dniu 0 i w dniu 90.</p></div>
 					</div>
 	</div>
 </section>
@@ -130,14 +135,14 @@
 	</div>
 </section>
 <section id="metoda" class="dj-section dj-paper dj-method" aria-labelledby="dj-method-title">
-	<div class="dp-container dj-split">
+	<div class="dp-container dj-split dj-split--end">
 		<div class="dj-split__main">
 			<div data-dp-reveal>
 				<p class="dp-label">Metoda</p>
 				<h2 id="dj-method-title" class="dp-h2">Pięć kroków, <span class="dp-em">które się powtarzają.</span></h2>
 				<p class="dp-lead dj-method__lead">Wystarczy 10 minut dziennie: pięć rano i pięć wieczorem.</p>
 			</div>
-			<ol class="dj-steps">
+			<ol class="dj-steps" data-dj-steps>
 								<li class="dj-steps__item" data-dp-reveal><span class="dj-steps__n">01</span><span class="dj-steps__t">Planuj</span><span class="dj-steps__d">Na starcie miesiąca liczby i cel. Każdego ranka trzy rzeczy, które mają pierwszeństwo.</span></li>
 								<li class="dj-steps__item" data-dp-reveal><span class="dj-steps__n">02</span><span class="dj-steps__t">Działaj</span><span class="dj-steps__d">W ciągu dnia trzymasz się planu i jednej zasady, którą sam sobie wyznaczasz.</span></li>
 								<li class="dj-steps__item" data-dp-reveal><span class="dj-steps__n">03</span><span class="dj-steps__t">Zapisuj</span><span class="dj-steps__d">Wieczorem wydatki dnia i dwa zdania: co poszło dobrze, co zrobisz lepiej jutro.</span></li>
@@ -166,7 +171,7 @@
 			<p class="dp-lead dj-head__lead">Bez dat. Zaczynasz kiedy chcesz i idziesz przez trzy miesiące.</p>
 		</div>
 		<div class="dj-axis" data-dp-reveal>
-			<div class="dj-axis__ticks" aria-hidden="true">
+			<div class="dj-axis__ticks" data-dj-ticks aria-hidden="true">
 				<span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="is-week"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="is-week"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="is-week"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="is-week"></span><span class=""></span><span class="is-month"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="is-week"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="is-week"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="is-week"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="is-week"></span><span class=""></span><span class=""></span><span class=""></span><span class="is-month"></span><span class=""></span><span class=""></span><span class="is-week"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="is-week"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="is-week"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="is-week"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="is-month"></span>			</div>
 			<ul class="dj-axis__legend">
 				<li><span aria-hidden="true"></span>dzień</li>
@@ -189,10 +194,10 @@
 			<h2 id="dj-counts-title" class="dp-h2">240 stron. <span class="dp-em">Każda ma zadanie.</span></h2>
 		</div>
 		<div class="dj-counts">
-						<div class="dj-counts__item" data-dp-reveal><div class="dj-counts__n">90×</div><h3 class="dj-counts__t">Rozkładówka dnia</h3><p>Rano plan, wieczorem wydatki i podsumowanie.</p></div>
-						<div class="dj-counts__item" data-dp-reveal><div class="dj-counts__n">12×</div><h3 class="dj-counts__t">Podsumowanie tygodnia</h3><p>Liczby, wnioski i jedna zasada na kolejny tydzień.</p></div>
-						<div class="dj-counts__item" data-dp-reveal><div class="dj-counts__n">3×</div><h3 class="dj-counts__t">Start i zamknięcie miesiąca</h3><p>Budżet na początek, plan kontra wykonanie na koniec.</p></div>
-						<div class="dj-counts__item" data-dp-reveal><div class="dj-counts__n">2×</div><h3 class="dj-counts__t">Dzień 0 i dzień 90</h3><p>Te same liczby zapisane na starcie i na końcu.</p></div>
+						<div class="dj-counts__item" data-dp-reveal><div class="dj-counts__n" data-dp-count>90×</div><h3 class="dj-counts__t">Rozkładówka dnia</h3><p>Rano plan, wieczorem wydatki i podsumowanie.</p></div>
+						<div class="dj-counts__item" data-dp-reveal><div class="dj-counts__n" data-dp-count>12×</div><h3 class="dj-counts__t">Podsumowanie tygodnia</h3><p>Liczby, wnioski i jedna zasada na kolejny tydzień.</p></div>
+						<div class="dj-counts__item" data-dp-reveal><div class="dj-counts__n" data-dp-count>3×</div><h3 class="dj-counts__t">Start i zamknięcie miesiąca</h3><p>Budżet na początek, plan kontra wykonanie na koniec.</p></div>
+						<div class="dj-counts__item" data-dp-reveal><div class="dj-counts__n" data-dp-count>2×</div><h3 class="dj-counts__t">Dzień 0 i dzień 90</h3><p>Te same liczby zapisane na starcie i na końcu.</p></div>
 					</div>
 	</div>
 </section>
@@ -208,26 +213,16 @@
 
 		<div class="dj-gallery" data-dj-gallery data-dp-reveal>
 						<div class="dj-gallery__panel" id="dj-spread-0" role="tabpanel" aria-labelledby="dj-tab-0">
-				<div class="dj-spread"><img src="assets/img/dziennik/rozkladowka-dzien-1600.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-dzien-800.webp?ver=1796418087 800w, assets/img/dziennik/rozkladowka-dzien-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Rozkładówka: Rozkładówka dnia" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="1134"></div>
+				<div class="dj-spread"><img src="assets/img/dziennik/rozkladowka-dzien-0-1600.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-dzien-0-800.webp?ver=1796418087 800w, assets/img/dziennik/rozkladowka-dzien-0-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Rozkładówka: Punkt wyjścia" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="1134"></div>
 				<div class="dj-gallery__info">
-					<p class="dp-label">Środek · 90 razy</p>
-					<h3 class="dj-gallery__title">Rozkładówka dnia</h3>
-					<p class="dj-gallery__desc">Serce dziennika. Rano plan, wieczorem liczby.</p>
+					<p class="dp-label">Dzień 0</p>
+					<h3 class="dj-gallery__title">Punkt wyjścia</h3>
+					<p class="dj-gallery__desc">Zanim zaczniesz, zapisujesz, gdzie jesteś. Wrócisz do tych liczb za 90 dni.</p>
 					<ul class="dj-bullets">
-						<li>Trzy priorytety i plan dnia</li><li>Wydatki planowane i nieplanowane</li><li>Dwa zdania podsumowania</li><li>Zasada: dotrzymana albo nie</li>					</ul>
+						<li>Oszczędności, inwestycje, zobowiązania</li><li>Wpływy i wydatki</li><li>Ocena kontroli nad pieniędzmi</li><li>Jeden cel, który da się sprawdzić</li>					</ul>
 				</div>
 			</div>
 						<div class="dj-gallery__panel" id="dj-spread-1" role="tabpanel" aria-labelledby="dj-tab-1" hidden>
-				<div class="dj-spread"><img src="assets/img/dziennik/rozkladowka-tydzien-1600.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-tydzien-800.webp?ver=1796418087 800w, assets/img/dziennik/rozkladowka-tydzien-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Rozkładówka: Podsumowanie tygodnia" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="1134"></div>
-				<div class="dj-gallery__info">
-					<p class="dp-label">Środek · 12 razy</p>
-					<h3 class="dj-gallery__title">Podsumowanie tygodnia</h3>
-					<p class="dj-gallery__desc">Co 7 dni liczby, wnioski i korekta kursu.</p>
-					<ul class="dj-bullets">
-						<li>Tydzień w liczbach</li><li>Co się udało, a co nie</li><li>Kontynuuję, zmieniam, rezygnuję</li><li>Jedna zasada na kolejny tydzień</li>					</ul>
-				</div>
-			</div>
-						<div class="dj-gallery__panel" id="dj-spread-2" role="tabpanel" aria-labelledby="dj-tab-2" hidden>
 				<div class="dj-spread"><img src="assets/img/dziennik/rozkladowka-start-miesiaca-1600.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-start-miesiaca-800.webp?ver=1796418087 800w, assets/img/dziennik/rozkladowka-start-miesiaca-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Rozkładówka: Start miesiąca" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="1134"></div>
 				<div class="dj-gallery__info">
 					<p class="dp-label">Środek · 3 razy</p>
@@ -235,6 +230,16 @@
 					<p class="dj-gallery__desc">Budżet na początek: wpływy, stałe wydatki i to, co zostaje.</p>
 					<ul class="dj-bullets">
 						<li>Moje finanse w tym miesiącu</li><li>Podział tego, co zostaje</li><li>Główny cel i pierwszy krok</li><li>Nowa zasada na miesiąc</li>					</ul>
+				</div>
+			</div>
+						<div class="dj-gallery__panel" id="dj-spread-2" role="tabpanel" aria-labelledby="dj-tab-2" hidden>
+				<div class="dj-spread"><img src="assets/img/dziennik/rozkladowka-tydzien-1600.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-tydzien-800.webp?ver=1796418087 800w, assets/img/dziennik/rozkladowka-tydzien-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Rozkładówka: Podsumowanie tygodnia" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="1134"></div>
+				<div class="dj-gallery__info">
+					<p class="dp-label">Środek · 12 razy</p>
+					<h3 class="dj-gallery__title">Podsumowanie tygodnia</h3>
+					<p class="dj-gallery__desc">Co 7 dni liczby, wnioski i korekta kursu.</p>
+					<ul class="dj-bullets">
+						<li>Tydzień w liczbach</li><li>Co się udało, a co nie</li><li>Kontynuuję, zmieniam, rezygnuję</li><li>Jedna zasada na kolejny tydzień</li>					</ul>
 				</div>
 			</div>
 						<div class="dj-gallery__panel" id="dj-spread-3" role="tabpanel" aria-labelledby="dj-tab-3" hidden>
@@ -248,26 +253,6 @@
 				</div>
 			</div>
 						<div class="dj-gallery__panel" id="dj-spread-4" role="tabpanel" aria-labelledby="dj-tab-4" hidden>
-				<div class="dj-spread"><img src="assets/img/dziennik/rozkladowka-90-monet-1600.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-90-monet-800.webp?ver=1796418087 800w, assets/img/dziennik/rozkladowka-90-monet-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Rozkładówka: 90 monet i stałe płatności" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="1134"></div>
-				<div class="dj-gallery__info">
-					<p class="dp-label">Na początku</p>
-					<h3 class="dj-gallery__title">90 monet i stałe płatności</h3>
-					<p class="dj-gallery__desc">Cały postęp na jednej stronie, a obok terminy, które wracają co miesiąc.</p>
-					<ul class="dj-bullets">
-						<li>Dzień zamknięty, moneta zamalowana</li><li>Mocniejsza moneta co 30 dni</li><li>Najdłuższa seria dni bez przerwy</li><li>Stałe płatności zamiast kalendarza z datami</li>					</ul>
-				</div>
-			</div>
-						<div class="dj-gallery__panel" id="dj-spread-5" role="tabpanel" aria-labelledby="dj-tab-5" hidden>
-				<div class="dj-spread"><img src="assets/img/dziennik/rozkladowka-dzien-0-1600.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-dzien-0-800.webp?ver=1796418087 800w, assets/img/dziennik/rozkladowka-dzien-0-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Rozkładówka: Punkt wyjścia" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="1134"></div>
-				<div class="dj-gallery__info">
-					<p class="dp-label">Dzień 0</p>
-					<h3 class="dj-gallery__title">Punkt wyjścia</h3>
-					<p class="dj-gallery__desc">Zanim zaczniesz, zapisujesz, gdzie jesteś. Wrócisz do tych liczb za 90 dni.</p>
-					<ul class="dj-bullets">
-						<li>Oszczędności, inwestycje, zobowiązania</li><li>Wpływy i wydatki</li><li>Ocena kontroli nad pieniędzmi</li><li>Jeden cel, który da się sprawdzić</li>					</ul>
-				</div>
-			</div>
-						<div class="dj-gallery__panel" id="dj-spread-6" role="tabpanel" aria-labelledby="dj-tab-6" hidden>
 				<div class="dj-spread"><img src="assets/img/dziennik/rozkladowka-dzien-90-1600.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-dzien-90-800.webp?ver=1796418087 800w, assets/img/dziennik/rozkladowka-dzien-90-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Rozkładówka: 90 dni później" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="1134"></div>
 				<div class="dj-gallery__info">
 					<p class="dp-label">Dzień 90</p>
@@ -277,41 +262,22 @@
 						<li>Dzień 0 i dzień 90 obok siebie</li><li>Największa zmiana</li><li>Nawyk, który zostaje</li><li>Mój następny krok</li>					</ul>
 				</div>
 			</div>
-						<div class="dj-gallery__panel" id="dj-spread-7" role="tabpanel" aria-labelledby="dj-tab-7" hidden>
-				<div class="dj-spread"><img src="assets/img/dziennik/rozkladowka-wstep-1600.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-wstep-800.webp?ver=1796418087 800w, assets/img/dziennik/rozkladowka-wstep-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Rozkładówka: System zawsze wygrywa" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="1134"></div>
-				<div class="dj-gallery__info">
-					<p class="dp-label">Wstęp</p>
-					<h3 class="dj-gallery__title">System zawsze wygrywa</h3>
-					<p class="dj-gallery__desc">Dziennik mówi głosem Pawła od pierwszej do ostatniej strony.</p>
-					<ul class="dj-bullets">
-						<li>Wstęp od autora</li><li>Myśl przewodnia na każdej rozkładówce</li><li>Zakończenie „90 dni za Tobą”</li><li>Strony na notatki</li>					</ul>
-				</div>
-			</div>
 			
 			<div class="dj-thumbs" role="tablist" aria-label="Rozkładówki">
 								<a class="dj-thumbs__item" id="dj-tab-0" role="tab" href="#dj-spread-0" aria-controls="dj-spread-0" aria-selected="true">
-					<img src="assets/img/dziennik/rozkladowka-dzien-800.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-dzien-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" width="800" height="567">					<span>Rozkładówka dnia</span>
+					<img src="assets/img/dziennik/rozkladowka-dzien-0-800.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-dzien-0-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" width="800" height="567">					<span>Punkt wyjścia</span>
 				</a>
 								<a class="dj-thumbs__item" id="dj-tab-1" role="tab" href="#dj-spread-1" aria-controls="dj-spread-1" aria-selected="false">
-					<img src="assets/img/dziennik/rozkladowka-tydzien-800.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-tydzien-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" width="800" height="567">					<span>Podsumowanie tygodnia</span>
+					<img src="assets/img/dziennik/rozkladowka-start-miesiaca-800.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-start-miesiaca-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" width="800" height="567">					<span>Start miesiąca</span>
 				</a>
 								<a class="dj-thumbs__item" id="dj-tab-2" role="tab" href="#dj-spread-2" aria-controls="dj-spread-2" aria-selected="false">
-					<img src="assets/img/dziennik/rozkladowka-start-miesiaca-800.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-start-miesiaca-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" width="800" height="567">					<span>Start miesiąca</span>
+					<img src="assets/img/dziennik/rozkladowka-tydzien-800.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-tydzien-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" width="800" height="567">					<span>Podsumowanie tygodnia</span>
 				</a>
 								<a class="dj-thumbs__item" id="dj-tab-3" role="tab" href="#dj-spread-3" aria-controls="dj-spread-3" aria-selected="false">
 					<img src="assets/img/dziennik/rozkladowka-zamkniecie-miesiaca-800.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-zamkniecie-miesiaca-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" width="800" height="567">					<span>Zamknięcie miesiąca</span>
 				</a>
 								<a class="dj-thumbs__item" id="dj-tab-4" role="tab" href="#dj-spread-4" aria-controls="dj-spread-4" aria-selected="false">
-					<img src="assets/img/dziennik/rozkladowka-90-monet-800.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-90-monet-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" width="800" height="567">					<span>90 monet i stałe płatności</span>
-				</a>
-								<a class="dj-thumbs__item" id="dj-tab-5" role="tab" href="#dj-spread-5" aria-controls="dj-spread-5" aria-selected="false">
-					<img src="assets/img/dziennik/rozkladowka-dzien-0-800.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-dzien-0-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" width="800" height="567">					<span>Punkt wyjścia</span>
-				</a>
-								<a class="dj-thumbs__item" id="dj-tab-6" role="tab" href="#dj-spread-6" aria-controls="dj-spread-6" aria-selected="false">
 					<img src="assets/img/dziennik/rozkladowka-dzien-90-800.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-dzien-90-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" width="800" height="567">					<span>90 dni później</span>
-				</a>
-								<a class="dj-thumbs__item" id="dj-tab-7" role="tab" href="#dj-spread-7" aria-controls="dj-spread-7" aria-selected="false">
-					<img src="assets/img/dziennik/rozkladowka-wstep-800.webp?ver=1796418087" srcset="assets/img/dziennik/rozkladowka-wstep-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" width="800" height="567">					<span>System zawsze wygrywa</span>
 				</a>
 							</div>
 		</div>
@@ -334,16 +300,17 @@
 	</div>
 </section>
 
-<section class="dj-section dj-deep dj-coin" aria-labelledby="dj-coin-title">
+<section class="dj-section dj-deep dj-coin" data-dp-comets aria-labelledby="dj-coin-title">
 	<div class="dp-container dj-split">
 		<div class="dj-split__side dj-coin__art" data-dp-reveal>
 			<span class="dj-coin__halo" aria-hidden="true"></span>
+			<div class="dj-coin__ring" aria-hidden="true"><span class="dp-comet dp-comet--ring"></span></div>
 			<img src="assets/img/dziennik/moneta-90.webp?ver=1796418087" loading="lazy" decoding="async" alt="Złoty pierścień z liczbą 90 i 90 ząbkami" width="720" height="720">		</div>
 		<div class="dj-split__main" data-dp-reveal>
 			<p class="dp-label">Motyw przewodni</p>
 			<h2 id="dj-coin-title" class="dp-h2">90 ząbków. <span class="dp-em">90 dni.</span></h2>
 			<p class="dp-lead dj-coin__lead">Pierścień na okładce pochodzi z monety w logo Dla Pieniędzy. Ma 90 ząbków, po jednym na każdy dzień. W środku wraca jako 90 monet: każdy zamknięty dzień to jedna zamalowana moneta.</p>
-			<div class="dj-coins" aria-hidden="true">
+			<div class="dj-coins" data-dj-coins aria-hidden="true">
 				<span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on is-strong"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-strong"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="is-strong"></span>			</div>
 			<p class="dj-note">Cały postęp na jednej stronie. Co 30 dni mocniejsza moneta.</p>
 		</div>
@@ -438,14 +405,14 @@
 <section id="zamow" class="dj-section dj-paper dj-buy" aria-labelledby="dj-buy-title">
 	<div class="dp-container dj-buy__grid">
 		<div class="dj-buy__media" data-dj-shots>
-						<div class="dj-buy__shot" id="dj-shot-0"><img src="assets/img/dziennik/zdjecie-okladka-1600.webp?ver=1796418087" srcset="assets/img/dziennik/zdjecie-okladka-800.webp?ver=1796418087 800w, assets/img/dziennik/zdjecie-okladka-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Dziennik, okładka" sizes="(max-width: 960px) 100vw, 680px"></div>
-						<div class="dj-buy__shot" id="dj-shot-1" hidden><img src="assets/img/dziennik/zdjecie-lezacy-1600.webp?ver=1796418087" srcset="assets/img/dziennik/zdjecie-lezacy-800.webp?ver=1796418087 800w, assets/img/dziennik/zdjecie-lezacy-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Dziennik leżący, widać brzeg kartek i tasiemki" sizes="(max-width: 960px) 100vw, 680px"></div>
-						<div class="dj-buy__shot" id="dj-shot-2" hidden><img src="assets/img/dziennik/zdjecie-przod-tyl-1600.webp?ver=1796418087" srcset="assets/img/dziennik/zdjecie-przod-tyl-800.webp?ver=1796418087 800w, assets/img/dziennik/zdjecie-przod-tyl-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Przód i tył okładki" sizes="(max-width: 960px) 100vw, 680px"></div>
+						<div class="dj-buy__shot" id="dj-shot-0"><img src="assets/img/dziennik/zdjecie-przod-tyl-1600.webp?ver=1796418087" srcset="assets/img/dziennik/zdjecie-przod-tyl-800.webp?ver=1796418087 800w, assets/img/dziennik/zdjecie-przod-tyl-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Przód i tył okładki" sizes="(max-width: 960px) 100vw, 680px"></div>
+						<div class="dj-buy__shot" id="dj-shot-1" hidden><img src="assets/img/dziennik/zdjecie-okladka-1600.webp?ver=1796418087" srcset="assets/img/dziennik/zdjecie-okladka-800.webp?ver=1796418087 800w, assets/img/dziennik/zdjecie-okladka-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Dziennik, okładka" sizes="(max-width: 960px) 100vw, 680px"></div>
+						<div class="dj-buy__shot" id="dj-shot-2" hidden><img src="assets/img/dziennik/zdjecie-lezacy-1600.webp?ver=1796418087" srcset="assets/img/dziennik/zdjecie-lezacy-800.webp?ver=1796418087 800w, assets/img/dziennik/zdjecie-lezacy-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Dziennik leżący, widać brzeg kartek i tasiemki" sizes="(max-width: 960px) 100vw, 680px"></div>
 						<div class="dj-buy__shot" id="dj-shot-3" hidden><img src="assets/img/dziennik/zdjecie-otwarty-1600.webp?ver=1796418087" srcset="assets/img/dziennik/zdjecie-otwarty-800.webp?ver=1796418087 800w, assets/img/dziennik/zdjecie-otwarty-1600.webp?ver=1796418087 1600w" loading="lazy" decoding="async" alt="Otwarty dziennik z wyklejką i stroną tytułową" sizes="(max-width: 960px) 100vw, 680px"></div>
 						<div class="dj-buy__thumbs" role="group" aria-label="Zdjęcia dziennika">
-								<button class="dj-buy__thumb" type="button" data-dj-shot="0" aria-label="Dziennik, okładka" aria-pressed="true"><img src="assets/img/dziennik/zdjecie-okladka-800.webp?ver=1796418087" srcset="assets/img/dziennik/zdjecie-okladka-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" sizes="160px"></button>
-								<button class="dj-buy__thumb" type="button" data-dj-shot="1" aria-label="Dziennik leżący, widać brzeg kartek i tasiemki" aria-pressed="false"><img src="assets/img/dziennik/zdjecie-lezacy-800.webp?ver=1796418087" srcset="assets/img/dziennik/zdjecie-lezacy-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" sizes="160px"></button>
-								<button class="dj-buy__thumb" type="button" data-dj-shot="2" aria-label="Przód i tył okładki" aria-pressed="false"><img src="assets/img/dziennik/zdjecie-przod-tyl-800.webp?ver=1796418087" srcset="assets/img/dziennik/zdjecie-przod-tyl-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" sizes="160px"></button>
+								<button class="dj-buy__thumb" type="button" data-dj-shot="0" aria-label="Przód i tył okładki" aria-pressed="true"><img src="assets/img/dziennik/zdjecie-przod-tyl-800.webp?ver=1796418087" srcset="assets/img/dziennik/zdjecie-przod-tyl-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" sizes="160px"></button>
+								<button class="dj-buy__thumb" type="button" data-dj-shot="1" aria-label="Dziennik, okładka" aria-pressed="false"><img src="assets/img/dziennik/zdjecie-okladka-800.webp?ver=1796418087" srcset="assets/img/dziennik/zdjecie-okladka-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" sizes="160px"></button>
+								<button class="dj-buy__thumb" type="button" data-dj-shot="2" aria-label="Dziennik leżący, widać brzeg kartek i tasiemki" aria-pressed="false"><img src="assets/img/dziennik/zdjecie-lezacy-800.webp?ver=1796418087" srcset="assets/img/dziennik/zdjecie-lezacy-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" sizes="160px"></button>
 								<button class="dj-buy__thumb" type="button" data-dj-shot="3" aria-label="Otwarty dziennik z wyklejką i stroną tytułową" aria-pressed="false"><img src="assets/img/dziennik/zdjecie-otwarty-800.webp?ver=1796418087" srcset="assets/img/dziennik/zdjecie-otwarty-800.webp?ver=1796418087 800w" loading="lazy" decoding="async" alt="" sizes="160px"></button>
 							</div>
 		</div>

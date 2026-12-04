@@ -1,6 +1,6 @@
 /* Dla Pieniędzy: journal.js
    Podstrona dziennika: galeria rozkładówek, zdjęcia w boksie zamówienia, liczba sztuk,
-   pasek zamówienia i pionowa nawigacja sekcji. Bez JS strona jest w pełni czytelna. */
+   pasek zamówienia, pionowa nawigacja sekcji i animacje przy przewijaniu. Bez JS strona jest w pełni czytelna. */
 
 // Galeria rozkładówek: zakładki (strzałki w lewo/prawo przełączają miniatury).
 document.querySelectorAll('[data-dj-gallery]').forEach((gallery) => {
@@ -117,6 +117,40 @@ if (bar || rail) {
   }, { passive: true });
   window.addEventListener('resize', update);
   update();
+}
+
+// Animacje przy przewijaniu (bez JS i przy ograniczonym ruchu wszystko jest od razu widoczne).
+const djMotion = !document.documentElement.classList.contains('dp-reduced-motion') && 'IntersectionObserver' in window;
+const onEnter = (el, fn, margin = '0px 0px -18% 0px') => {
+  const io = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    fn();
+  }, { rootMargin: margin, threshold: 0.2 });
+  io.observe(el);
+};
+
+if (djMotion) {
+  // Metoda: kroki zapalają się po kolei, złota linia biegnie pod każdym aż do „Koryguj”.
+  document.querySelectorAll('[data-dj-steps]').forEach((list) => {
+    const items = [...list.children];
+    list.classList.add('dj-steps--armed');
+    onEnter(list, () => items.forEach((li, i) => window.setTimeout(() => li.classList.add('is-lit'), 250 + i * 420)));
+  });
+
+  // Rytm: kreski osi rosną dzień po dniu.
+  document.querySelectorAll('[data-dj-ticks]').forEach((ticks) => {
+    [...ticks.children].forEach((t, i) => t.style.setProperty('--i', i));
+    ticks.classList.add('dj-axis__ticks--armed');
+    onEnter(ticks, () => window.requestAnimationFrame(() => ticks.classList.add('is-in')));
+  });
+
+  // Moneta: zamalowane monety pojawiają się jedna po drugiej.
+  document.querySelectorAll('[data-dj-coins]').forEach((coins) => {
+    [...coins.querySelectorAll('.is-on')].forEach((c, i) => c.style.setProperty('--i', i));
+    coins.classList.add('dj-coins--armed');
+    onEnter(coins, () => window.requestAnimationFrame(() => coins.classList.add('is-in')));
+  });
 }
 
 // Formularz listy w prototypie nie wysyła danych (w WordPressie podmienia go akcja dj_waitlist_form).
