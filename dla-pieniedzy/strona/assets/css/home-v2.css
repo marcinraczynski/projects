@@ -327,7 +327,7 @@
 }
 .dp-close__rings span {
   position: absolute;
-  top: -380px;
+  top: -456px;
   left: 50%;
   width: 760px;
   height: 760px;
@@ -337,7 +337,7 @@
   pointer-events: none;
 }
 .dp-close__rings span + span {
-  top: -300px;
+  top: -376px;
   width: 600px;
   height: 600px;
   margin-left: -300px;
@@ -355,6 +355,10 @@
   height: 72px;
 }
 .dp-close .dp-signup { margin-top: 64px; }
+/* Mniej pustego miejsca nad sygnetem (było 180 px) */
+.dp-close { padding-top: 104px; }
+@media (max-width: 900px) { .dp-close { padding-top: 88px; } }
+@media (max-width: 600px) { .dp-close { padding-top: 72px; } }
 
 .dp-faq {
   margin-top: 112px;
