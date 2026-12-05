@@ -669,3 +669,13 @@
 .dj-thumbs__item:hover img { transform: scale(1.05); }
 .dj-gallery__panel:not([hidden]) { animation: dj-fade-in .6s var(--dp-ease) both; }
 @keyframes dj-fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Telefon: linia pod polem e-mail, przycisk pod linią (wcześniej przycisk zawijał się nad linię
+   i pole nie wyglądało jak miejsce do wpisania adresu). */
+@media (max-width: 600px) {
+  .dp-page .dp-nl-form__row { gap: 16px; padding-bottom: 0; border-bottom: 0; }
+  .dp-page .dp-nl-form__input { flex: 1 1 100%; border-bottom: 1px solid rgba(241, 235, 224, .4); transition: border-color .3s ease; }
+  .dp-page .dp-nl-form__input:focus { border-bottom-color: var(--dp-accent); }
+  .dp-page .dj-paper .dp-nl-form__input { border-bottom-color: rgba(17, 24, 39, .35); }
+  .dp-page .dj-paper .dp-nl-form__input:focus { border-bottom-color: var(--dj-paper-gold); }
+}
