@@ -280,7 +280,9 @@
 .dj-pair p:not(.dp-label) { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: var(--dp-ink-warm); }
 
 .dj-coin__art { position: relative; display: flex; justify-content: center; }
-.dj-coin__art img { position: relative; display: block; width: min(100%, 440px); height: auto; }
+.dj-coin__coin { position: relative; width: min(100%, 440px); }
+.dj-coin__coin img { display: block; width: 100%; height: auto; }
+.dj-coin__face { position: absolute; inset: 0; }
 .dj-coin__halo { position: absolute; left: 50%; top: 50%; width: min(120%, 530px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(198,160,106,.16), rgba(198,160,106,0) 65%); }
 .dj-coin__ring { position: absolute; left: 50%; top: 50%; width: min(112%, 500px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid rgba(198,160,106,.16); pointer-events: none; }
 .dj-coin__ring .dp-comet { --from: 230deg; --sweep: 150deg; --dur: 13s; --delay: .6s; }
@@ -554,7 +556,7 @@
   .dj-spread::after { inset: 5px; }
   .dj-pair { grid-template-columns: 1fr; }
   .dj-pair > div + div { padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--dp-hairline); margin-top: 20px; }
-  .dj-coin__art img { width: min(100%, 280px); }
+  .dj-coin__coin { width: min(100%, 280px); }
   .dj-coins { gap: 8px; }
   .dj-coins span { width: 22px; height: 22px; }
   .dj-spec { margin-top: 72px; }
@@ -608,7 +610,7 @@
 
 /* Moneta: pierścień powoli się obraca, monety zamalowują się po kolei */
 @media (prefers-reduced-motion: no-preference) {
-  .dj-coin__art img { animation: dj-spin 120s linear infinite; }
+  .dj-coin__teeth { animation: dj-spin 120s linear infinite; }
   .dj-coin__ring { animation: dj-pulse-ring 14s ease-in-out infinite; }
 }
 @keyframes dj-pulse-ring { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 50% { transform: translate(-50%, -50%) scale(1.04); opacity: .6; } }
