@@ -27,6 +27,9 @@
 }
 .dj-book__in > div { position: absolute; overflow: hidden; }
 .dj-book__in img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* Grzbiet pokazany w całości (symbol i napis); wąskie pasy po bokach mają kolor okleiny. */
+.dj-book__s { background: #0F1527; }
+.dj-book__s img { object-fit: contain; }
 .dj-book__f { inset: 0; transform: translateZ(calc(var(--w) * .08)); border-radius: 0 4px 4px 0; }
 .dj-book__b { inset: 0; transform: rotateY(180deg) translateZ(calc(var(--w) * .08)); border-radius: 0 4px 4px 0; }
 .dj-book__f::after,
