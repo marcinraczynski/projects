@@ -1,0 +1,54 @@
+/* ==========================================================================
+   Dla Pieniędzy: book.css
+   Wspólne dla podstrony dziennika i zwiastuna na stronie głównej:
+   kolory „papieru” dziennika i książka 3D zbudowana w CSS (dj_book() w inc/journal.php).
+   ========================================================================== */
+
+:root {
+  --dj-paper: #F0EADE;
+  --dj-paper-ink: #111827;
+  --dj-paper-body: #3E4148;
+  --dj-paper-muted: #4A4D54;
+  --dj-paper-gold: #9A7440;
+  --dj-paper-em: #8A6A35;
+  --dj-paper-line: rgba(17, 24, 39, .14);
+  --dj-pad: clamp(96px, 11vw, 160px);
+}
+
+/* ---------- Książka 3D (CSS) ---------- */
+
+.dj-book { position: relative; perspective: 2400px; display: flex; justify-content: center; }
+.dj-book__in {
+  position: relative;
+  width: var(--w);
+  height: calc(var(--w) * 1.42);
+  transform-style: preserve-3d;
+  transform: rotateY(var(--ry));
+}
+.dj-book__in > div { position: absolute; overflow: hidden; }
+.dj-book__in img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.dj-book__f { inset: 0; transform: translateZ(calc(var(--w) * .08)); border-radius: 0 4px 4px 0; }
+.dj-book__b { inset: 0; transform: rotateY(180deg) translateZ(calc(var(--w) * .08)); border-radius: 0 4px 4px 0; }
+.dj-book__f::after,
+.dj-book__b::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(255,255,255,.07), rgba(255,255,255,0) 35%, rgba(0,0,0,.18)); pointer-events: none; }
+.dj-book__s { top: 0; height: 100%; left: calc(var(--w) * .42); width: calc(var(--w) * .16); transform: rotateY(-90deg) translateZ(calc(var(--w) * .5)); }
+.dj-book__s::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.05) 50%, rgba(0,0,0,.35)); pointer-events: none; }
+.dj-book__p { top: 1.6%; height: 96.8%; left: calc(var(--w) * .43); width: calc(var(--w) * .14); transform: rotateY(90deg) translateZ(calc(var(--w) * .5 - 5px)); background: repeating-linear-gradient(90deg, #EFE7D6 0 2px, #DDD3BF 2px 3px); }
+.dj-book__pb,
+.dj-book__pt { left: 0; width: 97%; top: calc(var(--w) * .64); height: calc(var(--w) * .14); background: repeating-linear-gradient(0deg, #EFE7D6 0 2px, #DDD3BF 2px 3px); }
+.dj-book__pb { transform: rotateX(-90deg) translateZ(calc(var(--w) * .71 - 5px)); }
+.dj-book__pt { transform: rotateX(90deg) translateZ(calc(var(--w) * .71 - 5px)); }
+.dj-book__sh { position: absolute; left: 50%; bottom: -34px; width: calc(var(--w) * 1.25); height: 46px; margin-left: calc(var(--w) * -.625); border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0,0,0,.55), rgba(0,0,0,0) 70%); filter: blur(6px); }
+.dj-book--soft .dj-book__sh { opacity: .5; }
+
+/* Leżąca na stole */
+.dj-book--lie { margin: -80px 0 -60px; }
+.dj-book--lie .dj-book__in { transform: rotateX(58deg) rotateZ(-32deg); }
+.dj-book--lie .dj-book__sh { display: none; }
+.dj-book--lie .dj-book__cs { inset: -1%; background: rgba(0,0,0,.55); filter: blur(16px); transform: translateZ(calc(var(--w) * -.08 - 2px)) translate(22px, 26px); }
+.dj-book--lie .dj-book__cs--2 { inset: 0; background: rgba(0,0,0,.75); filter: blur(3px); transform: translateZ(calc(var(--w) * -.08 - 1px)) translate(3px, 5px); }
+
+@keyframes dj-turn { 0%, 100% { transform: rotateY(var(--ry)); } 50% { transform: rotateY(calc(var(--ry) - 16deg)); } }
+@media (prefers-reduced-motion: no-preference) {
+  .dj-book--turn .dj-book__in { animation: dj-turn 14s ease-in-out infinite; }
+}

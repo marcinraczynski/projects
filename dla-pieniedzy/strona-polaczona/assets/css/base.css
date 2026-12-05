@@ -1,0 +1,720 @@
+/* ==========================================================================
+   Dla Pieniędzy: base.css
+   Tokeny marki, fonty, reset w obrębie .dp-page, wspólne komponenty
+   (etykiety, nagłówki, przyciski, linki), nagłówek i stopka strony.
+   ========================================================================== */
+
+/* ---------- Fonty (lokalnie, bez Google Fonts) ----------
+   Podzbiory: łacina podstawowa, Latin Extended-A (polskie znaki) i interpunkcja.
+   Inter Tight jako jeden plik zmienny z grubościami 300–600. Licencja: fonts/OFL-*.txt. */
+
+@font-face {
+  font-family: "DM Serif Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/dm-serif-display-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Serif Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/dm-serif-display-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url("../fonts/inter-tight-variable.woff2") format("woff2");
+}
+
+/* ---------- Tokeny (design/tokens.json, motyw ciemny) ---------- */
+
+:root {
+  --dp-bg: #0E1626;
+  --dp-bg-deep: #0A111D;
+  --dp-surface: #111C2E;
+  --dp-hairline: #22304A;
+  --dp-ink: #F1EBE0;
+  --dp-ink-soft: #E4DFD4;      /* teksty filarów i listy korzyści */
+  --dp-ink-warm: #D9D3C6;      /* pasek ogłoszeń, podpisy kroków */
+  --dp-ink-body: #B9C0CB;      /* akapity wprowadzające */
+  --dp-ink-nav: #C8CDD6;       /* linki nawigacji */
+  --dp-ink-muted: #9AA3B2;
+  --dp-accent: #C6A06A;
+  --dp-accent-hover: #E3C68F;
+  --dp-on-accent: #0E1626;
+
+  --dp-gold-a18: rgba(198, 160, 106, .18);
+  --dp-gold-a45: rgba(198, 160, 106, .45);
+  --dp-gold-a70: rgba(198, 160, 106, .7);
+  --dp-line-ink: rgba(241, 235, 224, .3);
+
+  --dp-font-display: "DM Serif Display", Georgia, serif;
+  --dp-font-sans: "Inter Tight", system-ui, sans-serif;
+
+  --dp-radius-pill: 999px;
+  --dp-ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* Marginesy boczne: szerokie (nagłówek, hero, stopka) i treściowe (sekcje) */
+  --dp-gutter-wide: clamp(16px, 4vw, 64px);
+  --dp-gutter: clamp(24px, 6vw, 96px);
+  --dp-max-wide: 1360px;
+  --dp-max: 1200px;
+
+  /* Nagłówek: odstęp nad paskiem, wysokość paska i logo */
+  --dp-header-pad: 28px;
+  --dp-bar-h: 46px;
+  --dp-logo-h: 46px;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --dp-gutter-wide: 16px;
+    --dp-gutter: 16px;
+    --dp-header-pad: 14px;
+    --dp-bar-h: 44px;
+    --dp-logo-h: 38px;
+  }
+}
+
+/* ---------- Reset w obrębie strony ---------- */
+
+body.dp-body {
+  margin: 0;
+  background: var(--dp-bg);
+}
+
+.dp-page {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  overflow: clip; /* clip nie psuje position: sticky, hidden zostaje dla starszych przeglądarek */
+  background: var(--dp-bg);
+  color: var(--dp-ink);
+  font-family: var(--dp-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.dp-page *,
+.dp-page *::before,
+.dp-page *::after {
+  box-sizing: border-box;
+}
+
+/* :where() zeruje specyficzność, żeby klasy komponentów (np. .dp-deco) mogły to nadpisać */
+:where(.dp-page) img,
+:where(.dp-page) svg {
+  max-width: 100%;
+}
+.dp-deco { max-width: none; }
+
+:where(.dp-page) a { color: var(--dp-accent); }
+:where(.dp-page) a:where(:hover) { color: var(--dp-accent-hover); }
+
+.dp-page :focus-visible {
+  outline: 2px solid var(--dp-accent);
+  outline-offset: 3px;
+}
+
+.dp-skip {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 12px 20px;
+  background: var(--dp-accent);
+  color: var(--dp-on-accent);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.dp-skip:focus { top: 16px; }
+
+.dp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Typografia wspólna ---------- */
+
+.dp-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--dp-accent);
+}
+.dp-label--muted { color: var(--dp-ink-muted); }
+
+.dp-h2 {
+  margin: 22px 0 0;
+  font-family: var(--dp-font-display);
+  font-weight: 400;
+  font-size: clamp(44px, 5vw, 68px);
+  line-height: 1.02;
+}
+
+.dp-em {
+  font-style: italic;
+  color: var(--dp-accent);
+}
+
+.dp-lead {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--dp-ink-body);
+}
+
+/* ---------- Przyciski ---------- */
+
+.dp-btn,
+.dp-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: var(--dp-radius-pill);
+  font-family: inherit;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dp-btn {
+  min-height: 54px;
+  padding: 0 30px;
+  border: 0;
+  background: var(--dp-accent);
+  color: var(--dp-on-accent);
+  font-weight: 500;
+  transition: background .3s ease;
+}
+.dp-btn:hover { background: var(--dp-accent-hover); }
+.dp-btn--lg { min-height: 56px; padding: 0 32px; }
+.dp-btn--block { display: flex; justify-content: center; padding: 0; }
+
+.dp-ghost {
+  min-height: 54px;
+  padding: 0 26px;
+  border: 1px solid var(--dp-line-ink);
+  background: transparent;
+  color: var(--dp-ink);
+  transition: border-color .3s ease, background .3s ease;
+}
+.dp-ghost:hover {
+  border-color: var(--dp-accent);
+  background: rgba(198, 160, 106, .06);
+}
+
+.dp-btn svg,
+.dp-ghost svg {
+  flex: none;
+  transition: transform .35s var(--dp-ease);
+}
+.dp-btn:hover svg,
+.dp-ghost:hover svg { transform: translateX(4px); }
+
+/* Linki tekstowe w nawigacji i stopce: podkreślenie wysuwa się od lewej */
+.dp-nav-link,
+.dp-link {
+  position: relative;
+  text-decoration: none;
+}
+.dp-nav-link {
+  color: var(--dp-ink-nav);
+  transition: color .2s ease;
+}
+.dp-nav-link:hover { color: #FFFFFF; }
+
+.dp-nav-link::after,
+.dp-link::after,
+.dp-announce__more::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .35s var(--dp-ease);
+  pointer-events: none;
+}
+.dp-nav-link:hover::after,
+.dp-nav-link:focus-visible::after,
+.dp-link:hover::after,
+.dp-link:focus-visible::after,
+.dp-announce:hover .dp-announce__more::after,
+.dp-announce:focus-visible .dp-announce__more::after { transform: scaleX(1); }
+
+/* Link w tekście ma stałe, delikatne podkreślenie, a na nim wysuwa się pełne */
+.dp-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  opacity: .35;
+  pointer-events: none;
+}
+
+/* ---------- Pasek ogłoszeń ---------- */
+
+.dp-announce {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: var(--dp-surface);
+  border-bottom: 1px solid rgba(198, 160, 106, .2);
+  color: var(--dp-ink-warm);
+  font-size: 13px;
+  text-decoration: none;
+}
+.dp-announce__tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--dp-accent);
+}
+.dp-announce__more {
+  position: relative;
+  color: var(--dp-accent);
+}
+
+/* ---------- Nagłówek strony ---------- */
+
+/* Nagłówek leży nad hero (ujemny margines), a z JS przykleja się u góry.
+   Wysokość = odstęp górny + pasek + 14 px dołu (desktop: 28 + 46 + 14).
+   Po przewinięciu przesuwa się w górę tak, że pasek ma po 14 px z obu stron. */
+.dp-header {
+  position: relative;
+  z-index: 50;
+  margin-bottom: calc(-1 * (var(--dp-header-pad) + var(--dp-bar-h) + 14px));
+  padding: var(--dp-header-pad) var(--dp-gutter-wide) 14px;
+  transition: transform .4s var(--dp-ease);
+}
+.dp-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 22, 38, .92);
+  border-bottom: 1px solid var(--dp-hairline);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+.dp-js .dp-header {
+  position: sticky;
+  top: 0;
+}
+/* Zalogowany w WordPressie: menu zatrzymuje się pod paskiem admina (na telefonie pasek nie jest przyklejony) */
+@media (min-width: 601px) {
+  .admin-bar.dp-body .dp-header { top: var(--wp-admin--admin-bar--height, 32px); }
+}
+.dp-header.is-scrolled { transform: translateY(calc(14px - var(--dp-header-pad))); }
+.dp-header.is-scrolled::before { opacity: 1; }
+
+/* Kotwice nie chowają się pod nagłówkiem */
+.dp-page [id] { scroll-margin-top: calc(var(--dp-bar-h) + 28px); }
+
+/* Płynne przewijanie do sekcji po kliknięciu w menu (wyłączone przy ograniczonym ruchu). */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+.dp-header__bar {
+  position: relative;
+  max-width: var(--dp-max-wide);
+  min-height: var(--dp-bar-h);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.dp-header__logo {
+  display: flex;
+  align-items: center;
+}
+.dp-header__logo img {
+  display: block;
+  height: var(--dp-logo-h);
+  width: auto;
+}
+
+.dp-header__menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 34px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+.dp-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dp-header__cta {
+  min-height: 44px;
+  padding: 0 22px;
+  border-color: rgba(241, 235, 224, .28);
+  font-size: 14px;
+}
+
+/* Przycisk menu (hamburger / zamknij) */
+.dp-burger {
+  display: none;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(241, 235, 224, .28);
+  border-radius: var(--dp-radius-pill);
+  background: transparent;
+  color: var(--dp-ink);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color .3s ease, background .3s ease;
+}
+.dp-burger:hover {
+  border-color: var(--dp-accent);
+  background: rgba(198, 160, 106, .06);
+}
+.dp-burger__lines,
+.dp-burger__lines::before {
+  display: block;
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+}
+.dp-burger__lines {
+  position: relative;
+  transform: translateY(-3px);
+}
+.dp-burger__lines::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+}
+.dp-burger--close .dp-burger__lines { transform: rotate(45deg); }
+.dp-burger--close .dp-burger__lines::before { top: 0; transform: rotate(-90deg); }
+
+/* Panel menu mobilnego (popover w górnej warstwie) */
+.dp-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0 var(--dp-gutter-wide) 32px;
+  border: 0;
+  overflow-y: auto;
+  background: var(--dp-bg);
+  color: var(--dp-ink);
+  font-family: var(--dp-font-sans);
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity .3s ease, transform .4s var(--dp-ease), overlay .4s allow-discrete, display .4s allow-discrete;
+}
+.dp-menu:popover-open {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .dp-menu:popover-open { opacity: 0; transform: translateY(-12px); }
+}
+.dp-menu::backdrop { background: transparent; }
+html:has(.dp-menu:popover-open) { overflow: hidden; }
+
+/* Wejście menu animacją klatkową: działa także w Safari, gdzie przejście z @starting-style bywa pomijane */
+.dp-menu:popover-open { animation: dp-menu-in .45s var(--dp-ease) both; }
+.dp-menu:popover-open .dp-menu__list li { animation: dp-menu-item .5s var(--dp-ease) both; }
+.dp-menu:popover-open .dp-menu__list li:nth-child(2) { animation-delay: .05s; }
+.dp-menu:popover-open .dp-menu__list li:nth-child(3) { animation-delay: .1s; }
+.dp-menu:popover-open .dp-menu__list li:nth-child(4) { animation-delay: .15s; }
+.dp-menu:popover-open .dp-menu__list li:nth-child(5) { animation-delay: .2s; }
+.dp-menu:popover-open .dp-menu__list li:nth-child(n+6) { animation-delay: .25s; }
+.dp-menu:popover-open .dp-menu__footer { animation: dp-menu-item .5s .25s var(--dp-ease) both; }
+@keyframes dp-menu-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes dp-menu-item { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .dp-menu:popover-open,
+  .dp-menu:popover-open .dp-menu__list li,
+  .dp-menu:popover-open .dp-menu__footer { animation: none; }
+}
+
+.dp-menu__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--dp-bar-h);
+  margin-top: var(--dp-header-pad);
+}
+html:has(.dp-header.is-scrolled) .dp-menu__bar { margin-top: 14px; }
+.dp-menu__bar .dp-burger { display: inline-flex; }
+
+.dp-menu__nav { margin-top: 40px; }
+.dp-menu__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--dp-hairline);
+}
+.dp-menu__list li { border-bottom: 1px solid var(--dp-hairline); }
+.dp-menu__list a {
+  display: block;
+  padding: 18px 0;
+  font-family: var(--dp-font-display);
+  font-size: 32px;
+  line-height: 1.15;
+  color: var(--dp-ink);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.dp-menu__list a:hover { color: var(--dp-accent); }
+
+.dp-menu__footer {
+  margin-top: auto;
+  padding-top: 40px;
+}
+.dp-menu__footer .dp-btn { padding: 0 24px; }
+.dp-menu__note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--dp-ink-muted);
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .dp-header__menu { gap: 24px; }
+}
+
+@media (max-width: 960px) {
+  .dp-header__nav { display: none; }
+  .dp-burger { display: inline-flex; }
+}
+
+@media (max-width: 600px) {
+  .dp-header__cta { display: none; }
+}
+
+/* ---------- Stopka ---------- */
+
+.dp-footer {
+  position: relative;
+  background: var(--dp-bg);
+  border-top: 1px solid var(--dp-accent);
+  padding: 96px var(--dp-gutter-wide) 36px;
+}
+
+.dp-footer__inner {
+  max-width: var(--dp-max-wide);
+  margin: 0 auto;
+}
+
+.dp-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 48px;
+}
+
+.dp-footer__brand {
+  grid-column: span 2;
+  min-width: 0;
+}
+.dp-footer__brand img {
+  display: block;
+  height: 64px;
+  width: auto;
+}
+
+.dp-footer__about {
+  margin: 24px 0 0;
+  max-width: 360px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--dp-ink-muted);
+}
+
+.dp-social {
+  margin-top: 28px;
+  display: flex;
+  gap: 10px;
+}
+.dp-social__link {
+  display: inline-flex;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--dp-radius-pill);
+  border: 1px solid var(--dp-hairline);
+  align-items: center;
+  justify-content: center;
+  color: var(--dp-ink);
+  transition: border-color .3s ease, background .3s ease;
+}
+.dp-social__link:hover {
+  border-color: var(--dp-accent);
+  background: rgba(198, 160, 106, .08);
+  color: var(--dp-ink);
+}
+
+.dp-footer__heading {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--dp-accent);
+}
+
+.dp-footer__links {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.dp-footer__bottom {
+  margin-top: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--dp-ink-muted);
+}
+.dp-footer__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.dp-footer__disclaimer {
+  margin: 28px 0 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--dp-hairline);
+  border-bottom: 1px solid var(--dp-hairline);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--dp-ink-muted);
+}
+
+@media (max-width: 1100px) {
+  .dp-footer__grid { grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)); }
+  .dp-footer__brand { grid-column: auto; }
+}
+
+@media (max-width: 900px) {
+  .dp-footer { padding-top: 72px; }
+  .dp-footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
+  .dp-footer__brand { grid-column: 1 / -1; }
+  .dp-footer__bottom { margin-top: 48px; }
+}
+
+@media (max-width: 600px) {
+  .dp-footer { padding-top: 64px; }
+  .dp-footer__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .dp-footer__brand img { height: 52px; }
+  .dp-footer__bottom { flex-direction: column; }
+  .dp-announce { gap: 4px 10px; font-size: 12px; line-height: 1.45; text-align: center; }
+  .dp-announce__extra { display: none; }
+}
+
+/* ---------- Kometa na okręgu ----------
+   Świetlny punkt z ogonem przelatuje po obrysie okręgu, zapala się i gaśnie.
+   Element ma rozmiar okręgu; --from to kąt startu, --sweep to długość przelotu,
+   --dur i --delay ustawiają rytm. Tylko transform i opacity. */
+.dp-comet {
+  --from: 0deg;
+  --sweep: 150deg;
+  --dur: 12s;
+  --delay: 0s;
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: rotate(var(--from));
+  animation:
+    dp-comet-spin var(--dur) var(--delay) infinite,
+    dp-comet-fade var(--dur) var(--delay) infinite linear;
+}
+.dp-comet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(198, 160, 106, 0) 0deg, rgba(198, 160, 106, 0) 290deg, rgba(227, 198, 143, .9) 359deg, rgba(198, 160, 106, 0) 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1.4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1.4px));
+}
+.dp-comet::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: #F6E6C8;
+  box-shadow: 0 0 8px 2px rgba(198, 160, 106, .75), 0 0 22px 7px rgba(198, 160, 106, .25);
+}
+.dp-comet--ring { inset: -1px; }
+
+@keyframes dp-comet-spin {
+  0% { transform: rotate(var(--from)); animation-timing-function: cubic-bezier(.45, .05, .4, 1); }
+  42%, 100% { transform: rotate(calc(var(--from) + var(--sweep))); }
+}
+@keyframes dp-comet-fade {
+  0% { opacity: 0; }
+  9%, 28% { opacity: 1; }
+  42%, 100% { opacity: 0; }
+}
+
+/* ---------- Ograniczony ruch ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-page *,
+  .dp-page *::before,
+  .dp-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
