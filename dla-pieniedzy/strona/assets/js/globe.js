@@ -16,6 +16,7 @@ const START_LON = 32;                // na starcie Warszawa po lewej od środka 
 const PARALLAX = { x: 6, y: 4 };     // maks. przesunięcie za myszą (px)
 const PAD = 12;                      // zapas warstwy tła na paralaksę
 const GLOBE_OPACITY = 1;             // przygaszenie jest już w kolorach rysunku i w cieniu .dp-hero__shade
+const ARCS = { wide: 14, narrow: 8 }; // łuków naraz: komputer / telefon (v2.1.2: więcej, bo nie ma stałej siatki)
 
 // Węzły sieci [szerokość, długość]. Warszawa jest pierwsza i delikatnie wyróżniona.
 const CITIES = [
@@ -377,10 +378,10 @@ function initGlobe(host) {
 
     // Aktywne łuki: dorysowanie, przepływ punktów, wygaszenie.
     spawnTimer -= dt;
-    const target = w < 700 ? 4 : 7;
+    const target = w < 700 ? ARCS.narrow : ARCS.wide;
     if (spawnTimer <= 0 && arcs.length < target) {
       spawnArc();
-      spawnTimer = 1 + Math.random() * 0.8;
+      spawnTimer = 0.55 + Math.random() * 0.5;
     }
     ctx.lineWidth = 1;
     const lit = [];
@@ -511,7 +512,7 @@ function initGlobe(host) {
       fallback.after(canvas);
       layout();
       updateMatrix();
-      const target = w < 700 ? 4 : 7;
+      const target = w < 700 ? ARCS.narrow : ARCS.wide;
       for (let i = 0; i < target; i++) spawnArc(Math.random() * 3);
       render(0);
       started = true;
