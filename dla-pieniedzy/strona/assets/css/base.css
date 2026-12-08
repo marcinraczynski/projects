@@ -625,6 +625,14 @@ html:has(.dp-header.is-scrolled) .dp-menu__bar { margin-top: 14px; }
   gap: 24px;
 }
 
+.dp-footer__company {
+  max-width: 820px;
+  margin: 20px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--dp-ink-muted);
+}
+
 .dp-footer__disclaimer {
   margin: 28px 0 0;
   padding: 18px 0;
