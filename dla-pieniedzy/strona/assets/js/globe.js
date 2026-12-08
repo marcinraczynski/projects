@@ -1,6 +1,7 @@
 /* Dla Pieniędzy: globe.js
-   Żywe tło hero: kula z kontynentami z kropek, sieć połączeń i przepływ
-   punktów po łukach. Canvas 2D, bez bibliotek.
+   Żywe tło hero: kula z kontynentami z kropek, węzły miast i przepływ
+   punktów po łukach, które same się rysują i znikają (bez stałej siatki
+   linii, v2.1.1). Canvas 2D, bez bibliotek.
 
    Użycie: element z atrybutem data-dp-globe="ścieżka/do/land-mask.png",
    wewnątrz obraz zastępczy .dp-hero__globe (zostaje, gdy ruch jest
@@ -42,18 +43,6 @@ const toVec = (lat, lon) => {
 const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-
-// Deterministyczny los dla stałej siatki (ten sam wygląd przy każdym wejściu).
-function seeded(seed) {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6D2B79F5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 // Punkty łuku po wielkim kole, opcjonalnie uniesione nad powierzchnię.
 function greatCircle(a, b, samples, lift) {
@@ -130,30 +119,7 @@ function buildNetwork() {
   // dzięki temu sieć rozkłada się równo po widocznej półkuli.
   const weight = nodes.map((a) => 1 / nodes.filter((b) => dot3(a, b) > Math.cos(15 * DEG)).length);
 
-  const edges = [];
-  const seen = new Set();
-  const addEdge = (i, j, lift) => {
-    const key = i < j ? `${i}-${j}` : `${j}-${i}`;
-    if (seen.has(key)) return;
-    seen.add(key);
-    edges.push({ pts: greatCircle(nodes[i], nodes[j], 18, lift), long: lift > 0 });
-  };
-  nodes.forEach((a, i) => {
-    nodes
-      .map((b, j) => ({ j, d: dot3(a, b) }))
-      .filter((o) => o.j !== i && o.d > Math.cos(32 * DEG))
-      .sort((p, q) => q.d - p.d)
-      .slice(0, 4)
-      .forEach((o) => addEdge(i, o.j, 0));
-  });
-  const rand = seeded(2017);
-  for (let k = 0; k < 2000 && edges.filter((e) => e.long).length < 44; k++) {
-    const i = Math.floor(rand() * nodes.length);
-    const j = Math.floor(rand() * nodes.length);
-    const d = dot3(nodes[i], nodes[j]);
-    if (d < Math.cos(40 * DEG) && d > Math.cos(95 * DEG)) addEdge(i, j, 0.035 + rand() * 0.06);
-  }
-  return { nodes, weight, edges };
+  return { nodes, weight };
 }
 
 function initGlobe(host) {
@@ -398,17 +364,6 @@ function initGlobe(host) {
       for (let i = 0; i < b.length; i += 2) ctx.rect(b[i] - ds / 2, b[i + 1] - ds / 2, ds, ds);
       ctx.fill();
     });
-
-    // Stała, delikatna siatka połączeń.
-    ctx.lineWidth = 0.7;
-    ctx.strokeStyle = `rgba(${GOLD}, .36)`;
-    ctx.beginPath();
-    net.edges.forEach((e) => { if (!e.long) drawPath(e.pts, 0, 1, cx, cy, r); });
-    ctx.stroke();
-    ctx.strokeStyle = `rgba(${GOLD}, .26)`;
-    ctx.beginPath();
-    net.edges.forEach((e) => { if (e.long) drawPath(e.pts, 0, 1, cx, cy, r); });
-    ctx.stroke();
 
     // Węzły.
     ctx.fillStyle = `rgba(${GOLD}, .75)`;

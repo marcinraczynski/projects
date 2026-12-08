@@ -908,3 +908,81 @@
 @media (prefers-reduced-motion: reduce) {
   .dp-mail__scroll { animation: none; }
 }
+
+/* ---------- v2.1.1: rytm tygodnia zapalany przy przewijaniu ---------- */
+/* Klasa dp-week--anim dokłada skrypt; bez JS zostaje wyróżniony piątek. */
+.dp-week--anim::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--dp-accent);
+  transform-origin: left center;
+  transform: scaleX(var(--dp-week-fill, 0));
+  transition: transform .35s ease-out;
+}
+.dp-week--anim .dp-week__dot {
+  z-index: 1;
+  background: var(--dp-bg);
+  box-shadow: 0 0 0 0 rgba(198, 160, 106, 0);
+  transition: background-color .45s ease, border-color .45s ease, box-shadow .6s ease, transform .45s cubic-bezier(.2, .7, .2, 1);
+}
+.dp-week--anim .dp-week__item.is-lit .dp-week__dot {
+  background: var(--dp-accent);
+  border-color: var(--dp-accent);
+  animation: dp-week-pop .6s cubic-bezier(.2, .7, .2, 1);
+}
+.dp-week--anim .dp-week__item.is-current .dp-week__dot {
+  box-shadow: 0 0 0 6px rgba(198, 160, 106, .14), 0 0 18px 2px rgba(198, 160, 106, .35);
+}
+@keyframes dp-week-pop {
+  0% { transform: scale(.6); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@media (max-width: 900px) {
+  .dp-week--anim::after {
+    top: 0;
+    left: 7px;
+    width: 1px;
+    height: 100%;
+    transform-origin: center top;
+    transform: scaleY(var(--dp-week-fill, 0));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dp-week--anim::after,
+  .dp-week--anim .dp-week__dot { transition: none; animation: none !important; }
+}
+
+/* ---------- v2.1.1: odcinki przeciągane myszą, pasek postępu jako suwak ---------- */
+@media (pointer: fine) {
+  .dp-vod__track { cursor: grab; }
+  .dp-vod__track.is-dragging { cursor: grabbing; user-select: none; }
+  .dp-vod__track.is-dragging a { pointer-events: none; }
+}
+.dp-vod__track img { -webkit-user-drag: none; user-select: none; }
+.dp-vod__progress {
+  cursor: pointer;
+  touch-action: none;
+}
+/* Większe pole chwytu niż sama linia 1 px */
+.dp-vod__progress::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12px;
+  bottom: -12px;
+}
+.dp-vod__progress span {
+  cursor: grab;
+  border-radius: 2px;
+  transition: left .2s linear, height .2s ease, top .2s ease;
+}
+.dp-vod__progress:hover span,
+.dp-vod__progress.is-dragging span { top: -2px; height: 5px; }
+.dp-vod__progress.is-dragging span { cursor: grabbing; transition: height .2s ease, top .2s ease; }
+.dp-vod__progress.is-dragging { cursor: grabbing; user-select: none; }
