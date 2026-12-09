@@ -5,12 +5,12 @@
   "rodzaj_hali": "magazynowe",
   "krotko": "Kompleks hal magazynowych z biurem",
   "opis": "Kompleks hal magazynowych dla firmy transportowej, z częścią biurową i placem manewrowym dla ciężarówek. Charakterystyczny żółty pas na elewacji powtarza się na wszystkich budynkach.",
-  "lokalizacja": "",
-  "powierzchnia": "",
-  "rok": "",
+  "lokalizacja": "Kąty Węgierskie",
+  "powierzchnia": "2 500 m²",
+  "rok": "2019",
   "rodzaj": "hale magazynowe z biurem",
   "obudowa": "płyta warstwowa",
-  "wyposazenie": "bramy segmentowe",
+  "wyposazenie": "bramy segmentowe, drzwi, świetliki",
   "uzycie": "magazyn",
   "opinia": "",
   "opinia_autor": "",
@@ -24,7 +24,8 @@
     "alt": "Hala magazynowa z żółtym pasem na elewacji i bramami segmentowymi"
    }
   ],
-  "kolejnosc": 1
+  "kolejnosc": 1,
+  "zakres": "fundamenty, posadzka, konstrukcja, obudowa, bramy, drzwi"
  },
  {
   "slug": "hydrotop",
@@ -32,12 +33,12 @@
   "rodzaj_hali": "uslugowe",
   "krotko": "Serwis hydrauliki siłowej i wulkanizacja",
   "opis": "",
-  "lokalizacja": "",
-  "powierzchnia": "",
-  "rok": "",
+  "lokalizacja": "Sierpc",
+  "powierzchnia": "1 050 m²",
+  "rok": "2024",
   "rodzaj": "hala usługowa z warsztatem",
-  "obudowa": "",
-  "wyposazenie": "",
+  "obudowa": "płyta warstwowa",
+  "wyposazenie": "bramy segmentowe, witryny, drzwi, okna, ściany działowe, świetliki",
   "uzycie": "warsztat",
   "opinia": "",
   "opinia_autor": "",
@@ -51,7 +52,8 @@
     "alt": "Hala usługowa Hydrotop z żółtą elewacją, widok z drona"
    }
   ],
-  "kolejnosc": 2
+  "kolejnosc": 2,
+  "zakres": "konstrukcja, obudowa, wyposażenie"
  },
  {
   "slug": "ssg-performance",
@@ -59,12 +61,12 @@
   "rodzaj_hali": "uslugowe",
   "krotko": "Warsztat z przeszklonym salonem",
   "opis": "",
-  "lokalizacja": "",
-  "powierzchnia": "",
-  "rok": "",
+  "lokalizacja": "Puchały",
+  "powierzchnia": "450 m²",
+  "rok": "2022",
   "rodzaj": "warsztat z salonem",
-  "obudowa": "",
-  "wyposazenie": "przeszklony salon od frontu",
+  "obudowa": "płyta warstwowa",
+  "wyposazenie": "przeszklony salon od frontu, kostka brukowa",
   "uzycie": "warsztat",
   "opinia": "Bardzo sprawna współpraca. Szybko, zgodnie z harmonogramem, rzetelnie, bez zbędnych przestojów.",
   "opinia_autor": "Michał Gałązka, SSG Performance",
@@ -78,7 +80,8 @@
     "alt": "Hala usługowa SSG Performance z lotu ptaka"
    }
   ],
-  "kolejnosc": 3
+  "kolejnosc": 3,
+  "zakres": "zaprojektuj i wybuduj"
  },
  {
   "slug": "gospodarstwo-rolne",
@@ -86,11 +89,11 @@
   "rodzaj_hali": "rolnicze",
   "krotko": "Magazyny płodów rolnych z bramami 5 × 5 m",
   "opis": "",
-  "lokalizacja": "",
-  "powierzchnia": "",
-  "rok": "",
+  "lokalizacja": "Tczew",
+  "powierzchnia": "1 600 m²",
+  "rok": "2024",
   "rodzaj": "magazyny płodów rolnych",
-  "obudowa": "",
+  "obudowa": "blacha trapezowa",
   "wyposazenie": "bramy 5 × 5 m",
   "uzycie": "rolnicza",
   "opinia": "",
@@ -105,7 +108,8 @@
     "alt": "Hala rolnicza z dużą bramą"
    }
   ],
-  "kolejnosc": 4
+  "kolejnosc": 4,
+  "zakres": "konstrukcja, obudowa"
  },
  {
   "slug": "tiross-sekocin-stary",
@@ -114,10 +118,10 @@
   "krotko": "Magazyn z dokiem przeładunkowym",
   "opis": "",
   "lokalizacja": "Sękocin Stary",
-  "powierzchnia": "",
-  "rok": "",
+  "powierzchnia": "930 m²",
+  "rok": "2023",
   "rodzaj": "hala magazynowa",
-  "obudowa": "",
+  "obudowa": "płyta warstwowa",
   "wyposazenie": "dok przeładunkowy",
   "uzycie": "magazyn",
   "opinia": "",
@@ -132,7 +136,8 @@
     "alt": "Hala Tiross w Sękocinie Starym"
    }
   ],
-  "kolejnosc": 5
+  "kolejnosc": 5,
+  "zakres": "wymiana gruntu, fundamenty, posadzka, konstrukcja, obudowa, bramy, drzwi"
  },
  {
   "slug": "litex-zawislak",
@@ -140,12 +145,12 @@
   "rodzaj_hali": "produkcyjne",
   "krotko": "Hala produkcyjno-magazynowa przy trasie",
   "opis": "",
-  "lokalizacja": "",
-  "powierzchnia": "",
-  "rok": "",
-  "rodzaj": "hala produkcyjno-magazynowa",
-  "obudowa": "",
-  "wyposazenie": "",
+  "lokalizacja": "Stara Wieś",
+  "powierzchnia": "990 m²",
+  "rok": "2025",
+  "rodzaj": "hala magazynowa",
+  "obudowa": "płyta warstwowa",
+  "wyposazenie": "bramy, drzwi, okna, świetliki, ściana pożarowa",
   "uzycie": "produkcja",
   "opinia": "",
   "opinia_autor": "",
@@ -159,7 +164,8 @@
     "alt": "Hala produkcyjno-magazynowa Litex Zawiślak z lotu ptaka"
    }
   ],
-  "kolejnosc": 6
+  "kolejnosc": 6,
+  "zakres": "fundamenty, posadzka, konstrukcja, obudowa, antresola"
  },
  {
   "slug": "gorscy-transport",
@@ -167,12 +173,12 @@
   "rodzaj_hali": "magazynowe",
   "krotko": "Hala dla firmy transportowej",
   "opis": "",
-  "lokalizacja": "",
-  "powierzchnia": "",
-  "rok": "",
+  "lokalizacja": "Wola Przypkowska",
+  "powierzchnia": "1 150 m²",
+  "rok": "2024",
   "rodzaj": "hala magazynowa",
-  "obudowa": "",
-  "wyposazenie": "",
+  "obudowa": "płyta warstwowa",
+  "wyposazenie": "bramy, drzwi, świetliki",
   "uzycie": "magazyn",
   "opinia": "",
   "opinia_autor": "",
@@ -186,7 +192,8 @@
     "alt": "Hala Górscy Transport z dwuspadowym dachem, widok z drona"
    }
   ],
-  "kolejnosc": 7
+  "kolejnosc": 7,
+  "zakres": "zaprojektuj i wybuduj"
  },
  {
   "slug": "rim-kowalczyk",
@@ -194,12 +201,12 @@
   "rodzaj_hali": "produkcyjne",
   "krotko": "Hala produkcyjna ze świetlikami",
   "opis": "",
-  "lokalizacja": "",
-  "powierzchnia": "",
-  "rok": "",
+  "lokalizacja": "Janki",
+  "powierzchnia": "1 020 m²",
+  "rok": "2024",
   "rodzaj": "hala produkcyjna",
-  "obudowa": "",
-  "wyposazenie": "świetliki dachowe",
+  "obudowa": "płyta warstwowa",
+  "wyposazenie": "świetliki dachowe, bramy, drzwi, okna, antresola",
   "uzycie": "produkcja",
   "opinia": "",
   "opinia_autor": "",
@@ -209,7 +216,8 @@
     "alt": "Hala produkcyjna RIM Kowalczyk ze świetlikami"
    }
   ],
-  "kolejnosc": 8
+  "kolejnosc": 8,
+  "zakres": "zaprojektuj i wybuduj"
  },
  {
   "slug": "solhouse",
@@ -217,12 +225,12 @@
   "rodzaj_hali": "komercyjne",
   "krotko": "Hala z dwukondygnacyjną częścią biurową",
   "opis": "",
-  "lokalizacja": "",
-  "powierzchnia": "",
-  "rok": "",
+  "lokalizacja": "Przeszkoda",
+  "powierzchnia": "1 600 m²",
+  "rok": "2024",
   "rodzaj": "hala z biurem",
-  "obudowa": "",
-  "wyposazenie": "dwukondygnacyjna część biurowa",
+  "obudowa": "płyta warstwowa",
+  "wyposazenie": "dwukondygnacyjna część biurowa, bramy, drzwi, świetliki, attyki",
   "uzycie": "inne",
   "opinia": "",
   "opinia_autor": "",
@@ -236,7 +244,8 @@
     "alt": "Hala Solhouse z dwukondygnacyjną częścią biurową"
    }
   ],
-  "kolejnosc": 9
+  "kolejnosc": 9,
+  "zakres": "zaprojektuj i wybuduj"
  },
  {
   "slug": "kruk-skaratki",
@@ -246,10 +255,10 @@
   "opis": "",
   "lokalizacja": "Skaratki",
   "powierzchnia": "600 m²",
-  "rok": "",
+  "rok": "2025",
   "rodzaj": "hala rolnicza",
-  "obudowa": "",
-  "wyposazenie": "",
+  "obudowa": "blacha trapezowa",
+  "wyposazenie": "bramy, świetliki, wentylacja grawitacyjna",
   "uzycie": "rolnicza",
   "opinia": "",
   "opinia_autor": "",
@@ -259,20 +268,21 @@
     "alt": "Hala rolnicza w Skaratkach"
    }
   ],
-  "kolejnosc": 10
+  "kolejnosc": 10,
+  "zakres": "fundamenty, posadzka, konstrukcja, obudowa"
  },
  {
   "slug": "gama-wola-mrokowska",
   "nazwa": "Gama, Wola Mrokowska",
   "rodzaj_hali": "magazynowe",
-  "krotko": "Hala magazynowa z biurem",
+  "krotko": "Hala magazynowo-usługowa z biurem",
   "opis": "",
   "lokalizacja": "Wola Mrokowska",
-  "powierzchnia": "",
-  "rok": "",
-  "rodzaj": "hala magazynowa z biurem",
-  "obudowa": "",
-  "wyposazenie": "przeszklona część biurowa",
+  "powierzchnia": "570 m²",
+  "rok": "2025",
+  "rodzaj": "hala magazynowo-usługowa z biurem",
+  "obudowa": "płyta warstwowa",
+  "wyposazenie": "przeszklona część biurowa, bramy, okna, drzwi, ściana działowa, attyki",
   "uzycie": "magazyn",
   "opinia": "",
   "opinia_autor": "",
@@ -282,7 +292,8 @@
     "alt": "Hala Gama w Woli Mrokowskiej"
    }
   ],
-  "kolejnosc": 11
+  "kolejnosc": 11,
+  "zakres": "generalne wykonawstwo bez projektowania"
  },
  {
   "slug": "bilcza",
@@ -291,11 +302,11 @@
   "krotko": "Zespół hal usługowych do wynajęcia",
   "opis": "",
   "lokalizacja": "Bilcza",
-  "powierzchnia": "",
-  "rok": "",
+  "powierzchnia": "1 450 m²",
+  "rok": "2025",
   "rodzaj": "hale usługowe pod wynajem",
-  "obudowa": "",
-  "wyposazenie": "",
+  "obudowa": "płyta warstwowa",
+  "wyposazenie": "bramy, okna, witryny, świetliki",
   "uzycie": "wynajem",
   "opinia": "",
   "opinia_autor": "",
@@ -305,7 +316,8 @@
     "alt": "Zespół hal usługowych w Bilczy"
    }
   ],
-  "kolejnosc": 12
+  "kolejnosc": 12,
+  "zakres": "konstrukcja, obudowa"
  },
  {
   "slug": "suchy-las",
@@ -314,10 +326,10 @@
   "krotko": "Hala z drewnianą elewacją frontową",
   "opis": "",
   "lokalizacja": "Suchy Las",
-  "powierzchnia": "",
-  "rok": "",
+  "powierzchnia": "350 m²",
+  "rok": "2020",
   "rodzaj": "hala komercyjna",
-  "obudowa": "",
+  "obudowa": "płyta warstwowa",
   "wyposazenie": "drewniana elewacja frontowa",
   "uzycie": "inne",
   "opinia": "",
@@ -328,6 +340,7 @@
     "alt": "Hala z drewnianą elewacją frontową w Suchym Lesie"
    }
   ],
-  "kolejnosc": 13
+  "kolejnosc": 13,
+  "zakres": "fundamenty, posadzka, konstrukcja, obudowa"
  }
 ]

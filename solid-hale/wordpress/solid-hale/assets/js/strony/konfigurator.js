@@ -3,23 +3,27 @@
    konfigurator.html#wariant-1 | #wariant-2 | #wariant-3                     - gotowy wariant
    konfigurator.html#standard | #pod-klucz | #nie-wiem                       - wybór z kafelków na stronie głównej
    Wysyłka: zestawienie konfiguracji idzie do WordPressa (window.shWyslij z formularz.js, inc/formularze.php).
-   Logika i stawki (konfigurator-logika.js) bez zmian względem podglądu. */
+   Logika i stawki (konfigurator-logika.js) te same co w podglądzie. */
 (function () {
   /* Wysyłka zamiast symulacji: te same komunikaty walidacji co w podglądzie, potem zapis i e-mail. */
   if (typeof Component === 'function') {
     var nazwyDachu = { dwu: 'dwuspadowy', jedno: 'jednospadowy' };
     Component.prototype.submit = function () {
-      var self = this, s = this.state, msg = '';
+      var self = this, s = this.state, msg = '', f = [];
       if (s.sending) return;
-      if (!s.fname.trim()) msg = 'Wpisz imię i nazwisko.';
-      else if (!s.fphone.trim() && !s.fmail.trim()) msg = 'Podaj telefon albo e-mail, żebyśmy mogli wysłać zestawienie.';
-      else if (s.fmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.fmail.trim())) msg = 'Sprawdź adres e-mail.';
-      else if (!s.rodo) msg = 'Zaznacz zgodę na przetwarzanie danych.';
-      if (msg) { this.setState({ err: msg }); return; }
+      /* puste lub błędne pola obowiązkowe są podświetlane (klasy fld err, krodo err) */
+      if (!s.fname.trim()) f.push('name');
+      if ((!s.fphone.trim() && !s.fmail.trim()) || (s.fmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.fmail.trim()))) f.push('contact');
+      if (!s.rodo) f.push('rodo');
+      if (f.length > 1) msg = 'Uzupełnij zaznaczone pola.';
+      else if (f[0] === 'name') msg = 'Wpisz imię i nazwisko.';
+      else if (f[0] === 'contact') msg = s.fmail.trim() ? 'Sprawdź adres e-mail.' : 'Podaj telefon albo e-mail, żebyśmy mogli wysłać zestawienie.';
+      else if (f[0] === 'rodo') msg = 'Zaznacz zgodę na przetwarzanie danych.';
+      if (msg) { this.setState({ err: msg, errF: f.join(' ') }); return; }
       if (!window.shWyslij) { this.setState({ err: '', sent: true }); return; }
       var v = this.renderVals(), u = (USES.find(function (x) { return x.id === s.use; }) || {}).n || s.use;
       var konf = [['Zakres', s.path === 'dib' ? 'Zaprojektuj i wybuduj' : (s.unsure ? 'Nie wiem (policzone jak hala w standardzie)' : 'Hala w standardzie')], ['Przeznaczenie', u]];
-      v.spec.forEach(function (x) { konf.push([x.k, x.v]); });
+      v.spec.forEach(function (x) { if (x.k !== 'Dach') konf.push([x.k, x.v]); });
       konf.push(['Dach', nazwyDachu[s.roof] || s.roof]);
       if (s.path !== 'dib') {
         konf.push(['Drzwi i okna', s.doors + ' drzwi, okna: ' + s.windows]);
@@ -33,7 +37,7 @@
       var pola = [];
       if (s.fco.trim()) pola.push(['Firma', s.fco.trim()]);
       if (s.fnote.trim()) pola.push(['Uwagi', s.fnote.trim()]);
-      this.setState({ err: '', sending: true });
+      this.setState({ err: '', errF: '', sending: true });
       window.shWyslij({ typ: 'konfigurator', imie: s.fname.trim(), telefon: s.fphone.trim(), email: s.fmail.trim(), zgoda: s.rodo, pola: pola, konfiguracja: konf })
         .then(function () { self.setState({ sending: false, sent: true }); })
         .catch(function (e) { self.setState({ sending: false, err: e.message }); });

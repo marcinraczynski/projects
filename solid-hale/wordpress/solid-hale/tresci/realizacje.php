@@ -13,7 +13,7 @@ return array(
 	'hero_podstrony_03' => array( 'tekst', 'Realizacje' ),
 	'hero_podstrony_04' => array( 'html', 'Hale, które <span style="color: #FFDA00">już pracują</span>' ),
 	'hero_podstrony_05' => array( 'tekst', 'Magazyny, warsztaty, zakłady produkcyjne i budynki gospodarcze, które zaprojektowaliśmy i zbudowaliśmy w całej Polsce.' ),
-	'hero_podstrony_06' => array( 'html', '250<span style="color: #FFDA00">+</span>' ),
+	'hero_podstrony_06' => array( 'html', '200<span style="color: #FFDA00">+</span>' ),
 	'hero_podstrony_07' => array( 'tekst', 'zrealizowanych hal' ),
 	'hero_podstrony_08' => array( 'html', '150 <span style="color: #FFDA00">tys.</span>' ),
 	'hero_podstrony_09' => array( 'tekst', 'm² powierzchni' ),
@@ -26,7 +26,7 @@ return array(
 	'wyrozniona_11' => array( 'tekst', 'Wyposażenie' ),
 	'wyrozniona_13' => array( 'tekst', 'Zobacz realizację' ),
 	// LISTA
-	'lista_01' => array( 'tekst', 'Wszystkie realizacje' ),
+	'lista_01' => array( 'tekst', 'Wybrane realizacje' ),
 	'lista_02' => array( 'tekst', 'Wszystkie' ),
 	// OPINIA
 	'opinia_01' => array( 'tekst', 'Porządek na budowie, terminowość, porządne materiały i myślący ludzie. To wszystko gwarantuje zadowolenie klientów.' ),

@@ -65,6 +65,14 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
 
 - [x] Awatary handlowców: żółty obrys biegnie też wzdłuż ściętego rogu (4.12.2026, WP 0.6.5).
 
+- [x] Dane z arkusza klienta (9.12.2026, gałąź `claude/project-thread-9sqfrb`):
+  - Konfigurator (podgląd i WP): bramy 3 × 3,5 / 4 × 4,5 / 5 × 5 m, drzwi 3000 zł, okno PCV 2 × 1 m 2000 zł, świetliki 50 zł/m², zaplecze socjalne 1000 zł/m² (30-60 m², bez instalacji), dach jednospadowy +7,5%, limity: szerokość 10-30 m, długość 20-70 m, wysokość 4-10 m, drzwi 1-12, wycena indywidualna poniżej 300 m². Bez wyboru posadzki (w standardzie poza ceną, w „Zaprojektuj i wybuduj” w cenie). Lokalizacja bez wpływu na cenę (kod pocztowy tylko dla doradcy). Bez stawek na kafelkach obudowy. Puste pola obowiązkowe podświetlane. Nowe przeznaczenia i kolejność, warianty: Hala rolnicza 20 × 40, Warsztat 15 × 30, Magazyn pod wynajem 20 × 50. Stawki w obiektach `LIM` i `RATE` w `konfigurator-logika.js`.
+  - Strony: tabela na Hale stalowe (bez kolumny Posadzka), bloki ustawień startowych i karty wariantów na podstronach rodzajów, linki wariantów na głównej i Ofercie.
+  - Realizacje: lokalizacja, powierzchnia, rok, obudowa, wyposażenie, zakres prac dla 13 realizacji (podstrony, `generuj-podstrony.py`, `wordpress/solid-hale/dane-startowe/realizacje.json` z polem `zakres`). Gama: „Hala magazynowo-usługowa z biurem”.
+  - Teksty: „Opiekun klienta” zamiast „Handlowiec”, „Wybrane realizacje”, 200+ hal.
+  - Czeka na klienta: stawki bazowe 880/680 i mnożnik metrażu (10.12), zdjęcia i opisy realizacji, dwie nowe realizacje (wiata Mszczonów, przechowalnia owoców Lasotka).
+  - Uwaga: `_zrodla/generuj-podstrony.py` na `main` nie działa (błąd formatowania `%` w szablonie realizacji), dlatego strony realizacji poprawione bezpośrednio.
+
 ## Następny krok
 
 - [ ] Pokazanie klientowi, zebranie danych (arkusz xlsx), akceptacja frontu.

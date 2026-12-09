@@ -1,21 +1,25 @@
-var GATE = {'3x3':{p:9000,w:3,h:3},'4x4':{p:13500,w:4,h:4},'5x5':{p:19000,w:5,h:5}};
+/* Dane z arkusza Solid Hale (stan 9.12.2026). Stawki bazowe 880/680 i mnożnik metrażu czekają na wyliczenia handlowców. */
+var GATE = {'3x3.5':{p:9000,w:3,h:3.5},'4x4.5':{p:13500,w:4,h:4.5},'5x5':{p:19000,w:5,h:5}};
 var USES = [
-  {id:'magazyn', n:'Magazyn', d:'Składowanie, logistyka', def:{cover:'ciepla', h:7, gates:2, gate:'4x4', floor:'beton'}},
-  {id:'warsztat', n:'Warsztat lub serwis', d:'Pierwsza własna hala firmy', def:{cover:'ciepla', h:6, gates:1, gate:'4x4', floor:'przem', office:30}},
-  {id:'produkcja', n:'Produkcja', d:'Maszyny, linie, suwnice', def:{cover:'ciepla', h:7, gates:2, gate:'5x5', floor:'przem', office:40}},
-  {id:'rolnicza', n:'Hala rolnicza', d:'Maszyny, nawozy, zboże', def:{cover:'zimna', h:6, gates:2, gate:'5x5', floor:'beton'}},
-  {id:'wynajem', n:'Pod wynajem', d:'Moduły dla najemców', def:{cover:'ciepla', h:7, gates:4, gate:'4x4', floor:'przem'}},
+  {id:'magazyn', n:'Magazyn', d:'Składowanie, logistyka', def:{cover:'ciepla', h:6, gates:1, gate:'4x4.5'}},
+  {id:'rolnicza', n:'Hala rolnicza', d:'Maszyny, przechowalnia, płody rolne', def:{cover:'zimna', h:6, gates:2, gate:'5x5'}},
+  {id:'wynajem', n:'Pod wynajem', d:'Moduły dla najemców', def:{cover:'ciepla', h:6, gates:1, gate:'4x4.5', office:30}},
+  {id:'produkcja', n:'Produkcja', d:'Maszyny, linie, suwnice', def:{cover:'ciepla', h:5, gates:1, gate:'5x5', office:40}},
+  {id:'warsztat', n:'Warsztat lub serwis', d:'Wulkanizacja, diagnostyka, naprawy', def:{cover:'ciepla', h:6, gates:2, gate:'4x4.5', office:30}},
   {id:'inne', n:'Inne', d:'Opiszesz w uwagach', def:{}}
 ];
 var PRESETS = [
-  {n:'Magazyn na nawozy', d:'20 × 20 m · 400 m² · hala zimna · 2 bramy', s:{path:'std',unsure:false,use:'rolnicza',w:20,l:20,h:6,cover:'zimna',gates:2,gate:'5x5',floor:'beton',office:0,windows:0}},
-  {n:'Warsztat z zapleczem', d:'20 × 25 m · 500 m² · hala ciepła · 30 m² zaplecza', s:{path:'std',unsure:false,use:'warsztat',w:20,l:25,h:6,cover:'ciepla',gates:2,gate:'4x4',floor:'przem',office:30,windows:4}},
-  {n:'Magazyn pod wynajem', d:'30 × 40 m · 1200 m² · 4 moduły z bramami', s:{path:'std',unsure:false,use:'wynajem',w:30,l:40,h:7,cover:'ciepla',gates:4,gate:'4x4',floor:'przem',office:0,windows:0}}
+  {n:'Hala rolnicza', d:'20 × 40 m · 800 m² · hala zimna · 2 bramy', s:{path:'std',unsure:false,use:'rolnicza',w:20,l:40,h:6,cover:'zimna',gates:2,gate:'5x5',office:0,windows:0}},
+  {n:'Warsztat z zapleczem', d:'15 × 30 m · 450 m² · hala ciepła · 30 m² zaplecza', s:{path:'std',unsure:false,use:'warsztat',w:15,l:30,h:5,cover:'ciepla',gates:2,gate:'4x4.5',office:30,windows:4}},
+  {n:'Magazyn pod wynajem', d:'20 × 50 m · 1000 m² · 2 moduły z bramami', s:{path:'std',unsure:false,use:'wynajem',w:20,l:50,h:6,cover:'ciepla',gates:2,gate:'4x4.5',office:30,windows:0}}
 ];
 var NAMES = {zakres:'Zakres', przeznaczenie:'Przeznaczenie', wymiary:'Wymiary', obudowa:'Obudowa', wyposazenie:'Wyposażenie', lokalizacja:'Lokalizacja', wynik:'Wynik'};
 var STAGES = ['Szukam działki','Mam działkę','Mam warunki zabudowy lub plan miejscowy','Mam pozwolenie na budowę'];
 var STARTS = ['W ciągu 6 miesięcy','Za 6-12 miesięcy','Później'];
-var INIT = {unsure:false, path:'std', use:'magazyn', w:20, l:30, h:7, roof:'dwu', cover:'ciepla', gates:2, gate:'4x4', doors:1, windows:2, sky:false, floor:'beton', office:0, zip:'', stage:'', start:'', sent:false, step:0, err:'', fname:'', fco:'', fphone:'', fmail:'', fnote:'', rodo:false};
+/* granice wyboru (zakładka „Zakres i limity”); większe hale: wycena indywidualna */
+var LIM = {w:[10,30], l:[20,70], h:[4,10], gates:[0,12], doors:[1,12], windows:[0,20], office:[30,60], minArea:300};
+var RATE = {ciepla:880, zimna:680, wysWyzej:.04, wysNizej:.02, wysBaz:6, jedno:.075, drzwi:3000, okno:2000, swietliki:50, zaplecze:1000, lo:.92, hi:1.12, dibMin:2500, dibMax:3200};
+var INIT = {unsure:false, path:'std', use:'magazyn', w:20, l:30, h:6, roof:'dwu', cover:'ciepla', gates:1, gate:'4x4.5', doors:1, windows:2, sky:false, office:0, zip:'', stage:'', start:'', sent:false, step:0, err:'', errF:'', fname:'', fco:'', fphone:'', fmail:'', fnote:'', rodo:false};
 
 function fmt(n){ return Math.round(n).toLocaleString('pl-PL').replace(/\s/g, ' '); }
 function tys(n){ return fmt(Math.round(n/10000)*10); }
@@ -25,22 +29,22 @@ function range(a,b){ var big = function(x){ return x>=995000; }; if(big(a)===big
 function fmtM(v){ return (Math.round(v*10)/10).toString().replace('.',','); }
 function nb(t){ var p; do { p = t; t = t.replace(/(^|[\s(])([aiouwzAIOUWZ])\s+/g, '$1$2 '); } while(t !== p); return t.replace(/(\d)\s+(?=[^\s\d-])/g, '$1 ').replace(/\s+·\s+/g, ' · '); }
 function stepsFor(s){ return s.path==='dib' ? ['zakres','przeznaczenie','wymiary','lokalizacja','wynik'] : ['zakres','przeznaczenie','wymiary','obudowa','wyposazenie','lokalizacja','wynik']; }
-function locFactor(s){ var m = String(s.zip).match(/^(\d)\d-?\d{3}$/); if(!m) return {f:0, known:false}; var map = {0:0,1:.05,2:.02,3:.05,4:.04,5:.05,6:.04,7:.05,8:.04,9:.02}; return {f:map[m[1]], known:true}; }
+/* strefa śniegowa i dojazd: na razie bez wpływu na cenę (decyzja Solid Hale 9.12.2026), kod pocztowy trafia do doradcy */
+function gateLabel(k){ return k.replace('x',' × ').replace('.',','); }
 function sizeFactor(a){ return a<300?1.15: a<500?1.06: a<1000?1: a<2000?.94:.9; }
 function calc(s){
-  var area = s.w*s.l, loc = locFactor(s);
-  if(s.path==='dib'){ return {area:area, lo:area*2500*(1+loc.f), hi:area*3200*(1+loc.f), per:[2500,3200], loc:loc}; }
-  var base = s.cover==='ciepla'?880:680;
-  var hf = 1 + (s.h>6 ? (s.h-6)*.04 : (s.h-6)*.02);
-  var t = area*base*sizeFactor(area)*hf;
-  if(s.floor==='przem') t += area*90;
+  var area = s.w*s.l;
+  if(s.path==='dib'){ return {area:area, lo:area*RATE.dibMin, hi:area*RATE.dibMax, per:[RATE.dibMin,RATE.dibMax]}; }
+  var base = s.cover==='ciepla'?RATE.ciepla:RATE.zimna;
+  var hf = 1 + (s.h>RATE.wysBaz ? (s.h-RATE.wysBaz)*RATE.wysWyzej : (s.h-RATE.wysBaz)*RATE.wysNizej);
+  var rf = s.roof==='jedno' ? 1+RATE.jedno : 1;
+  var t = area*base*sizeFactor(area)*hf*rf;
   t += s.gates*GATE[s.gate].p;
-  t += Math.max(0,s.doors-1)*3500;
-  t += s.windows*2500;
-  if(s.sky) t += area*35;
-  t += s.office*2800;
-  t *= 1+loc.f;
-  return {area:area, lo:t*.92, hi:t*1.12, per:[t*.92/area, t*1.12/area], loc:loc};
+  t += Math.max(0,s.doors-1)*RATE.drzwi;
+  t += s.windows*RATE.okno;
+  if(s.sky) t += area*RATE.swietliki;
+  t += s.office*RATE.zaplecze;
+  return {area:area, lo:t*RATE.lo, hi:t*RATE.hi, per:[t*RATE.lo/area, t*RATE.hi/area]};
 }
 
 /* rysunek hali: szczyt i ściana boczna w jednej skali */
@@ -109,30 +113,31 @@ class Component extends DCLogic {
   dimSet(k, min, max){ var self = this; return function(e){ var v = parseFloat(e.target.value); if(isNaN(v)) return; v = Math.max(min, Math.min(max, v)); var o = {}; o[k] = v; self.setState(o); }; }
   field(k){ var self = this; return function(e){ var o = {}; o[k] = e.target.type==='checkbox' ? e.target.checked : e.target.value; self.setState(o); }; }
   submit(){
-    var s = this.state, msg = '';
-    if(!s.fname.trim()) msg = 'Wpisz imię i nazwisko.';
-    else if(!s.fphone.trim() && !s.fmail.trim()) msg = 'Podaj telefon albo e-mail, żebyśmy mogli wysłać zestawienie.';
-    else if(!s.rodo) msg = 'Zaznacz zgodę na przetwarzanie danych.';
-    this.setState(msg ? {err: msg} : {err:'', sent:true});
+    var s = this.state, msg = '', f = [];
+    if(!s.fname.trim()) f.push('name');
+    if(!s.fphone.trim() && !s.fmail.trim()) f.push('contact');
+    if(!s.rodo) f.push('rodo');
+    if(f.length) msg = f[0]==='name' ? 'Wpisz imię i nazwisko.' : f[0]==='contact' ? 'Podaj telefon albo e-mail, żebyśmy mogli wysłać zestawienie.' : 'Zaznacz zgodę na przetwarzanie danych.';
+    if(f.length > 1) msg = 'Uzupełnij zaznaczone pola.';
+    this.setState(msg ? {err: msg, errF: f.join(' ')} : {err:'', errF:'', sent:true});
   }
   renderVals(){
     var self = this, s = this.state, list = stepsFor(s), step = Math.min(s.step, list.length-1), key = list[step];
     var r = calc(s), tile = function(on){ return on ? 'kt on' : 'kt'; };
-    var lim = {gates:[0,12], doors:[1,6], windows:[0,20]};
+    var lim = LIM;
     var cnt = function(k, label, sub){ return {label:label, sub:sub, val:s[k], dec:function(){ var o={}; o[k]=Math.max(lim[k][0], s[k]-1); self.setState(o); }, inc:function(){ var o={}; o[k]=Math.min(lim[k][1], s[k]+1); self.setState(o); }, decLabel:'Mniej: '+label, incLabel:'Więcej: '+label}; };
     var idxW = list.indexOf('wymiary');
     var spec = [{k:'Wymiary', v:fmtM(s.w)+' × '+fmtM(s.l)+' × '+fmtM(s.h)+' m'}];
     if(s.path==='std'){
       spec.push({k:'Obudowa', v: s.cover==='ciepla'?'płyta warstwowa':'blacha trapezowa'});
-      spec.push({k:'Bramy', v: s.gates ? s.gates+' × '+s.gate.replace('x',' × ')+' m' : 'brak'});
-      spec.push({k:'Posadzka', v: s.floor==='przem'?'przemysłowa':'betonowa'});
+      spec.push({k:'Bramy', v: s.gates ? s.gates+' × '+gateLabel(s.gate)+' m' : 'brak'});
+      if(s.roof==='jedno') spec.push({k:'Dach', v:'jednospadowy'});
       if(s.office) spec.push({k:'Zaplecze', v: s.office+' m²'});
     }
-    spec.push({k:'Lokalizacja', v: r.loc.known ? (r.loc.f ? '+'+Math.round(r.loc.f*100)+'% strefa i dojazd' : 'bez dopłaty') : 'doliczymy po kodzie'});
     var plural = function(n, a, b, c){ return n===1 ? a : (n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20)) ? b : c; };
-    var inA = ['Fundamenty i posadzka '+(s.floor==='przem'?'przemysłowa':'betonowa'), 'Konstrukcja stalowa z projektem wykonawczym', 'Obudowa: '+(s.cover==='ciepla'?'płyta warstwowa':'blacha trapezowa')+', rynny i obróbki', (s.gates ? s.gates+' '+plural(s.gates,'brama','bramy','bram')+' '+s.gate.replace('x',' × ')+' m' : 'Bez bram')+', '+s.doors+' drzwi'+(s.windows ? ', '+s.windows+' '+plural(s.windows,'okno','okna','okien') : ''), s.sky?'Świetliki dachowe':null, s.office?'Zaplecze socjalne '+s.office+' m²':null, 'Transport i montaż'].filter(Boolean);
-    var inB = ['Projekt budowlany i pozwolenie','Hala z obudową, bramami i stolarką','Instalacje: elektryczna, wod-kan, ogrzewanie','Stan deweloperski części socjalnej','Nadzór i odbiory'];
-    var outA = ['Projekt budowlany i formalności','Przyłącza mediów i instalacje wewnętrzne','Drogi, plac manewrowy, ogrodzenie','VAT'];
+    var inA = ['Fundamenty (przy prostych warunkach gruntowo-wodnych)', 'Konstrukcja stalowa z projektem wykonawczym', 'Obudowa: '+(s.cover==='ciepla'?'płyta warstwowa':'blacha trapezowa')+', rynny i obróbki', (s.gates ? s.gates+' '+plural(s.gates,'brama','bramy','bram')+' '+gateLabel(s.gate)+' m' : 'Bez bram')+', '+s.doors+' drzwi'+(s.windows ? ', '+s.windows+' '+plural(s.windows,'okno','okna','okien') : ''), s.sky?'Świetliki dachowe':null, s.office?'Zaplecze socjalne '+s.office+' m² (bez instalacji)':null, 'Transport i montaż'].filter(Boolean);
+    var inB = ['Projekt budowlany i pozwolenie','Hala z obudową, bramami i stolarką','Posadzka','Instalacje: elektryczna, wod-kan, ogrzewanie','Stan deweloperski części socjalnej','Nadzór i odbiory'];
+    var outA = ['Posadzka','Projekt budowlany i formalności','Przyłącza mediów i instalacje wewnętrzne','Drogi, plac manewrowy, ogrodzenie','VAT'];
     var outB = ['Przyłącza do granicy działki','Drogi, plac, ogrodzenie','Wyposażenie technologiczne','VAT'];
     var d = draw(s);
     var useN = (USES.find(function(u){ return u.id===s.use; })||{}).n;
@@ -141,36 +146,34 @@ class Component extends DCLogic {
       steps: list.map(function(k, i){ return {label:(i+1)+'. '+NAMES[k], cls: i===step ? 'sn cur' : (i<step ? 'sn done' : 'sn'), cur: i===step ? 'step' : 'false', pick:function(){ self.go(i); }}; }),
       isZakres:key==='zakres', isPrzezn:key==='przeznaczenie', isWym:key==='wymiary', isObud:key==='obudowa', isWypos:key==='wyposazenie', isLok:key==='lokalizacja', isWynik:key==='wynik', notWynik:key!=='wynik',
       paths:[
-        {cls:tile(s.path==='std' && !s.unsure), on:s.path==='std' && !s.unsure ? 'true':'false', b:'Hala w standardzie', d:nb('Fundamenty, posadzka, konstrukcja, obudowa, bramy i stolarka'), i:nb('6 kroków, ok. 2 min · widełki ceny od razu'), pick:function(){ self.setState({unsure:false, path:'std'}); }},
+        {cls:tile(s.path==='std' && !s.unsure), on:s.path==='std' && !s.unsure ? 'true':'false', b:'Hala w standardzie', d:nb('Fundamenty, konstrukcja, obudowa, bramy i stolarka'), i:nb('6 kroków, ok. 2 min · widełki ceny od razu'), pick:function(){ self.setState({unsure:false, path:'std'}); }},
         {cls:tile(s.path==='dib'), on:s.path==='dib' ? 'true':'false', b:'Zaprojektuj i wybuduj', d:nb('Stan deweloperski z instalacjami i projektem'), i:nb('4 kroki · kwota orientacyjna i rozmowa'), pick:function(){ self.setState({unsure:false, path:'dib'}); }},
         {cls:tile(s.unsure), on:s.unsure ? 'true':'false', b:'Nie wiem', d:nb('Policzymy halę w standardzie, a doradca podpowie resztę'), i:nb('jak hala w standardzie'), pick:function(){ self.setState({unsure:true, path:'std'}); }}
       ],
       uses: USES.map(function(u){ return {cls:tile(s.use===u.id), on:s.use===u.id ? 'true':'false', b:u.n, d:nb(u.d), pick:function(){ self.applyUse(u.id); }}; }),
       sizes: [[15,20],[20,25],[20,40],[25,40]].map(function(x){ var on = s.w===x[0] && s.l===x[1]; return {cls: on ? 'ch on':'ch', on: on?'true':'false', label: (x[0]*x[1])+' m²', pick:function(){ self.setState({w:x[0], l:x[1]}); }}; }),
-      w:s.w, l:s.l, h:s.h, onW:this.dimSet('w',8,40), onL:this.dimSet('l',10,120), onH:this.dimSet('h',4,12),
-      area: fmt(s.w*s.l)+' m²', small: s.w*s.l < 200,
+      w:s.w, l:s.l, h:s.h, onW:this.dimSet('w',LIM.w[0],LIM.w[1]), onL:this.dimSet('l',LIM.l[0],LIM.l[1]), onH:this.dimSet('h',LIM.h[0],LIM.h[1]),
+      area: fmt(s.w*s.l)+' m²', small: s.w*s.l < LIM.minArea,
       roofs: [{cls:tile(s.roof==='dwu'), on:s.roof==='dwu'?'true':'false', b:'Dwuspadowy', d:nb('Najczęstszy, kalenica na środku'), pick:function(){ self.setState({roof:'dwu'}); }},
               {cls:tile(s.roof==='jedno'), on:s.roof==='jedno'?'true':'false', b:'Jednospadowy', d:nb('Spadek na jedną stronę, np. przy granicy działki'), pick:function(){ self.setState({roof:'jedno'}); }}],
-      covers: [{cls:tile(s.cover==='ciepla'), on:s.cover==='ciepla'?'true':'false', b:'Ciepła', d:nb('Płyta warstwowa z izolacją. Magazyn, warsztat, produkcja, praca przez cały rok'), i:'ok. 880 zł/m²', pick:function(){ self.setState({cover:'ciepla'}); }},
-               {cls:tile(s.cover==='zimna'), on:s.cover==='zimna'?'true':'false', b:'Zimna', d:nb('Blacha trapezowa bez izolacji. Maszyny, płody rolne, materiały'), i:'ok. 680 zł/m²', pick:function(){ self.setState({cover:'zimna'}); }}],
-      cGates: cnt('gates','Bramy segmentowe','z napędem elektrycznym'), cDoors: cnt('doors','Drzwi stalowe','jedne w cenie'), cWin: cnt('windows','Okna','na ścianach bocznych'),
-      gateSizes: Object.keys(GATE).map(function(k){ var on = s.gate===k; return {cls: on?'ch on':'ch', on: on?'true':'false', label:k.replace('x',' × ')+' m', pick:function(){ self.setState({gate:k}); }}; }),
+      covers: [{cls:tile(s.cover==='ciepla'), on:s.cover==='ciepla'?'true':'false', b:'Ciepła', d:nb('Płyta warstwowa z izolacją. Magazyn, warsztat, produkcja, praca przez cały rok'), pick:function(){ self.setState({cover:'ciepla'}); }},
+               {cls:tile(s.cover==='zimna'), on:s.cover==='zimna'?'true':'false', b:'Zimna', d:nb('Blacha trapezowa bez izolacji. Maszyny, płody rolne, materiały'), pick:function(){ self.setState({cover:'zimna'}); }}],
+      cGates: cnt('gates','Bramy segmentowe','z napędem elektrycznym'), cDoors: cnt('doors','Drzwi','jedne w cenie'), cWin: cnt('windows','Okna','PCV 2 × 1 m, na ścianach bocznych'),
+      gateSizes: Object.keys(GATE).map(function(k){ var on = s.gate===k; return {cls: on?'ch on':'ch', on: on?'true':'false', label:gateLabel(k)+' m', pick:function(){ self.setState({gate:k}); }}; }),
       sky: s.sky, onSky: this.field('sky'),
-      floors: [{cls:tile(s.floor==='beton'), on:s.floor==='beton'?'true':'false', b:'Betonowa', d:nb('Wystarczy do magazynu i maszyn rolniczych'), i:'w cenie', pick:function(){ self.setState({floor:'beton'}); }},
-               {cls:tile(s.floor==='przem'), on:s.floor==='przem'?'true':'false', b:'Przemysłowa', d:nb('Zbrojona, zacierana, pod wózki i ciężki sprzęt'), i:'+90 zł/m²', pick:function(){ self.setState({floor:'przem'}); }}],
-      office: s.office, officeVal: s.office ? s.office+' m²' : 'bez zaplecza', onOffice: function(e){ self.setState({office: +e.target.value}); },
+      office: s.office || LIM.office[0]-5, officeVal: s.office ? s.office+' m²' : 'bez zaplecza', onOffice: function(e){ var v = +e.target.value; self.setState({office: v < LIM.office[0] ? 0 : v}); },
       zip: s.zip, onZip: function(e){ self.setState({zip: e.target.value.trim()}); },
       stages: STAGES.map(function(t){ return {t:nb(t), on: s.stage===t, pick:function(){ self.setState({stage:t}); }}; }),
       starts: STARTS.map(function(t){ var on = s.start===t; return {cls: on?'ch on':'ch', on: on?'true':'false', label:nb(t), pick:function(){ self.setState({start:t}); }}; }),
       showEst: step >= idxW, notShowEst: step < idxW, estLabel: s.path==='dib' ? 'Orientacyjnie, zaprojektuj i wybuduj' : 'Szacunek netto',
       amount: range(r.lo, r.hi), per: fmt(r.per[0])+' - '+fmt(r.per[1])+' zł/m² · '+fmt(r.area)+' m²', spec: spec,
       bigAmount: range(r.lo, r.hi)+' netto', bigLead: fmt(r.area)+' m² · '+fmt(r.per[0])+' - '+fmt(r.per[1])+' zł/m² · '+(s.path==='dib' ? 'zaprojektuj i wybuduj, kwota orientacyjna' : 'szacunek na podstawie Twoich wyborów'),
-      noZip: !r.loc.known,
       inList: (s.path==='dib' ? inB : inA).map(function(x){ return {t:nb(x)}; }), outList: (s.path==='dib' ? outB : outA).map(function(x){ return {t:nb(x)}; }),
       sendTitle: s.path==='dib' ? 'Umów rozmowę z doradcą' : 'Wyślij konfigurację do doradcy',
       sendLead: nb(s.path==='dib' ? 'Omówimy zakres i przygotujemy ofertę.' : 'Dostaniesz zestawienie na e-mail, a doradca zadzwoni, żeby doprecyzować szczegóły.'),
       sendBtn: s.path==='dib' ? 'Umów rozmowę' : 'Wyślij zestawienie',
       sent: s.sent, notSent: !s.sent, err: s.err, hasErr: !!s.err,
+      fldName: /name/.test(s.errF) ? 'fld err' : 'fld', fldContact: /contact/.test(s.errF) ? 'fld err' : 'fld', rodoCls: /rodo/.test(s.errF) ? 'krodo err' : 'krodo',
       fname:s.fname, fco:s.fco, fphone:s.fphone, fmail:s.fmail, fnote:s.fnote, rodo:s.rodo,
       onName:this.field('fname'), onCo:this.field('fco'), onPhone:this.field('fphone'), onMail:this.field('fmail'), onNote:this.field('fnote'), onRodo:this.field('rodo'),
       onSubmit: function(){ self.submit(); },
