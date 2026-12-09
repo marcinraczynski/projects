@@ -109,6 +109,10 @@ Gałąź robocza: `solid-hale/front-klikalny` (etap 1.9: `claude/project-thread-
 - Adres e-mail Anety (odbiorca zapytań): wpisać w Wygląd > Dostosuj > Formularze. Do tego czasu zapytania idą na biuro@solidhale.pl.
 - Poczta na hostingu: wtyczka SMTP (np. WP Mail SMTP) ze skrzynką solidhale.pl, inaczej e-maile mogą trafiać do spamu. Test dostarczenia po wdrożeniu.
 
+## Do zrobienia przy serwerze testowym / wdrożeniu
+
+- [ ] PDF z wyceną dla klienta (decyzja Marcina 9.12.2026: wstrzymane do etapu serwera testowego). Po wysłaniu konfiguratora („Wyślij zestawienie” i „Umów rozmowę”) klient dostaje e-mail z podziękowaniem i PDF-em: logo, dane klienta, parametry, rysunek, widełki, w cenie i poza ceną, dopisek „szacunek, nie oferta”, kontakt do opiekuna. Kopia do biura. Generowanie w motywie (Dompdf, fonty Barlow z polskimi znakami), bez wtyczki. Teksty do edycji w panelu. Dziś klient dostaje zestawienie zwykłym tekstem (`inc/formularze.php`, przełącznik `sh_form_klient`). Wymaga SMTP ze skrzynką solidhale.pl.
+
 ## Drobne poprawki na później
 
 - Polityka: aktualizacja pod nowe narzędzia wg `POLITYKA-DO-AKTUALIZACJI.md`.
