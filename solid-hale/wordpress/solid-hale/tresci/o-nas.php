@@ -17,7 +17,7 @@ return array(
 	'hero_podstrony_07' => array( 'alt', 'Montaż stalowej konstrukcji hali' ),
 	'hero_podstrony_08' => array( 'html', '10<span style="color: #FFDA00">+</span>' ),
 	'hero_podstrony_09' => array( 'tekst', 'lat na rynku' ),
-	'hero_podstrony_10' => array( 'html', '250<span style="color: #FFDA00">+</span>' ),
+	'hero_podstrony_10' => array( 'html', '200<span style="color: #FFDA00">+</span>' ),
 	'hero_podstrony_11' => array( 'tekst', 'zrealizowanych hal' ),
 	'hero_podstrony_12' => array( 'html', '150 <span style="color: #FFDA00">tys.</span>' ),
 	'hero_podstrony_13' => array( 'tekst', 'm² zabudowanej powierzchni' ),

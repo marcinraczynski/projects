@@ -19,11 +19,11 @@ defined( 'ABSPATH' ) || exit;
       <div style="font: 600 12px 'Barlow', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #FFDA00">Gotowe warianty: kliknij, żeby zacząć od&nbsp;nich</div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; margin-top: 14px">
         
-          <button type="button" class="pre"><strong>Magazyn na nawozy</strong><span>20&nbsp;× 20&nbsp;m&nbsp;· 400&nbsp;m²&nbsp;· hala zimna&nbsp;· 2&nbsp;bramy</span><em>od 300&nbsp;tys.&nbsp;zł netto</em></button>
+          <button type="button" class="pre"><strong>Hala rolnicza</strong><span>20&nbsp;× 40&nbsp;m&nbsp;· 800&nbsp;m²&nbsp;· hala zimna&nbsp;· 2&nbsp;bramy</span><em>od 540&nbsp;tys.&nbsp;zł netto</em></button>
         
-          <button type="button" class="pre"><strong>Warsztat z zapleczem</strong><span>20&nbsp;× 25&nbsp;m&nbsp;· 500&nbsp;m²&nbsp;· hala ciepła&nbsp;· 30&nbsp;m² zaplecza</span><em>od 560&nbsp;tys.&nbsp;zł netto</em></button>
+          <button type="button" class="pre"><strong>Warsztat z zapleczem</strong><span>15&nbsp;× 30&nbsp;m&nbsp;· 450&nbsp;m²&nbsp;· hala ciepła&nbsp;· 30&nbsp;m² zaplecza</span><em>od 440&nbsp;tys.&nbsp;zł netto</em></button>
         
-          <button type="button" class="pre"><strong>Magazyn pod wynajem</strong><span>30&nbsp;× 40&nbsp;m&nbsp;· 1200&nbsp;m²&nbsp;· 4&nbsp;moduły z&nbsp;bramami</span><em>od 1,1&nbsp;mln&nbsp;zł netto</em></button>
+          <button type="button" class="pre"><strong>Magazyn pod wynajem</strong><span>20&nbsp;× 50&nbsp;m&nbsp;· 1000&nbsp;m²&nbsp;· 2&nbsp;moduły z&nbsp;bramami</span><em>od 810&nbsp;tys.&nbsp;zł netto</em></button>
         
       </div>
     </div>
@@ -142,11 +142,12 @@ defined( 'ABSPATH' ) || exit;
             <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{sizes}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
           </div>
           <div class="kq" style="display: flex; flex-direction: column; gap: 14px">
-            <div class="kdim"><label for="r-w">Szerokość</label><input type="range" id="r-w" min="8" max="40" step="1" value="{{w}}" onChange="{{onW}}"><div class="knum"><input type="number" min="8" max="40" step="1" value="{{w}}" onChange="{{onW}}" aria-label="Szerokość w metrach"><span>m</span></div></div>
-            <div class="kdim"><label for="r-l">Długość</label><input type="range" id="r-l" min="10" max="120" step="1" value="{{l}}" onChange="{{onL}}"><div class="knum"><input type="number" min="10" max="120" step="1" value="{{l}}" onChange="{{onL}}" aria-label="Długość w metrach"><span>m</span></div></div>
-            <div class="kdim"><label for="r-h">Wysokość w&nbsp;okapie</label><input type="range" id="r-h" min="4" max="12" step="0.5" value="{{h}}" onChange="{{onH}}"><div class="knum"><input type="number" min="4" max="12" step="0.5" value="{{h}}" onChange="{{onH}}" aria-label="Wysokość w okapie w metrach"><span>m</span></div></div>
+            <div class="kdim"><label for="r-w">Szerokość</label><input type="range" id="r-w" min="10" max="30" step="1" value="{{w}}" onChange="{{onW}}"><div class="knum"><input type="number" min="10" max="30" step="1" value="{{w}}" onChange="{{onW}}" aria-label="Szerokość w metrach"><span>m</span></div></div>
+            <div class="kdim"><label for="r-l">Długość</label><input type="range" id="r-l" min="20" max="70" step="1" value="{{l}}" onChange="{{onL}}"><div class="knum"><input type="number" min="20" max="70" step="1" value="{{l}}" onChange="{{onL}}" aria-label="Długość w metrach"><span>m</span></div></div>
+            <div class="kdim"><label for="r-h">Wysokość w&nbsp;okapie</label><input type="range" id="r-h" min="4" max="10" step="0.5" value="{{h}}" onChange="{{onH}}"><div class="knum"><input type="number" min="4" max="10" step="0.5" value="{{h}}" onChange="{{onH}}" aria-label="Wysokość w okapie w metrach"><span>m</span></div></div>
             <div style="display: flex; gap: 10px; align-items: baseline; color: #55595E">Powierzchnia <strong style="font: 800 32px 'Barlow Condensed', sans-serif; color: #1F2124">{{area}}</strong></div>
-            <sc-if value="{{small}}" hint-placeholder-val="{{ false }}"><p class="knote">Hale poniżej 200&nbsp;m² wyceniamy indywidualnie. Dokończ konfigurację, a&nbsp;doradca przygotuje ofertę.</p></sc-if>
+            <sc-if value="{{small}}" hint-placeholder-val="{{ false }}"><p class="knote">Hale poniżej 300&nbsp;m² wyceniamy indywidualnie. Dokończ konfigurację, a&nbsp;doradca przygotuje ofertę.</p></sc-if>
+            <p class="knote grey">Hala szersza niż 30&nbsp;m, dłuższa niż 70&nbsp;m albo wyższa niż 10&nbsp;m? Wyceniamy ją indywidualnie, <a href="kontakt.html">napisz do&nbsp;nas</a>.</p>
           </div>
           <div class="kq"><div class="kqt">Dach</div>
             <div class="kts two"><sc-for list="{{roofs}}" as="t" hint-placeholder-count="2"><button type="button" class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}"><b>{{t.b}}</b><span>{{t.d}}</span></button></sc-for></div>
@@ -155,7 +156,7 @@ defined( 'ABSPATH' ) || exit;
 
         <sc-if value="{{isObud}}" hint-placeholder-val="{{ false }}">
           <h2 class="kh">Hala ciepła czy zimna?</h2><p class="kl">Największy czynnik ceny po&nbsp;metrażu.</p>
-          <div class="kts two"><sc-for list="{{covers}}" as="t" hint-placeholder-count="2"><button type="button" class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}"><b>{{t.b}}</b><span>{{t.d}}</span><i>{{t.i}}</i></button></sc-for></div>
+          <div class="kts two"><sc-for list="{{covers}}" as="t" hint-placeholder-count="2"><button type="button" class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}"><b>{{t.b}}</b><span>{{t.d}}</span></button></sc-for></div>
           <p class="knote grey">Rynny i&nbsp;obróbki blacharskie są w&nbsp;cenie każdej hali.</p>
         </sc-if>
 
@@ -168,16 +169,14 @@ defined( 'ABSPATH' ) || exit;
             <div class="krow"><div><b>{{cWin.label}}</b><span>{{cWin.sub}}</span></div><div class="kstep"><button type="button" onClick="{{cWin.dec}}" aria-label="{{cWin.decLabel}}">−</button><output>{{cWin.val}}</output><button type="button" onClick="{{cWin.inc}}" aria-label="{{cWin.incLabel}}">+</button></div></div>
             <div class="krow"><div><b>Świetliki dachowe</b><span>naturalne światło w&nbsp;środku hali</span></div><label class="ksw"><input type="checkbox" checked="{{sky}}" onChange="{{onSky}}" aria-label="Świetliki dachowe"><i></i></label></div>
           </div>
-          <div class="kq"><div class="kqt">Posadzka</div>
-            <div class="kts two"><sc-for list="{{floors}}" as="t" hint-placeholder-count="2"><button type="button" class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}"><b>{{t.b}}</b><span>{{t.d}}</span><i>{{t.i}}</i></button></sc-for></div>
-          </div>
-          <div class="kq"><div class="kqt"><label for="k-off">Zaplecze socjalne lub biuro</label> <small>{{officeVal}}</small></div>
-            <input type="range" id="k-off" min="0" max="120" step="5" value="{{office}}" onChange="{{onOffice}}" style="width: 100%">
+          <div class="kq"><div class="kqt"><label for="k-off">Zaplecze socjalne</label> <small>{{officeVal}}</small></div>
+            <p class="knote grey" style="margin: 0 0 10px">Wydzielone pomieszczenie bez instalacji (ściany, drzwi, okno), 30-60&nbsp;m². Biuro wyceniamy indywidualnie.</p>
+            <input type="range" id="k-off" min="25" max="60" step="5" value="{{office}}" onChange="{{onOffice}}" style="width: 100%">
           </div>
         </sc-if>
 
         <sc-if value="{{isLok}}" hint-placeholder-val="{{ false }}">
-          <h2 class="kh">Gdzie i&nbsp;kiedy?</h2><p class="kl">Kod pocztowy wystarczy, żeby uwzględnić strefę śniegową i&nbsp;dojazd ekipy.</p>
+          <h2 class="kh">Gdzie i&nbsp;kiedy?</h2><p class="kl">Kod pocztowy działki pomoże doradcy uwzględnić strefę śniegową i&nbsp;dojazd ekipy w&nbsp;ofercie.</p>
           <div class="kq" style="max-width: 280px"><label class="lbl" for="k-zip">Kod pocztowy działki</label><input class="fld" id="k-zip" inputmode="numeric" placeholder="np. 05-500" autocomplete="postal-code" value="{{zip}}" onChange="{{onZip}}"></div>
           <div class="kq"><div class="kqt">Na jakim etapie jesteś?</div>
             <div role="radiogroup" style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{stages}}" as="o" hint-placeholder-count="4"><label class="krad"><input type="radio" name="k-stage" checked="{{o.on}}" onChange="{{o.pick}}">{{o.t}}</label></sc-for></div>
@@ -191,7 +190,6 @@ defined( 'ABSPATH' ) || exit;
           <h2 class="kh">Twoja hala</h2>
           <div style="font: 800 clamp(34px, 3.6vw, 48px)/1.05 'Barlow Condensed', sans-serif; margin-top: 10px">{{bigAmount}}</div>
           <p class="kl">{{bigLead}}</p>
-          <sc-if value="{{noZip}}" hint-placeholder-val="{{ true }}"><p class="knote">Bez kodu pocztowego nie uwzględniamy strefy śniegowej i&nbsp;dojazdu. Kwota może wzrosnąć o&nbsp;kilka procent.</p></sc-if>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; margin-top: 22px">
             <div style="background: #F3F3F1; padding: 20px 20px 18px"><div class="lbl">W&nbsp;cenie</div><ul class="chk sm" style="margin-top: 10px"><sc-for list="{{inList}}" as="x" hint-placeholder-count="5"><li>{{x.t}}</li></sc-for></ul></div>
             <div style="border: 1px solid #DADCDF; padding: 20px 20px 18px"><div class="lbl">Poza ceną</div><ul class="out" style="margin-top: 10px"><sc-for list="{{outList}}" as="x" hint-placeholder-count="4"><li>{{x.t}}</li></sc-for></ul></div>
@@ -203,13 +201,13 @@ defined( 'ABSPATH' ) || exit;
           </sc-if>
           <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px">
-              <div><label class="lbl" for="k-name">Imię i&nbsp;nazwisko</label><input class="fld" id="k-name" autocomplete="name" value="{{fname}}" onChange="{{onName}}"></div>
+              <div><label class="lbl" for="k-name">Imię i&nbsp;nazwisko</label><input class="{{fldName}}" id="k-name" autocomplete="name" value="{{fname}}" onChange="{{onName}}"></div>
               <div><label class="lbl" for="k-co">Firma (opcjonalnie)</label><input class="fld" id="k-co" autocomplete="organization" value="{{fco}}" onChange="{{onCo}}"></div>
-              <div><label class="lbl" for="k-tel">Telefon</label><input class="fld" id="k-tel" type="tel" autocomplete="tel" value="{{fphone}}" onChange="{{onPhone}}"></div>
-              <div><label class="lbl" for="k-mail">E-mail</label><input class="fld" id="k-mail" type="email" autocomplete="email" value="{{fmail}}" onChange="{{onMail}}"></div>
+              <div><label class="lbl" for="k-tel">Telefon</label><input class="{{fldContact}}" id="k-tel" type="tel" autocomplete="tel" value="{{fphone}}" onChange="{{onPhone}}"></div>
+              <div><label class="lbl" for="k-mail">E-mail</label><input class="{{fldContact}}" id="k-mail" type="email" autocomplete="email" value="{{fmail}}" onChange="{{onMail}}"></div>
             </div>
             <div style="margin-top: 14px"><label class="lbl" for="k-note">Uwagi (opcjonalnie)</label><textarea class="fld" id="k-note" rows="3" placeholder="np. potrzebna suwnica, hala przy granicy działki" style="height: 96px; padding: 12px 14px; resize: vertical" value="{{fnote}}" onChange="{{onNote}}"></textarea></div>
-            <label style="display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 13px; line-height: 1.5; color: #55595E"><input type="checkbox" style="margin-top: 3px; accent-color: #1F2124" checked="{{rodo}}" onChange="{{onRodo}}"><span>Zgadzam się na&nbsp;przetwarzanie danych w&nbsp;celu przygotowania oferty. Szczegóły w&nbsp;<a href="<?php echo esc_url( sh_url( '/polityka-prywatnosci/' ) ); ?>" target="_blank" rel="noopener">polityce prywatności i&nbsp;cookies</a>.</span></label>
+            <label class="{{rodoCls}}" style="display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 13px; line-height: 1.5; color: #55595E"><input type="checkbox" style="margin-top: 3px; accent-color: #1F2124" checked="{{rodo}}" onChange="{{onRodo}}"><span>Zgadzam się na&nbsp;przetwarzanie danych w&nbsp;celu przygotowania oferty. Szczegóły w&nbsp;<a href="<?php echo esc_url( sh_url( '/polityka-prywatnosci/' ) ); ?>" target="_blank" rel="noopener">polityce prywatności i&nbsp;cookies</a>.</span></label>
             <sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 12px 0 0; color: #A23B1E; font-weight: 600; font-size: 14px">{{err}}</p></sc-if>
             <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: 24px">
               <button type="button" class="kbtn" onClick="{{back}}">Wstecz</button>
@@ -241,7 +239,7 @@ defined( 'ABSPATH' ) || exit;
             <div class="lbl" style="color: #6B5B00">{{estLabel}}</div>
             <div style="font: 800 34px/1.1 'Barlow Condensed', sans-serif; margin-top: 6px">{{amount}}</div>
             <div style="font-size: 14px; color: #55595E; margin-top: 4px">{{per}}</div>
-            <sc-if value="{{small}}" hint-placeholder-val="{{ false }}"><p class="knote" style="margin-top: 12px">Hale poniżej 200&nbsp;m² wyceniamy indywidualnie.</p></sc-if>
+            <sc-if value="{{small}}" hint-placeholder-val="{{ false }}"><p class="knote" style="margin-top: 12px">Hale poniżej 300&nbsp;m² wyceniamy indywidualnie.</p></sc-if>
             <dl style="display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid #E4E5E7; font-size: 14px">
               <sc-for list="{{spec}}" as="r" hint-placeholder-count="5"><dt style="color: #6B6F75">{{r.k}}</dt><dd style="margin: 0; text-align: right; font-weight: 600">{{r.v}}</dd></sc-for>
             </dl>

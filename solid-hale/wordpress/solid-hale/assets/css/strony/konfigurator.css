@@ -158,3 +158,6 @@
 .ktile:hover{border-color:#1F2124!important;box-shadow:inset 0 -4px 0 #FFDA00}
 .kvar{color:#1A1C1E;transition:background .2s,color .2s}
 .kvar:hover{background:#1A1C1E;color:#FFDA00}
+
+.fld.err{border-color:#A23B1E;background:#FFF5F2}
+.krodo.err{outline:2px solid #A23B1E;outline-offset:6px}
