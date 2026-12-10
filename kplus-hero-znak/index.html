@@ -63,7 +63,8 @@ h1{font-size:clamp(38px,3.7vw,56px);max-width:520px;line-height:1.04;font-weight
 .dock button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .still .blob{animation:none}
 @media (prefers-reduced-motion:reduce){.blob{animation:none}}
-@media(max-width:1280px){.nums .num{width:220px}}
+@media(max-width:1280px){.copy,.nums{left:72px}.nums .num{width:200px}}
+@media(max-width:1180px){.nums .num{width:186px}}
 @media(max-width:1100px){nav.top ul{display:none}.nums{display:none}.nums-m{display:block}}
 @media(max-width:800px){
 nav.top{padding:0 24px;height:72px}
@@ -73,7 +74,8 @@ nav.top{padding:0 24px;height:72px}
 .eyebrow{font-size:11px;margin-bottom:16px}
 h1{font-size:36px}.lead{font-size:16px;margin-top:16px}.btns{margin-top:24px;gap:10px}.btn{padding:13px 20px}
 }
-@media(min-width:1101px) and (max-height:860px){.hero .nums{display:none}.copy{top:50%}.nums-m{display:flex;gap:40px;margin:0 24px;padding:16px 72px 96px}.nums-m div{flex:1;border:0;padding:12px 0}}
+/* laptop (niski ekran): liczby zostają w szklanych kaflach, typografia i kafle ciut mniejsze, tekst wyśrodkowany w miejscu nad kaflami */
+@media(min-width:1101px) and (max-height:860px){.hero{min-height:560px}.copy{top:calc(50% - 66px)}.eyebrow{font-size:12px;margin-bottom:16px}h1{font-size:clamp(34px,3.1vw,46px)}.lead{font-size:16px;margin-top:16px}.btns{margin-top:24px}.btn{padding:12px 20px;font-size:14px}.hero[data-v=a] .btn.pri{padding:10.5px 18.5px}.nums{bottom:32px;gap:10px}.num{width:240px;padding:14px 18px;border-radius:14px}.num b{font-size:28px}.num span{font-size:13px;margin-top:4px}}
 @media(max-width:800px){.dock{position:static;margin:0 12px 10px;justify-content:center;box-shadow:none;background:#F2F2EE;border-color:transparent}.dock button{flex:1}.nums-m{padding-bottom:40px}}
 @media(max-width:420px){.dock button{padding:9px 10px;font-size:12.5px}.dock button i{display:none}}
 .hero[data-v] .bg.soft{opacity:1}
@@ -95,9 +97,9 @@ h1{font-size:36px}.lead{font-size:16px;margin-top:16px}.btns{margin-top:24px;gap
 .rot mark.ap{background:var(--ap);color:#fff;padding:0 .14em .04em;margin-left:-.02em;font-weight:500;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .4s}
 .hero[data-v=a] .rot{transition:opacity .3s}.hero[data-v=a] .rot.out{transform:none}
 .hero[data-v=a] .btn.sec{display:none}.hero[data-v=a] .btn.pri{background:transparent;border:1.5px solid var(--ink);padding:12.5px 22.5px}
-.hero[data-v=a] .hero[data-v=a] h1{line-height:1.14}.hero[data-v=a] .rot{font-size:.8em;margin-top:.14em}
+.hero[data-v=a] h1{line-height:1.14}.hero[data-v=a] .rot{font-size:.8em;margin-top:.14em}
 .rig .shd{transition:transform .6s,opacity .6s;transform:translate3d(26px,60px,-180px)}.rig .shd-a{opacity:.5}.rig .shd-k{opacity:0}.hero[data-v=k] .rig .shd{transform:translate3d(20px,42px,-110px)}.hero[data-v=k] .rig .shd-a{opacity:0}.hero[data-v=k] .rig .shd-k{opacity:.36}
-.atmo{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0}.atmo img{position:absolute;right:0;top:0;width:74%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+.atmo{position:absolute;top:0;right:0;width:74%;height:100%;z-index:0;pointer-events:none;opacity:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}.atmo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cap i{width:10px;height:10px;border-radius:2px;background:var(--yel)}
 </style>
 </head>
@@ -119,7 +121,7 @@ h1{font-size:36px}.lead{font-size:16px;margin-top:16px}.btns{margin-top:24px;gap
     <i class="blob au au-m" style="background:radial-gradient(closest-side,rgba(222,63,151,.42),rgba(222,63,151,0))"></i>
   </div>
   <div class="slot-m" id="slotm"></div>
-  <div class="atmo" id="atmo" aria-hidden="true"><img alt=""><img alt=""></div>
+  <div class="atmo" id="atmo" aria-hidden="true"></div>
   <div class="art on" id="art-a"><canvas id="ghost" aria-hidden="true"></canvas><div class="scene" id="scene"><div class="rig" id="rigS"></div><canvas id="side" aria-hidden="true"></canvas><div class="rig" id="rig"></div></div></div>
   <div class="art" id="art-b"><div class="deep" id="deep" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><p class="cap" id="cap" aria-live="polite"><i></i><span id="capt"></span></p></div>
   <div class="copy">
@@ -222,7 +224,7 @@ function placeholder(k){const c=document.createElement('canvas');c.width=1100;c.
 /* A: img/sektor-N.jpg (przygaszone, rozmyte); B: img/kolor/sektor-N.jpg (ostre, w kolorze), do czasu ich dostarczenia B pokazuje zdjęcia z A */
 const PHK=[];function setPhoto(k,src,col){const im=new Image();im.onload=()=>{(col?PHK:PH)[k]=im;delete PHC[k+'c'];delete PHC[k+'m']};im.onerror=()=>{};im.src=src}
 for(let k=0;k<7;k++)setPhoto(k,`img/sektor-${k+1}.jpg`,0);
-let colL=0;function loadCol(){if(colL)return;colL=1;for(let k=0;k<7;k++)setPhoto(k,`img/kolor/sektor-${k+1}.jpg`,1);ATM.forEach(u=>{new Image().src=u})}
+let colL=0;function loadCol(){if(colL)return;colL=1;for(let k=0;k<7;k++)setPhoto(k,`img/kolor/sektor-${k+1}.jpg`,1);ATM.forEach(u=>{const im=new Image();im.alt='';im.decoding='async';im.style.opacity=0;im.src=u;atmo.appendChild(im)})}
 function photoTex(k){const col=view==='k',key=k+(col?'c':'m');if(PHC[key])return PHC[key];const src=(col&&PHK[k])||PH[k]||placeholder(k);
   const sw=src.naturalWidth||src.width,sh=src.naturalHeight||src.height,W=1600,H=Math.round(W*sh/sw),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.filter=col?'saturate(1.05)':'blur(1px) saturate(.9) contrast(.95) brightness(1.04)';if((CROP[col?'c':'m'][k]||{}).f){x.translate(W,0);x.scale(-1,1)}x.drawImage(src,0,0,W,H);return PHC[key]=c}
@@ -236,16 +238,16 @@ function inPhoto(T,k,al){if(k<0||al<=0)return;const w=MW,h=MH,tex=photoTex(k),cp
 const PR={};
 /* B: za szkłem atmosfera bieżącego sektora (img/warstwy/<sektor>-tlo-b.jpg) */
 const ATM=['handel','energetyka','nieruchomosci','infrastruktura','przemysl','fmcg','kultura'].map(n=>`img/warstwy/${n}-tlo-b.jpg`);
-const atmo=document.getElementById('atmo');let atK=-9,atF=0,atT0=-1,atBk=0;
+const atmo=document.getElementById('atmo');let atK=-9,atP=-9,atT0=-1;
 function drawAtmo(T){
-  /* B: za szkłem atmosfera bieżącego sektora; plansze wyrównane jasnością (-tlo-b.jpg), nowa wchodzi na starą w 2,6 s, bez skoków */
-  if(view!=='k'){if(atK!==-9){atmo.style.opacity=0;atK=-9}return}
-  atmo.style.opacity=1;const ims=atmo.children,O=.55;
-  if(aK!==atK){atBk=atK>=0;atK=aK;if(aK>=0){atF=1-atF;const im=ims[atF],src=ATM[aK];if(!im.src.endsWith(src))im.src=src}atT0=-1}
-  const fr=ims[atF],bk=ims[1-atF];if(atT0<0&&(atK<0||fr.complete))atT0=T;
-  let v=atT0<0||still?(still?1:0):Math.min(1,(T-atT0)/2600);v=v*v*(3-2*v);
-  if(atK<0){fr.style.opacity=(O*(1-v)).toFixed(3);bk.style.opacity=0;return}
-  fr.style.zIndex=2;bk.style.zIndex=1;fr.style.opacity=(O*v).toFixed(3);bk.style.opacity=(bk.src&&atBk?O*(1-v)/(1-O*v):0).toFixed(3)}
+  /* B: za szkłem atmosfera bieżącego sektora; każda plansza ma własny, wcześniej wczytany obrazek, więc przy zmianie nic się nie doczytuje ani nie dekoduje.
+     Nowa wchodzi na starą przez 3,4 s z bardzo łagodnym początkiem i końcem; łączne krycie stałe, bez pulsowania jasności */
+  if(view!=='k'){if(atK!==-9){atmo.style.opacity=0;atK=atP=-9}return}
+  atmo.style.opacity=1;const ims=atmo.children,O=.55;if(!ims.length)return;
+  if(aK!==atK){atP=atK;atK=aK;atT0=-1}
+  const cur=ims[atK];if(atT0<0&&(atK<0||(cur&&cur.complete&&cur.naturalWidth)))atT0=T;
+  let x=atT0<0?0:still?1:Math.min(1,(T-atT0)/3400);const v=x*x*x*(x*(x*6-15)+10);
+  for(let i=0;i<ims.length;i++){const o=i===atK?O*v:i===atP?(atK<0?O*(1-v):O*(1-v)/(1-O*v)):0,st=o.toFixed(3);if(ims[i].style.opacity!==st){ims[i].style.opacity=st;ims[i].style.zIndex=i===atK?2:1}}}
 /* A: to samo zdjęcie w tej samej skali przechodzi za szkło jako mocno rozmyte tło */
 const ghost=document.getElementById('ghost'),gx=ghost.getContext('2d');
 /* zdjęcie z wygaszonymi brzegami, żeby za szkłem nigdy nie było widać prostokąta */
@@ -256,7 +258,8 @@ let ghostK='';const GQ=1/16;function drawGhost(eu){if(view!=='k')return;const gw
      przerysowanie tylko przy zmianie sektora, więc w czasie ruchu to statyczny obraz i nic nie kosztuje */
   const gk=aPrev+','+aK+','+eu.toFixed(2)+','+gw+(PHK[aK]?'c':'m');if(gk===ghostK)return;ghostK=gk;
   const q=GQ;gx.setTransform(1,0,0,1,0,0);gx.clearRect(0,0,ghost.width,ghost.height);gx.imageSmoothingQuality='high';gx.setTransform(q*F.s,0,0,q*F.s,q*F.ox,q*F.oy);
-  for(const[k,al]of[[aPrev,1],[aK,eu]]){if(k<0||al<=0||!PR[k])continue;gx.globalAlpha=al;const r=PR[k],t=ghostTex(k);gx.drawImage(t,r[0],r[1],r[2],r[3])}gx.globalAlpha=1;
+  /* dodawanie z wagami (1-eu) i eu: czyste przenikanie, poprzednie zdjęcie nie zostaje na miękkich brzegach i nie znika skokiem */
+  gx.globalCompositeOperation='lighter';for(const[k,al]of[[aPrev,1-eu],[aK,eu]]){if(k<0||al<=0||!PR[k])continue;gx.globalAlpha=al;const r=PR[k],t=ghostTex(k);gx.drawImage(t,r[0],r[1],r[2],r[3])}gx.globalAlpha=1;gx.globalCompositeOperation='source-over';
   const rx=.95*MW,ry=1.9*MH;gx.globalCompositeOperation='destination-in';gx.translate(MW/2,MH/2);gx.scale(1,ry/rx);const g=gx.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(.35,'#000');g.addColorStop(1,'rgba(0,0,0,0)');gx.fillStyle=g;gx.fillRect(-rx*3,-rx*3,rx*6,rx*6);gx.globalCompositeOperation='source-over'}
 function drawInner(T,eu){
   ix.setTransform(1,0,0,1,0,0);ix.clearRect(0,0,inner.width,inner.height);ix.setTransform(DPR*F.s,0,0,DPR*F.s,DPR*4,DPR*4);
