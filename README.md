@@ -17,5 +17,6 @@ Zasady:
 | K+PR, hero | https://marcinraczynski.github.io/projects/kplus-hero/ |
 | K+ Group, Public Affairs (landing) | https://marcinraczynski.github.io/projects/kplus-pa/ |
 | K+PR, hero wersja 1 | https://marcinraczynski.github.io/projects/kplus-hero-v1/ |
+| K+PR, hero ze znakiem K+ (K+ Style, Szkło w kolorze, Piktogramy) | https://marcinraczynski.github.io/projects/kplus-hero-znak/ |
 
 Gałąź `gh-pages` jest nieaktualna (dawne źródło podglądu Solid Hale).
